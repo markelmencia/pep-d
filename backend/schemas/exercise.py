@@ -1,0 +1,23 @@
+from pydantic import BaseModel, ConfigDict
+from typing import List, Optional
+from schemas import tag, test
+
+class ExerciseInput(BaseModel):
+    name: str
+    desc: str
+    tags: Optional[List[str]] = []
+    instructions: str
+    difficulty: str
+    code: str
+    tests: List[test.TagInput]
+
+class ExerciseOutput(BaseModel):
+    id: int
+    name: str
+    desc: str
+    tags: List[tag.TagOutput]
+    instructions: str
+    difficulty: str
+    code: str
+    tests: List[test.TagOutput]
+    model_config = ConfigDict(from_attributes=True)
