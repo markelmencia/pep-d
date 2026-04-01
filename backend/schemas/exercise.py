@@ -9,7 +9,7 @@ class ExerciseInput(BaseModel):
     instructions: str
     difficulty: str
     code: str
-    tests: List[test.TagInput]
+    tests: List[test.TestInput]
 
 class ExerciseOutput(BaseModel):
     id: int
@@ -19,5 +19,5 @@ class ExerciseOutput(BaseModel):
     instructions: str
     difficulty: str
     code: str
-    tests: List[test.TagOutput]
+    tests: List[test.TestOutput]
     model_config = ConfigDict(from_attributes=True)

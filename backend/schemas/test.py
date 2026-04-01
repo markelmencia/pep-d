@@ -1,10 +1,11 @@
 from pydantic import BaseModel, ConfigDict
 
-class TagInput(BaseModel):
+class TestInput(BaseModel):
     code: str
     expected_output: str
 
-class TagOutput(BaseModel):
+class TestOutput(BaseModel):
     id: int
     code: str
     expected_output: str
+    model_config = ConfigDict(from_attributes=True)
