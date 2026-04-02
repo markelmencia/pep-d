@@ -30,9 +30,8 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
     async with httpx.AsyncClient() as client:
         response = await client.post(PISTON_API, json=code_json)
         response_json = response.json()["run"]
-        print(response_json)
 
-        piston_output = piston.PistonOutput(
+        piston_output = piston.PistonCodeOutput(
             status=response_json["code"],
             stdout=response_json["stdout"],
             stderr=response_json["stderr"],
@@ -40,3 +39,55 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
         )
 
         return piston_output
+
+@router.post("/checkexercise", response_model=piston.PistonCheckOutput)
+async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_db)):
+
+    exercise = db.query(models.Exercise).filter(models.Exercise.id == piston_input.exercise_id).first()
+    if not exercise:
+        raise HTTPException(status_code=404, detail="exercise not found")
+
+    piston_output = piston.PistonCheckOutput(completed=True, tests=[])
+    for test in exercise.tests:
+
+        # Inyectamos en el código recibido la llamada a la función programada
+        test_code = piston_input.code + "\n" + test.code
+        code_json = {
+            "language": "python",
+            "version": "3.9.1",
+            "files": [
+                {
+                    "name": exercise.name + ".py",
+                    "content": test_code
+                }
+            ]
+        }
+
+        async with httpx.AsyncClient() as client:
+            response = await client.post(PISTON_API, json=code_json)
+            response_json = response.json()["run"]
+
+            # Comprobamos si la salida está por stdout o stderr
+            actual_output = response_json["stdout"].strip()
+            if response_json["code"] != 0:
+                actual_output = response_json["stderr"].strip()
+
+            # Comprobamos si el test pasa o no
+            passed = False
+            if response_json["stdout"].strip() == test.expected_output:
+                passed = True
+                # TODO: guardar en la BD que el usuario ha completado ese test
+
+            test_output = piston.PistonTestOutput(
+                passed=passed,
+                test_code=test.code,
+                expected_output=test.expected_output,
+                actual_output=actual_output
+            )
+
+            if not passed:
+                piston_output.completed = False
+
+            piston_output.tests.append(test_output)
+
+    return piston_output

@@ -6,6 +6,8 @@ from endpoints import users, exercises, tags, execute
 from db.base import Base
 import models
 
+# TODO: API call para instalar Python en startup?
+
 # Inicializa la base de datos si es necesario
 Base.metadata.create_all(bind=engine)
 @asynccontextmanager
