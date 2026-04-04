@@ -5,13 +5,32 @@ from fastapi.middleware.cors import CORSMiddleware
 from endpoints import users, exercises, tags, execute
 from db.base import Base
 import models
+import requests
 
-# TODO: API call para instalar Python en startup?
+# TODO: Mejor logging
+
+# Envía un request de instalación de Python a Piston.
+# Si ya está instalado, devuelve un status de 500.
+# Esta función es algo redundante pero facilita la build.
+def piston_install_python():
+    url = "http://127.0.0.1:2000/api/v2/packages"
+    body = {"language": "python", "version": "3.9.1"}
+
+    print("Sending Python installation request to piston...")
+    response = requests.post(url, json = body)
+    if response == 500:
+        print("Python already installed in Piston")
+    elif response == 200:
+        print("Python sucessfully installed in Piston")
+
+piston_install_python()
 
 # Inicializa la base de datos si es necesario
 Base.metadata.create_all(bind=engine)
+
+# Carga la base de datos con los ejercicios especificados en exercises/
 @asynccontextmanager
-async def init_db(app: FastAPI):
+async def init_db(app: FastAPI): # TODO: Mejor logging
     db = next(get_db())
 
     try:
@@ -20,6 +39,7 @@ async def init_db(app: FastAPI):
     finally:
         db.close()
     yield
+
 
 app = FastAPI(lifespan=init_db)
 
