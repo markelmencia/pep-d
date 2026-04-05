@@ -7,6 +7,8 @@ import models
 
 PISTON_API = "http://localhost:2000/api/v2/execute"
 
+# TODO: pruebas de seguridad desde el cliente
+
 router = APIRouter()
 
 @router.post("/runcode", response_model=piston.PistonCodeOutput)
@@ -14,7 +16,7 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
 
     exercise = db.query(models.Exercise).filter(models.Exercise.id == piston_input.exercise_id).first()
     if not exercise:
-        raise HTTPException(status_code=404, detail="exercise not found")
+        raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
 
     code_json = {
         "language": "python",
@@ -42,10 +44,11 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
 
 @router.post("/checkexercise", response_model=piston.PistonCheckOutput)
 async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_db)):
+    # TODO: guardar la respuesta del usuario
 
     exercise = db.query(models.Exercise).filter(models.Exercise.id == piston_input.exercise_id).first()
     if not exercise:
-        raise HTTPException(status_code=404, detail="exercise not found")
+        raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
 
     piston_output = piston.PistonCheckOutput(completed=True, tests=[])
     for test in exercise.tests:

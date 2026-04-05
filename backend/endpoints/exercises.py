@@ -44,7 +44,7 @@ def read_exercises(db: Session = Depends(get_db)):
 def read_exercise(exercise_id: int, db: Session = Depends(get_db)):
     exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
     if not exercise:
-        raise HTTPException(status_code=404, detail="exercise not found")
+        raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
 
     return exercise
 
@@ -56,7 +56,7 @@ def update_exercise(exercise_id: int, exercise: exercise.ExerciseInput, db: Sess
     db_exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
 
     if not db_exercise:
-        raise HTTPException(status_code=404, detail="exercise not found")
+        raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
 
     db_tests = []
     for test in exercise.tests:
@@ -82,7 +82,7 @@ def update_exercise(exercise_id: int, exercise: exercise.ExerciseInput, db: Sess
 def delete_exercise(exercise_id: int, db: Session = Depends(get_db)):
     exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
     if not exercise:
-        raise HTTPException(status_code=404, detail="exercise not found")
+        raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
     db.delete(exercise)
     db.commit()
 

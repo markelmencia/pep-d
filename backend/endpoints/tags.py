@@ -16,7 +16,7 @@ def read_tags(db: Session = Depends(get_db)):
 def read_tag(tag_id: int, db: Session = Depends(get_db)):
     tag = db.query(models.Tag).filter(models.Tag.id == tag_id).first()
     if not tag:
-        raise HTTPException(status_code=404, detail="tag not found")
+        raise HTTPException(status_code=404, detail="Tag no encontrada")
 
     return tag
 
@@ -24,9 +24,9 @@ def read_tag(tag_id: int, db: Session = Depends(get_db)):
 def update_tag(tag_id: int, tag: tag.TagInput, db: Session = Depends(get_db)):
     db_tag = db.query(models.Tag).filter(models.Tag.id == tag_id).first()
     if not db_tag:
-        raise HTTPException(status_code=404, detail="tag not found")
+        raise HTTPException(status_code=404, detail="Tag no encontrada")
 
-    for key, value in tag.dict().items():
+    for key, value in tag.model_dump().items():
         setattr(db_tag, key, value)
         
     db.commit()
@@ -38,7 +38,7 @@ def update_tag(tag_id: int, tag: tag.TagInput, db: Session = Depends(get_db)):
 def delete_tag(tag_id: int, db: Session = Depends(get_db)):
     tag = db.query(models.Tag).filter(models.Tag.id == tag_id).first()
     if not tag:
-        raise HTTPException(status_code=404, detail="tag not found")
+        raise HTTPException(status_code=404, detail="Tag no encontrada")
     db.delete(tag)
     db.commit()
 
