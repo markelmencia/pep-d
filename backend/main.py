@@ -23,6 +23,7 @@ def piston_install_python():
     elif response == 200:
         print("Python sucessfully installed in Piston")
 
+# TODO: Esta función se llama dos veces
 piston_install_python()
 
 # Inicializa la base de datos si es necesario

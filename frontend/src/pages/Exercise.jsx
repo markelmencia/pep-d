@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { exerciseAPI } from "../api/endpoints"
+import { useState, useEffect, useRef } from 'react';
+import { exerciseAPI, executionAPI } from "../api/endpoints"
 import { useParams } from 'react-router-dom';
 import Editor from '@monaco-editor/react';
 
@@ -9,6 +9,24 @@ function Landing() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [exercise, setExercise] = useState([]);
+  const editorReference = useRef(null)
+
+  // Obtiene una referencia del editor, para poder obtener el texto escrito
+  function getReference(editor, monaco) {
+    editorReference.current = editor;
+  }
+
+  async function executeCode() {
+    const code = editorReference.current.getValue();
+    const data = await executionAPI.runCode(code, exercise.id)
+    console.log(data)
+  }
+
+  async function checkExercise() {
+    const code = editorReference.current.getValue();
+    const data = await executionAPI.checkExercise(code, exercise.id)
+    console.log(data)
+  }
 
   useEffect(() => {
     const fetchExercise = async () => {
@@ -56,10 +74,13 @@ function Landing() {
       }}
       defaultLanguage="python"
       theme="vs-dark"
-      defaultValue={exercise.code} />
+      defaultValue={exercise.code} 
+      onMount={getReference}
+      />
+      <button onClick={executeCode}>Ejecutar código</button>
+      <button onClick={checkExercise}>Probar ejercicio</button>
     </div>
     );
 }
 
 export default Landing
-
