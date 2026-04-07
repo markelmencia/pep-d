@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply dark:bg-gray-950 dark:text-white;
+  }
+
+  h1 {
+    @apply text-8xl font-bold
+  }
+
+  h2 {
+    @apply text-6xl font-bold
+  }
+
+  h3 {
+    @apply text-4xl font-bold
+  }
+
+  p {
+    @apply whitespace-pre-wrap
+  }
+}
+
+/* Paleta de colores: Deep Sea Blue
+https://coolors.co/palette/0466c8-0353a4-023e7d-002855-001845-001233-33415c-5c677d-7d8597-979dac 
+*/
+
+@theme {
+  --color-gray: #5C677D;
+  --color-light-gray: #7D8597;
+  --color-lighter-gray: #979DAC;
+  --color-dark-gray: #33415C;
+  --color-darker-gray: #0d1321;
+
+  --color-blue: #023E7D;
+  --color-light-blue: #0353A4;
+  --color-lighter-blue: #0466C8;
+  --color-dark-blue: #002855;
+  --color-darker-blue: #001845;
+}

@@ -2,6 +2,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Exercises from "./pages/Exercises"
 import Exercise from "./pages/Exercise"
 import Index from "./pages/Index"
+import "../index.css"
 
 function App() {
   return (
