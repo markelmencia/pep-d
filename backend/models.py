@@ -24,14 +24,13 @@ class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String, unique=True, nullable=False)
-    password = Column(String, nullable=False)
+    sub = Column(String, unique=True, index=True, nullable=False)
     is_admin = Column(Boolean, default=False)
     completed_exercises = relationship("Exercise", secondary=ExerciseUser.__table__, back_populates="completed_by")
 
     __table_args__ = (
         CheckConstraint("LENGTH(TRIM(username)) > 0", name='check_valid_username'),
-        CheckConstraint("LENGTH(TRIM(username)) > 3", name='check_valid_password'),
-        )
+    )
 
 class Exercise(Base):
     __tablename__ = "exercises"

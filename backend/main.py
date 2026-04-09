@@ -2,10 +2,19 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from db.database import engine, load_exercise_files, get_db
 from fastapi.middleware.cors import CORSMiddleware
-from endpoints import users, exercises, tags, execute
+from starlette.middleware.sessions import SessionMiddleware
+from endpoints import users, exercises, tags, execute, auth
 from db.base import Base
+from dotenv import load_dotenv
 import models
 import requests
+import os
+
+load_dotenv(override=True)
+
+FASTAPI_SECRET_KEY = os.getenv("FASTAPI_SECRET_KEY")
+if not FASTAPI_SECRET_KEY:
+    raise RuntimeError("FASTAPI_SECRET_KEY not set")
 
 # TODO: Mejor logging
 
@@ -47,14 +56,16 @@ app = FastAPI(lifespan=init_db)
 # Permite al frontend interactuar mediante JS con la API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[os.getenv("FRONTEND_URL")],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+app.add_middleware(SessionMiddleware, secret_key=FASTAPI_SECRET_KEY)
 # Enruta los endpoints
 app.include_router(users.router, prefix="/users", tags=["Users"])
 app.include_router(exercises.router, prefix="/exercises", tags=["Exercises"])
 app.include_router(tags.router, prefix="/tags", tags=["Tags"])
 app.include_router(execute.router, prefix="/execute", tags=["Code execution"])
+app.include_router(auth.router, prefix="/auth", tags=["Authentication"])

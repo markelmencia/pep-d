@@ -2,8 +2,7 @@ from pydantic import BaseModel, ConfigDict
 
 class UserInput(BaseModel):
     username: str
-    password: str
-
+    
 class UserOutput(BaseModel):
     id: int
     username: str
