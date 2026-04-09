@@ -1,6 +1,8 @@
 import { Routes, Route, Link } from "react-router-dom";
 import Exercises from "./pages/Exercises"
 import Exercise from "./pages/Exercise"
+import Register from "./pages/Register"
+import Profile from "./pages/Profile"
 import Index from "./pages/Index"
 import "../index.css"
 
@@ -10,6 +12,8 @@ function App() {
       <Route path="/" element={<Index />} />
       <Route path="/exercises" element={<Exercises />} />
       <Route path="/exercises/:id" element={<Exercise />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/profile" element={<Profile />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )

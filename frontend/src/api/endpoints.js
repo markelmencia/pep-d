@@ -1,5 +1,7 @@
 const API_URL = "http://localhost:8000/" 
 
+// TODO: mover cada export a un fichero diferente
+
 export const userAPI = {
 
   getUsers: async () => {
@@ -13,8 +15,7 @@ export const userAPI = {
       const result = await response.json()
       return result
     } catch (error) {
-    	console.error(error.message)
-      throw error
+    	throw new Error(`Failed to fetch user: Error: ${error.message}`)
     }
   }
 }
@@ -32,8 +33,7 @@ export const exerciseAPI = {
       const result = await response.json()
       return result
     } catch (error) {
-    	console.error(error.message)
-      throw error
+    	throw new Error(`Failed to fetch user: Error code: ${error.message}`)
     }
   },
 
@@ -48,8 +48,7 @@ export const exerciseAPI = {
       const result = await response.json()
       return result
     } catch (error) {
-    	console.error(error.message)
-      throw error
+    	throw new Error(`Failed to fetch user: Error: ${error.message}`)
     }
   }
 }
@@ -65,7 +64,7 @@ export const executionAPI = {
         body: JSON.stringify({code, exercise_id})
       })
       if (!response.ok) {
-        throw new Error(`Failed to fetch exercise: Status code: ${response.status}`)
+        throw new Error(`Failed to fetch execution: Status code: ${response.status}`)
       }
 
       const result = await response.json()
@@ -85,14 +84,89 @@ export const executionAPI = {
         body: JSON.stringify({code, exercise_id})
       })
       if (!response.ok) {
-        throw new Error(`Failed to fetch exercise: Status code: ${response.status}`)
+        throw new Error(`Failed to fetch execution: Status code: ${response.status}`)
       }
 
       const result = await response.json()
       return result
     } catch (error) {
-    	console.error(error.message)
-      throw error
+    	throw new Error(`Failed to fetch user: Error: ${error.message}`)
+    }
+  }
+}
+
+export const authAPI = {
+
+  register: async (username) => {
+  	const url = API_URL + `auth/register/` 
+    try {
+    	const response = await fetch(url, {
+        method: "POST",
+        credentials: "include",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username})
+      })
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error(data.detail)
+        throw new Error(`Failed to fetch register: Status code: ${response.status}`)
+      }
+      
+      return true
+    } catch (error) {
+    	throw new Error(`Failed to fetch execution: Error: ${error.message}`)
+    }
+  },
+
+  me: async () => {
+  	const url = API_URL + `auth/me`
+
+    try {
+    	const response = await fetch(url, {
+        credentials: "include"
+      })
+      if (!response.ok) {
+        throw new Error(`Failed to fetch user: Status code: ${response.status}`)
+      }
+
+      const result = await response.json()
+      return result
+    } catch (error) {
+    	throw new Error(`Failed to fetch user: Error: ${error.message}`)
+    }
+  },
+
+  check_pending: async () => {
+    const url = API_URL + `auth/register/pending` 
+    try {
+    	const response = await fetch(url, {
+        credentials: "include"
+      })
+      if (!response.ok) {
+        return false
+      }
+    } catch (error) {
+    	throw new Error(`Failed to fetch user: Error: ${response.status}`)
+    }
+
+    return true
+  },
+
+  logout: async () => {
+    const url = API_URL + `auth/logout`
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        credentials: "include"
+      })
+      if (!response.ok) {
+        throw new Error(`Failed to logout: Status code: ${response.status}`)
+      }
+      return true
+    } catch (error) {
+      throw new Error(`Failed to logout: Error: ${error.message}`)
     }
   }
 }

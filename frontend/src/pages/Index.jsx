@@ -1,10 +1,13 @@
+import Header from "../components/Header";
+
 function Landing() {
 
-    return (
+  return (
     <div>
-        <h1>Holaa!</h1>
+      <Header />
+      <h1>Holaa!</h1>
     </div>
-    );
+  );
 }
 
 export default Landing
