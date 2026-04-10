@@ -158,7 +158,6 @@ export const authAPI = {
     const url = API_URL + `auth/logout`
     try {
       const response = await fetch(url, {
-        method: "POST",
         credentials: "include"
       })
       if (!response.ok) {

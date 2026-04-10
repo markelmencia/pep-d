@@ -163,7 +163,7 @@ async def me(user=Depends(get_current_user), db: Session=Depends(get_db)):
     return db_user
 
 # Cierra la sesión
-@router.post("/logout")
+@router.get("/logout")
 async def logout(response: Response):
     response.delete_cookie(key="access_token")
     return {"message": "ok"}
