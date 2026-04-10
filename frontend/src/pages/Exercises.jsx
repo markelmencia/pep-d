@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { exerciseAPI } from "../api/endpoints"
+import exerciseAPI from "../api/exercises"
 import { ExerciseCard, ExerciseSidebar } from "../components/ExerciseComponents"
 import Header from "../components/Header"
 

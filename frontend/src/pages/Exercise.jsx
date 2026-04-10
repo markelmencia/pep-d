@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { exerciseAPI, executionAPI } from "../api/endpoints"
+import exerciseAPI from "../api/exercises"
+import executionAPI from "../api/execute"
 import { useParams } from 'react-router-dom';
 import Editor from '@monaco-editor/react';
+
+{/*TODO: ventanas mejores de error*/}
 
 function Landing() {
 

@@ -1,6 +1,6 @@
 import Header from "../components/Header";
 import {useState, useEffect} from 'react';
-import {authAPI} from "../api/endpoints";
+import authAPI from "../api/auth";
 
 function Profile() {
   const [user, setUser] = useState([]);

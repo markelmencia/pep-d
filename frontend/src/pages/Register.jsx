@@ -1,4 +1,4 @@
-import {authAPI} from "../api/endpoints";
+import authAPI from "../api/auth";
 import {useState, useEffect} from 'react';
 
 function Register() {
