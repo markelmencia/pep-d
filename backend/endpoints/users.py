@@ -9,28 +9,6 @@ import models
 
 router = APIRouter()
 
-@router.post("/", response_model=user.UserOutput)
-def create_user(user: user.UserInput, db: Session = Depends(get_db)):
-
-    if len(user.username.strip()) == 0:
-        raise HTTPException(status_code=409, detail="El nombre de usuario no puede estar vacío")
-    
-    if len(user.password.strip()) <= 3:
-        raise HTTPException(status_code=409, detail="La contraseña ha de tener más de tres caracteres")
-
-    db_user = models.User(**user.model_dump())
-    try:
-        db.add(db_user)
-        db.commit()
-    except IntegrityError as e:
-        db.rollback()
-        if isinstance(e.orig, errors.UniqueViolation):
-            raise HTTPException(status_code=409, detail="El nombre de usuario ya existe")
-
-    db.refresh(db_user)
-
-    return db_user
-
 @router.get("/", response_model=List[user.UserOutput])
 def read_users(db: Session = Depends(get_db)):
 
