@@ -47,15 +47,15 @@ def create_access_token(data: dict):
 # Decodifica el token recibido para identificar el usuario que envía el token
 def get_current_user(access_token: str = Cookie(None)):
     if not access_token:
-        raise HTTPException(status_code=401, detail="Usuario no autenticado")
+        return None
 
     try:
         payload = jwt.decode(access_token, SECRET_KEY, algorithms=[ALGORITHM])
-        return {"user_id": payload.get("sub")}
+        return {"sub": payload.get("sub")}
     except ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token caducado")
+        return None
     except JWTError:
-        raise HTTPException(status_code=401, detail="Token invalido")
+        return None
 
 # Este endpoint redirige al usuario a la página de elegir cuenta de Google
 @router.get("/google")
@@ -157,7 +157,10 @@ async def pending_check(request: Request):
 # Devuelve el usuario en base a su cookie
 @router.get("/me")
 async def me(user=Depends(get_current_user), db: Session=Depends(get_db)):
-    db_user = db.query(models.User).filter(models.User.sub == user["user_id"]).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Sesión no iniciada")
+
+    db_user = db.query(models.User).filter(models.User.sub == user["sub"]).first()
     if not db_user:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
     return db_user

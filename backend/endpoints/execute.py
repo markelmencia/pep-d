@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from db.database import get_db
 import httpx
 import models
+from endpoints.auth import get_current_user
 
 PISTON_API = "http://localhost:2000/api/v2/execute"
 
@@ -43,15 +44,15 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
         return piston_output
 
 @router.post("/checkexercise", response_model=piston.PistonCheckOutput)
-async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_db)):
+async def check_exercise(piston_input: piston.PistonInput, user=Depends(get_current_user), db: Session = Depends(get_db)):
     # TODO: guardar la respuesta del usuario
 
-    exercise = db.query(models.Exercise).filter(models.Exercise.id == piston_input.exercise_id).first()
-    if not exercise:
+    db_exercise = db.query(models.Exercise).filter(models.Exercise.id == piston_input.exercise_id).first()
+    if not db_exercise:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
 
     piston_output = piston.PistonCheckOutput(completed=True, tests=[])
-    for test in exercise.tests:
+    for test in db_exercise.tests:
 
         # Inyectamos en el código recibido la llamada a la función programada
         test_code = piston_input.code + "\n" + test.code
@@ -60,7 +61,7 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
             "version": "3.9.1",
             "files": [
                 {
-                    "name": exercise.name + ".py",
+                    "name": db_exercise.name + ".py",
                     "content": test_code
                 }
             ]
@@ -79,7 +80,6 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
             passed = False
             if response_json["stdout"].strip() == test.expected_output:
                 passed = True
-                # TODO: guardar en la BD que el usuario ha completado ese test
 
             test_output = piston.PistonTestOutput(
                 passed=passed,
@@ -92,5 +92,25 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
                 piston_output.completed = False
 
             piston_output.tests.append(test_output)
+
+    if user:
+        db_user = db.query(models.User).filter(models.User.sub == user["sub"]).first()
+        if not db_user:
+            raise HTTPException(status_code=404, detail="Usuario no encontrado")
+        
+        db_attempt = models.Attempt(
+            exercise_id = db_exercise.id,
+            user_id = db_user.id,
+            code = piston_input.code,
+            passes = piston_output.completed
+        )
+        
+        db_user.attempts.append(db_attempt)
+
+        if piston_output.completed:
+            if db_user not in db_exercise.completed_by:
+                db_exercise.completed_by.append(db_user)
+        
+        db.commit()
 
     return piston_output
