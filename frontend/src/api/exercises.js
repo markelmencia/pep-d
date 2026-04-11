@@ -13,7 +13,7 @@ const exerciseAPI = {
   },
 
   getExercise: async (id) => {
-  	const url = API_URL + `exercises/${id}` 
+  	const url = API_URL + `${id}` 
     const response = await fetch(url)
     if (!response.ok) {
       throw new Error(`Failed to fetch exercise: Status code: ${response.status}`)
