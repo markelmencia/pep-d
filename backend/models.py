@@ -27,6 +27,7 @@ class User(Base):
     sub = Column(String, unique=True, index=True, nullable=False)
     is_admin = Column(Boolean, default=False)
     completed_exercises = relationship("Exercise", secondary=ExerciseUser.__table__, back_populates="completed_by")
+    attempts = relationship("Attempt", back_populates="user")
 
     __table_args__ = (
         CheckConstraint("LENGTH(TRIM(username)) > 0", name='check_valid_username'),
@@ -57,3 +58,13 @@ class Tag(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, unique=True, index=True)
     exercises = relationship("Exercise", secondary=ExerciseTag.__table__, back_populates="tags")
+
+class Attempt(Base):
+    __tablename__ = "attempts"
+    id = Column(Integer, primary_key=True, index=True)
+    exercise_id = Column(Integer, ForeignKey("exercises.id"))
+    user_id = Column(Integer, ForeignKey("users.id"))
+    user = relationship("User", back_populates="attempts")
+    code = Column(String)
+    passes = Column(Boolean)
+
