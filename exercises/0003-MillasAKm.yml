@@ -4,7 +4,14 @@ desc: |
     Define una variable con una distancia en millas y devuelve esa distancia en km (p.e. 20 millas son 32.180 km).
     Dato necesario: 1 milla = 1.609 km
 
-instructions: "Programa la función predefinida en el código. A la hora de enviar la respuesta, no imprimas nada"
+instructions: "Programa la función predefinida en el código. A la hora de enviar la respuesta, no imprimas nada."
+
+examples: |
+    # La función NO tiene que imprimir el número
+    # Solo debería devolverlo para imprimirlo con print()
+
+    print(millas_a_kilometros(1)) # Debería imprimir "1.609"
+    print(millas_a_kilometros(20)) # Debería imprimir "32.18"
 
 tags: ["secuencial", "aritmética"]
 

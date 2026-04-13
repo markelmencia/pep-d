@@ -39,6 +39,7 @@ class Exercise(Base):
     name = Column(String)
     desc = Column(String)
     instructions = Column(String)
+    examples = Column(String)
     tags = relationship("Tag", secondary=ExerciseTag.__table__, back_populates="exercises")
     difficulty = Column(Enum(Difficulty))
     code = Column(String)

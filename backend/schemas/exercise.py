@@ -7,6 +7,7 @@ class ExerciseInput(BaseModel):
     desc: str
     tags: Optional[List[str]] = []
     instructions: str
+    examples: str
     difficulty: str
     code: str
     tests: List[test.TestInput]
@@ -17,6 +18,7 @@ class ExerciseOutput(BaseModel):
     desc: str
     tags: List[tag.TagOutput]
     instructions: str
+    examples: str
     difficulty: str
     code: str
     tests: List[test.TestOutput]

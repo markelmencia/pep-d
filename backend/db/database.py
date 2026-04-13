@@ -65,6 +65,7 @@ def load_exercise_files(dir: str, db: Session):
             name=data["name"],
             desc=data["desc"],
             instructions=data["instructions"],
+            examples=data["examples"],
             code=data["code"],
             difficulty=models.Difficulty(data["difficulty"]),
             tags=create_nonexistent_tags(data["tags"], db),
