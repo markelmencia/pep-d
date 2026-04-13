@@ -2,9 +2,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  @layer base {
   body {
-    @apply dark:bg-gray-950 dark:text-white;
+    @apply dark:bg-[#111113] dark:text-white;
   }
+}
 
   h1 {
     @apply text-8xl font-bold
@@ -18,13 +20,22 @@
     @apply text-4xl font-bold
   }
 
+  h4 {
+    @apply text-2xl font-bold
+  }
+
   p {
-    @apply whitespace-pre-wrap
+    @apply whitespace-pre-wrap dark:text-[#9a9a9a] my-2
+  }
+
+  button {
+    @apply cursor-pointer
   }
 }
 
-/* Paleta de colores: Deep Sea Blue
-https://coolors.co/palette/0466c8-0353a4-023e7d-002855-001845-001233-33415c-5c677d-7d8597-979dac 
+/* 
+  Paleta de colores: Deep Sea Blue
+  https://coolors.co/palette/0466c8-0353a4-023e7d-002855-001845-001233-33415c-5c677d-7d8597-979dac 
 */
 
 @theme {
@@ -39,4 +50,12 @@ https://coolors.co/palette/0466c8-0353a4-023e7d-002855-001845-001233-33415c-5c67
   --color-lighter-blue: #0466C8;
   --color-dark-blue: #002855;
   --color-darker-blue: #001845;
+}
+
+/* 
+  Elimina un glitch de renderización de números fantasmas
+  en el editor de Monaco.
+*/
+.monaco-editor .line-numbers::before {
+  display: none;
 }
