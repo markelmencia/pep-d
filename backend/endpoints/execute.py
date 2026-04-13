@@ -33,9 +33,8 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
     async with httpx.AsyncClient() as client:
         response = await client.post(PISTON_API, json=code_json)
         response_json = response.json()["run"]
-
         piston_output = piston.PistonCodeOutput(
-            status=response_json["code"],
+            status=-1 if response_json["code"] is None else response_json["code"],
             stdout=response_json["stdout"],
             stderr=response_json["stderr"],
             message=response_json["message"] if response_json["message"] else ""
@@ -43,6 +42,8 @@ async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_d
 
         return piston_output
 
+# TODO: Testea el signaling (enviar código que no termina de ejecutar... etc)
+# TODO: Considerar aumentar el tiempo de ejecución, stdout...
 @router.post("/checkexercise", response_model=piston.PistonCheckOutput)
 async def check_exercise(piston_input: piston.PistonInput, user=Depends(get_current_user), db: Session = Depends(get_db)):
     # TODO: guardar la respuesta del usuario
