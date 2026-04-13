@@ -3,7 +3,7 @@ import {Link} from "react-router-dom";
 
 export default function Header({}) {
   return (
-  <header className="h-15 border-b-2 border-gray-800 flex items-center px-4">
+  <header className="h-15 border-b-2 flex items-center px-4">
       <nav className="flex justify-between items-center w-full">
         <ul>
           <li>
@@ -15,8 +15,6 @@ export default function Header({}) {
             <img src={userIcon} alt="Logo de usuario" className="w-9 h-9"/>
           </Link>
         </div>
-
-        <a href="http://localhost:8000/auth/google">Login</a>
       </nav>
   </header>
   );
