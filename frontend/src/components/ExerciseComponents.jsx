@@ -2,38 +2,47 @@ import pythonIcon from "../assets/python-light.svg"
 
 export function ExerciseCard({exercise}) {
   return (
-    <div className="inline-block relative border-3 border-dark-gray rounded-xl py-2 px-5 max-w-150 overflow-hidden">
-      {/* Este div hace que el logo salga arriba. 
-      overflow-hidden hace que la parte que sale del div no se vea */}
-      <div className="flex justify-end absolute -right-5 w-25 h-25 -top-5">
-        <img src={pythonIcon} className="opacity-30" alt="Logo de Python"/>
+    <a href={`/exercises/${exercise.id}`}>
+      <div className="inline-block relative border-3 border-[#383838] rounded-xl py-2 px-5 my-3 mx-7 overflow-hidden hover:-translate-y-1 transition-transform duration-200">
+        {/* Este div hace que el logo salga arriba. 
+        overflow-hidden hace que la parte que sale del div no se vea */}
+        <div className="flex justify-end absolute -right-5 w-25 h-25 -top-5">
+          <img src={pythonIcon} className="opacity-30" alt="Logo de Python"/>
+        </div>
+        <div className="my-2">
+          <DifficultyTag difficulty={exercise.difficulty}/>
+        </div>
+        <h3>{exercise.name}</h3>
+        <p className="mt-3">{exercise.desc}</p>
+        <ul className="flex justify-end mb-1">
+          {exercise.tags.map(tag => (
+            <li className="mx-1">
+              <ExerciseTag key={tag.id} tag={tag} />
+            </li>
+          ))}
+          
+        </ul>
       </div>
-      <DifficultyTag difficulty={exercise.difficulty}/>
-      <h3>{exercise.name}</h3>
-      <p className="mt-3">{exercise.desc}</p>
-      <div className="flex justify-end mb-1">
-        {exercise.tags.map(tag => (
-          <ExerciseTag key={tag.id} tag={tag} />
-        ))}
-    </div>
-        
-    </div>
+    </a>
   );
 }
 
-export function DifficultyTag({difficulty}) {
+{/* TODO: considerar la idea de tests ocultos */}
 
-  const difficultyName = {
-    1: "Fácil",
-    2: "Medio",
-    3: "Difícil",
-  }
+const difficultyName = {
+  1: "Fácil",
+  2: "Medio",
+  3: "Difícil",
+}
+
+export function DifficultyTag({difficulty}) {
+  // TODO: hay un problema con los exercise tag cuando hace las ventana menos ancha
   return (
-    <div className={`text-sm 
+    <div className={`text-[14px] 
       inline-block 
       border-2 
       rounded-lg
-      my-2
+      font-bold
       px-2
       ${difficulty === "1" ? "border-green-600 bg-green-600" : 
         difficulty === "2" ? "border-orange-600 bg-orange-600" : "border-red-600 bg-red-600"
@@ -43,30 +52,106 @@ export function DifficultyTag({difficulty}) {
   );
 }
 
+const tagColors = [
+  "border-blue-300 text-blue-200",
+  "border-green-300 text-green-200",
+  "border-orange-300 text-orange-200",
+  "border-blue-400 text-blue-300",
+  "border-green-400 text-green-300",
+  "border-orange-400 text-orange-300",
+  "border-purple-400 text-purple-300",
+  "border-blue-500 text-blue-400",
+  "border-purple-500 text-purple-400",
+  "border-yellow-500 text-yellow-400",
+  "border-green-500 text-green-400",
+  "border-orange-500 text-orange-400",
+]
+
 export function ExerciseTag({tag}) {
+  // Esto escoge un color de la lista en función de su ID
+  const color = tagColors[tag.id % tagColors.length];
   return (
+    
     <div className={`text-xs 
       inline-block 
-      border
-      border-light-gray
+      border-2
+      font-bold
       rounded-full
-      text-lighter-gray
+      ${color}
       p-1
       px-2
-      mr-1
-      mt-3
       `}>
       {tag.name}
     </div>
   );
 }
 
-export function ExerciseSidebar({exercises}) {
+export function ExerciseSidebar({onSearch, tags}) {
+
   return (
-  <aside class="fixed left-0 mt-15 top-0 h-screen w-100 border-r-2 border-gray-800">
-    <ul>
+  <aside className="fixed left-0 mt-15 top-0 h-screen w-100 border-r-2 border-[#383838]">
+    <ul className="p-5">
+      <li className="flex justify-center">
+        <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => onSearch(e.target.value)} placeholder="Buscar ejercicio..."/>
+      </li>
+
       <li>
-        Sidebar
+        <h4 className="mb-3">Filtrar por...</h4>
+      </li>
+
+      <li className="mb-5">
+        <div className="inline-block border-2 px-3 font-bold rounded-2xl">
+          Completados
+        </div>
+      </li>
+
+      <li className="mb-3">
+        <h5 className="mb-2">Lenguaje</h5>
+        <ul>
+          <li className="inline-block mr-2 border border-[#005791] bg-[#005791] rounded-2xl text-[13px] font-bold px-2">
+              <div>
+                Python
+              </div>
+          </li>
+
+          <li className="inline-block mr-2 border border-[#b20027d6] bg-[#b20027d6] rounded-2xl text-[13px] font-bold px-2">
+              <div>
+                Java
+              </div>
+          </li>
+
+          <li className="inline-block mr-2 border border-[#0082d8] bg-[#0082d8] rounded-2xl text-[13px] font-bold px-2">
+              <div>
+                C
+              </div>
+          </li>
+        </ul>
+      </li>
+
+      <li className="mb-3">
+        <h5 className="mb-2">Dificultad</h5>
+        <ul>
+          <li className="inline-block mr-2">
+              <DifficultyTag difficulty={"1"}/>
+          </li>
+          <li className="inline-block mr-2">
+              <DifficultyTag difficulty={"2"}/>
+          </li>
+          <li className="inline-block mr-2">
+              <DifficultyTag difficulty={"3"}/>
+          </li>
+        </ul>
+      </li>
+
+      <li className="mb-5">
+        <h5>Tags</h5>
+        <ul>
+          {tags.map(tag => (
+            <li className=" mr-2 my-1 m inline-block" key={tag.id}>
+              <ExerciseTag tag={tag} />
+            </li>
+          ))}
+        </ul>
       </li>
     </ul>
   </aside>

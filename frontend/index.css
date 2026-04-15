@@ -24,6 +24,10 @@
     @apply text-2xl font-bold
   }
 
+  h5 {
+    @apply text-xl font-bold
+  }
+
   p {
     @apply whitespace-pre-wrap dark:text-[#9a9a9a] my-2
   }

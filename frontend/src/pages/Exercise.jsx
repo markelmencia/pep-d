@@ -18,7 +18,11 @@ function Landing() {
   const [exercise, setExercise] = useState([]);
   const [codeOutput, setCodeOutput] = useState('');
   const [status, setStatus] = useState('');
+  const [completed, setCompleted] = useState(false);
+  const [tests, setTests] = useState([])
+  const [completedTests, setCompletedTests] = useState(0)
   const [displayCode, setDisplayCode] = useState(false);
+  const [displayResult, setDisplayResult] = useState(false);
   const editorReference = useRef(null)
 
   // Obtiene una referencia del editor, para poder obtener el texto escrito
@@ -28,6 +32,7 @@ function Landing() {
 
   function closeCodeWindow() {
     setDisplayCode(false)
+    setDisplayResult(false)
   }
 
   async function executeCode() {
@@ -37,10 +42,10 @@ function Landing() {
     const message = data.message;
     const stdout = data.stdout;
     const stderr = data.stderr;
+    setDisplayResult(false)
     setDisplayCode(true)
 
     if (status == 0) {
-      console.log(stdout)
       setCodeOutput(stdout)
     } else {
       setCodeOutput(`${message}\n${stdout}\n${stderr}`)
@@ -52,6 +57,19 @@ function Landing() {
   async function checkExercise() {
     const code = editorReference.current.getValue();
     const data = await executionAPI.checkExercise(code, exercise.id)
+    setCompleted(data.completed == true)
+    setDisplayResult(true)
+    setDisplayCode(false)
+    setTests(data.tests)
+
+    var completedCount = 0
+    for (var test of data.tests) {
+      if (test.passed) {
+        completedCount++
+      }
+    }
+
+    setCompletedTests(completedCount)
     console.log(data)
   }
 
@@ -100,11 +118,13 @@ function Landing() {
             <DifficultyTag difficulty={exercise.difficulty}/>
             <h2>{exercise.name}</h2>
           </div>
-          <div className="flex mb-4">
+          <ul className="flex my-3">
             {exercise.tags.map(tag => (
-              <ExerciseTag key={tag.id} tag={tag} />
+              <li className='mx-1'>
+                <ExerciseTag key={tag.id} tag={tag} />
+              </li>
             ))}
-          </div>
+          </ul>
           <h3>Descripción</h3>
           <p>{exercise.desc}</p>
           <h3 className='my-2'>Ejemplos</h3>
@@ -116,7 +136,7 @@ function Landing() {
         </div>
 
         <div className="flex flex-col m-5 ml-3 overflow-hidden">
-          <Editor className='border-3 py-5 bg-[#1E1E1E] border-[#383838]' height={displayCode ? "50%" : "100%"}
+          <Editor className='border-3 py-5 bg-[#1E1E1E] border-[#383838]' height={displayCode || displayResult ? "50%" : "100%"}
             loading={<p>Cargando editor...</p>}
             options={{
               fontSize: 17,
@@ -127,7 +147,7 @@ function Landing() {
             onMount={getReference}
           />
 
-          {displayCode && <div className='border-3 border-[#383838] h-[45%] mt-5 flex flex-col'>
+          {displayCode && <div className='min-h-0 border-3 border-[#383838] h-[45%] mt-5 flex flex-col'>
             <div className='dark:bg-[#222222] border-b-3 border-[#383838] flex justify-between items-center'>
               <h4 className='m-2 ml-3'>
                 Ejecución
@@ -143,6 +163,44 @@ function Landing() {
             </div>
             <div className='dark:bg-[#222222] flex px-2 mt-auto justify-end'>
              <p className='text-[13px]'>{`codigo de estado: ${status}`}</p>
+            </div>
+          </div>}
+
+          {displayResult && <div className={`border-3 ${completed ? "border-green-300" : "border-red-500"} h-[45%] mt-5 flex flex-col min-h-0`}>
+            <div className={`${completed ? "border-green-300" : "border-red-500"} dark:bg-[#222222] border-b-3 flex justify-between items-center`}>
+              <h4 className='m-2 ml-3'>
+                Resultados
+              </h4>
+              <div className="mr-3">
+                <button onClick={closeCodeWindow}><h4>X</h4></button>
+              </div>
+            </div>
+            <div className={``}>
+              <p className={`text-xl font-bold m-2 ml-3 ${completed ? "text-green-300" : "text-red-500"}`}>{completed ? "Ejercicio completado!" : "Ejercicio incorrecto"}</p>
+            </div>
+            <div className='p-3 overflow-auto'>
+              {tests.map((test, i) => (
+                <div key={i}>
+                  <h4>{`Test ${i + 1}`}</h4>
+                  <ShikiHighlighter language="python" theme="ayu-dark">
+                    {`# Código ejecutado:\n${test.test_code}`}
+                  </ShikiHighlighter>
+                  <div className='flex'>
+                    <div className='inline-block'>
+                      <p className='mx-3 font-bold text-white'>Salida esperada</p>
+                      <p className='mx-3 text-white'>{`${test.expected_output}`}</p>
+                    </div>
+                    <div className='inline-block'>
+                      <p className={`mx-3 font-bold ${test.expected_output == test.actual_output ? "text-green-300" : "text-red-500"}`}>Salida obtenida</p>
+                      <p className={`mx-3 ${test.expected_output == test.actual_output ? "text-green-300" : "text-red-500"}`}>{`${test.actual_output}`}</p>
+                    </div>
+                  </div>
+                  <hr className='my-2 text-[#383838]'/>
+                </div>
+              ))}
+            </div>
+            <div className='dark:bg-[#222222] flex px-2 mt-auto justify-end'>
+             <p className='text-[13px]'>{`Tests completados: ${completedTests}/${tests.length}`}</p>
             </div>
           </div>}
 
