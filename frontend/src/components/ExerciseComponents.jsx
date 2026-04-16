@@ -16,11 +16,10 @@ export function ExerciseCard({exercise}) {
         <p className="mt-3">{exercise.desc}</p>
         <ul className="flex justify-end mb-1">
           {exercise.tags.map(tag => (
-            <li className="mx-1">
-              <ExerciseTag key={tag.id} tag={tag} />
+            <li className="mx-1"  key={tag.id}>
+              <ExerciseTag tag={tag} />
             </li>
           ))}
-          
         </ul>
       </div>
     </a>
@@ -30,9 +29,9 @@ export function ExerciseCard({exercise}) {
 {/* TODO: considerar la idea de tests ocultos */}
 
 const difficultyName = {
-  1: "Fácil",
-  2: "Medio",
-  3: "Difícil",
+  "1": "Fácil",
+  "2": "Medio",
+  "3": "Difícil",
 }
 
 export function DifficultyTag({difficulty}) {
@@ -45,7 +44,7 @@ export function DifficultyTag({difficulty}) {
       font-bold
       px-2
       ${difficulty === "1" ? "border-green-600 bg-green-600" : 
-        difficulty === "2" ? "border-orange-600 bg-orange-600" : "border-red-600 bg-red-600"
+        difficulty === "2" ? "border-orange-500 bg-orange-500" : "border-red-600 bg-red-600"
       }`}>
       {difficultyName[difficulty]}
     </div>
@@ -86,11 +85,11 @@ export function ExerciseTag({tag}) {
   );
 }
 
-export function ExerciseSidebar({onSearch, tags}) {
-
+export function ExerciseSidebar({onSearch, tags, selectedDifficulties, selectedTags, difficultyQueryParamHandler, tagQueryParamHandler}) {
+  // TODO: filtrar por completados no debería salir en un usuario no logueado
   return (
   <aside className="fixed left-0 mt-15 top-0 h-screen w-100 border-r-2 border-[#383838]">
-    <ul className="p-5">
+    <ul className="p-7">
       <li className="flex justify-center">
         <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => onSearch(e.target.value)} placeholder="Buscar ejercicio..."/>
       </li>
@@ -131,15 +130,13 @@ export function ExerciseSidebar({onSearch, tags}) {
       <li className="mb-3">
         <h5 className="mb-2">Dificultad</h5>
         <ul>
-          <li className="inline-block mr-2">
-              <DifficultyTag difficulty={"1"}/>
-          </li>
-          <li className="inline-block mr-2">
-              <DifficultyTag difficulty={"2"}/>
-          </li>
-          <li className="inline-block mr-2">
-              <DifficultyTag difficulty={"3"}/>
-          </li>
+          {Object.keys(difficultyName).map(num => (
+            <li key={num} className="inline-block mr-2 cursor-pointer" onClick={() => difficultyQueryParamHandler(num)}>
+              <div className={`inline-block rounded-lg ${selectedDifficulties.includes(num) ? "outline-2" : ""}`}>
+                <DifficultyTag difficulty={num} />
+              </div>
+            </li>
+          ))}
         </ul>
       </li>
 
@@ -147,8 +144,10 @@ export function ExerciseSidebar({onSearch, tags}) {
         <h5>Tags</h5>
         <ul>
           {tags.map(tag => (
-            <li className=" mr-2 my-1 m inline-block" key={tag.id}>
-              <ExerciseTag tag={tag} />
+            <li className=" mr-2 my-1 m inline-block cursor-pointer" key={tag.id} onClick={() => tagQueryParamHandler(tag.name)}>
+              <div className={`inline-block rounded-2xl ${selectedTags.includes(tag.name) ? "outline-2" : ""}`}>
+                <ExerciseTag tag={tag} />
+              </div>
             </li>
           ))}
         </ul>
