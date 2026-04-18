@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, Enum, CheckConstraint
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, Enum, CheckConstraint, DateTime
 from sqlalchemy.orm import relationship
 from db.base import Base
 import enum
@@ -19,6 +19,7 @@ class ExerciseUser(Base):
     id = Column(Integer, primary_key=True, index=True)
     exercise_id = Column(Integer, ForeignKey("exercises.id"))
     user_id = Column(Integer, ForeignKey("users.id"))
+    date = Column(DateTime, nullable=False)
 
 class User(Base):
     __tablename__ = "users"
@@ -68,4 +69,5 @@ class Attempt(Base):
     user = relationship("User", back_populates="attempts")
     code = Column(String)
     passes = Column(Boolean)
+    date = Column(DateTime, nullable=False)
 
