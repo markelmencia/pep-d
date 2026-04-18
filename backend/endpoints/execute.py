@@ -111,7 +111,7 @@ async def check_exercise(piston_input: piston.PistonInput, user=Depends(get_curr
 
         if piston_output.completed:
             if db_user not in db_exercise.completed_by:
-                db_completion = models.ExerciseUser(
+                db_completion = models.Completion(
                     exercise_id = db_exercise.id,
                     user_id = db_user.id,
                     date = datetime.datetime.now()

@@ -14,7 +14,7 @@ class ExerciseTag(Base):
     exercise_id = Column(Integer, ForeignKey("exercises.id"))
     tag_id = Column(Integer, ForeignKey("tags.id"))
 
-class ExerciseUser(Base):
+class Completion(Base):
     __tablename__ = "exercise_user"
     id = Column(Integer, primary_key=True, index=True)
     exercise_id = Column(Integer, ForeignKey("exercises.id"))
@@ -27,7 +27,7 @@ class User(Base):
     username = Column(String, unique=True, nullable=False)
     sub = Column(String, unique=True, index=True, nullable=False)
     is_admin = Column(Boolean, default=False)
-    completed_exercises = relationship("Exercise", secondary=ExerciseUser.__table__, back_populates="completed_by")
+    completed_exercises = relationship("Exercise", secondary=Completion.__table__, back_populates="completed_by")
     attempts = relationship("Attempt", back_populates="user")
 
     __table_args__ = (
@@ -45,7 +45,7 @@ class Exercise(Base):
     difficulty = Column(Enum(Difficulty))
     code = Column(String)
     tests = relationship("Test", back_populates="exercise")
-    completed_by = relationship("User", secondary=ExerciseUser.__table__, back_populates="completed_exercises")
+    completed_by = relationship("User", secondary=Completion.__table__, back_populates="completed_exercises")
 
 class Test(Base):
     __tablename__ = "tests"
