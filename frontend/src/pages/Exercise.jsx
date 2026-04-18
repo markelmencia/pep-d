@@ -10,7 +10,7 @@ import pythonIcon from "../assets/python-light.svg"
 
 {/*TODO: ventanas mejores de error*/}
 
-function Landing() {
+function Exercise() {
 
   const {id} = useParams()
   const [error, setError] = useState(null);
@@ -23,6 +23,7 @@ function Landing() {
   const [completedTests, setCompletedTests] = useState(0)
   const [displayCode, setDisplayCode] = useState(false);
   const [displayResult, setDisplayResult] = useState(false);
+  const [displayRanking, setDisplayRanking] = useState(false);
   const editorReference = useRef(null)
 
   // Obtiene una referencia del editor, para poder obtener el texto escrito
@@ -33,6 +34,10 @@ function Landing() {
   function closeCodeWindow() {
     setDisplayCode(false)
     setDisplayResult(false)
+  }
+
+  function switchRankingWindow() {
+    setDisplayRanking(!displayRanking)
   }
 
   async function executeCode() {
@@ -70,7 +75,6 @@ function Landing() {
     }
 
     setCompletedTests(completedCount)
-    console.log(data)
   }
 
   useEffect(() => {
@@ -107,66 +111,96 @@ function Landing() {
     }
 
     return (
+    // TODO: parece haber problemas con el zoom y el overflow
     <div className='h-screen flex flex-col'>
       <Header />
-      <div className="grid grid-cols-2 flex-1 overflow-hidden">
-        <div className="flex relative flex-col p-6 border-3 border-[#383838] m-5 mr-3 overflow-x-hidden overflow-y-auto flex-1">
-          <div className="flex justify-end absolute -right-10 w-50 h-50 -top-10">
-            <img src={pythonIcon} className="opacity-30" alt="Logo de Python"/>
+      <div className="mx-2 mt-2 grid grid-cols-2 flex-1 gap-2 min-h-0">
+        <div className='flex flex-col h-full min-h-0'>
+          <div className={`flex relative flex-col p-6 border-3 border-[#383838] overflow-x-hidden overflow-y-auto flex-1`}>
+            <div className="flex justify-end absolute -right-10 w-50 h-50 -top-10">
+              <img src={pythonIcon} className="opacity-30" alt="Logo de Python"/>
+            </div>
+            <div className="flex items-center gap-2">
+              <DifficultyTag difficulty={exercise.difficulty}/>
+              <h2>{exercise.name}</h2>
+            </div>
+            <ul className="flex my-3">
+              {exercise.tags.map(tag => (
+                <li className='mx-1'  key={tag.id}>
+                  <ExerciseTag tag={tag} />
+                </li>
+              ))}
+            </ul>
+            <h3>Descripción</h3>
+            <p>{exercise.desc}</p>
+            <h3 className='my-2'>Ejemplos</h3>
+            <ShikiHighlighter language="python" theme="ayu-dark">
+              {exercise.examples}
+            </ShikiHighlighter>
+            <h3 className='my-2'>Instrucciones</h3>
+            <p>{exercise.instructions}</p>
           </div>
-          <div className="flex items-center gap-2">
-            <DifficultyTag difficulty={exercise.difficulty}/>
-            <h2>{exercise.name}</h2>
+
+          <div className={`border-b-3 border-x-3 border-[#383838] ${displayRanking ? "h-[calc(50%-6px)]" : ""} flex flex-col min-h-0 ${displayRanking ? "h-[50%]" : ""}`}>
+            <div onClick={switchRankingWindow} className={`cursor-pointer border-[#383838] ${displayRanking ? "border-b-3" : ""} dark:bg-[#222222] flex items-center`}>
+              <h4 className='m-2 ml-3'>
+                Ranking
+              </h4>
+              <h3>
+                ^
+              </h3>
+            </div>
+
+            {displayRanking &&
+              <div className='flex flex-1 flex-col min-h-0'>
+                <div className='border-b-3 border-[#383838] flex-1 min-h-0 overflow-auto'>
+                  <ul>
+                    {exercise.completed_by.map((user) => (
+                    <li>{user.username}</li> // TODO: Marcar si el usuario es el logueado
+                    ))}
+                  </ul>
+                </div>
+
+                <div className='dark:bg-[#222222] flex px-2 shrink-0 justify-end'>
+                  <p className='text-[13px]'>{`Soluciones totales: ${exercise.completed_by.length}`}</p>
+                </div>
+              </div> 
+            }
           </div>
-          <ul className="flex my-3">
-            {exercise.tags.map(tag => (
-              <li className='mx-1'>
-                <ExerciseTag key={tag.id} tag={tag} />
-              </li>
-            ))}
-          </ul>
-          <h3>Descripción</h3>
-          <p>{exercise.desc}</p>
-          <h3 className='my-2'>Ejemplos</h3>
-          <ShikiHighlighter language="python" theme="ayu-dark">
-            {exercise.examples}
-          </ShikiHighlighter>
-          <h3 className='my-2'>Instrucciones</h3>
-          <p>{exercise.instructions}</p>
         </div>
 
-        <div className="flex flex-col m-5 ml-3 overflow-hidden">
-          <Editor className='border-3 py-5 bg-[#1E1E1E] border-[#383838]' height={displayCode || displayResult ? "50%" : "100%"}
-            loading={<p>Cargando editor...</p>}
-            options={{
-              fontSize: 17,
-             }}
-            defaultLanguage="python"
-            theme="vs-dark"
-            defaultValue={exercise.code} 
-            onMount={getReference}
-          />
+        <div className="flex flex-col h-full min-h-0 gap-2">
+          <div className={`bg-[#1E1E1E] border-3 border-[#383838] ${displayCode || displayResult ? "h-[50%]" : "h-full"}`}>
+            <Editor className='py-5' height="100%"
+              loading={<p>Cargando editor...</p>}
+              options={{
+                fontSize: 17,
+              }}
+              defaultLanguage="python"
+              theme="vs-dark"
+              defaultValue={exercise.code} 
+              onMount={getReference}
+            />
+          </div>
 
-          {displayCode && <div className='min-h-0 border-3 border-[#383838] h-[45%] mt-5 flex flex-col'>
-            <div className='dark:bg-[#222222] border-b-3 border-[#383838] flex justify-between items-center'>
-              <h4 className='m-2 ml-3'>
-                Ejecución
-              </h4>
+          {displayCode && <div className={`min-h-0 border-3 ${displayCode || displayResult ? "h-[calc(50%-6px)]" : "h-full"} border-[#383838] flex-1 flex flex-col overflow-hidden`}>
+            <div className='dark:bg-[#222222] border-b-3 border-[#383838] flex justify-between items-center shrink-0'>
+              <h4 className='m-2 ml-3'>Ejecución</h4>
               <div className="mr-3">
                 <button onClick={closeCodeWindow}><h4>X</h4></button>
               </div>
             </div>
-            <div className='m-3 overflow-auto'>
+            <div className='m-3 overflow-auto flex-1 min-h-0'>
               <p className={`font-mono m-0 ${status != 0 ? "text-red-500" : ""}`}>
                 {codeOutput}
               </p>
             </div>
-            <div className='dark:bg-[#222222] flex px-2 mt-auto justify-end'>
-             <p className='text-[13px]'>{`codigo de estado: ${status}`}</p>
+            <div className='dark:bg-[#222222] flex px-2 shrink-0 justify-end'>
+              <p className='text-[13px]'>{`Código de estado: ${status}`}</p>
             </div>
           </div>}
 
-          {displayResult && <div className={`border-3 ${completed ? "border-green-300" : "border-red-500"} h-[45%] mt-5 flex flex-col min-h-0`}>
+          {displayResult && <div className={`border-3 gap-3 ${completed ? "border-green-300" : "border-red-500"} flex-1 flex flex-col overflow-hidden`}>
             <div className={`${completed ? "border-green-300" : "border-red-500"} dark:bg-[#222222] border-b-3 flex justify-between items-center`}>
               <h4 className='m-2 ml-3'>
                 Resultados
@@ -178,7 +212,7 @@ function Landing() {
             <div className={``}>
               <p className={`text-xl font-bold m-2 ml-3 ${completed ? "text-green-300" : "text-red-500"}`}>{completed ? "Ejercicio completado!" : "Ejercicio incorrecto"}</p>
             </div>
-            <div className='p-3 overflow-auto'>
+            <div className='p-3 overflow-auto flex-1 min-h-0'>
               {tests.map((test, i) => (
                 <div key={i}>
                   <h4>{`Test ${i + 1}`}</h4>
@@ -203,15 +237,14 @@ function Landing() {
              <p className='text-[13px]'>{`Tests completados: ${completedTests}/${tests.length}`}</p>
             </div>
           </div>}
-
-          <div className='flex items-center gap-2 my-2'>
-            <button onClick={checkExercise} className='my-1 p-1 px-2 bg-green-400 border border-green-400 rounded-xl font-bold'>Comprobar ejercicio</button>
-            <button onClick={executeCode} className='my-1 p-1 px-2 border-2 rounded-xl font-bold'>Ejecutar código</button>
-          </div>
         </div>
+      </div>
+      <div className='flex items-center justify-end gap-2 my-2'>
+        <button onClick={checkExercise} className='my-1 p-1 px-2 bg-green-400 border border-green-400 rounded-xl font-bold'>Comprobar ejercicio</button>
+        <button onClick={executeCode} className='my-1 p-1 px-2 border-2 rounded-xl font-bold'>Ejecutar código</button>
       </div>
     </div>
     );
 }
 
-export default Landing
+export default Exercise
