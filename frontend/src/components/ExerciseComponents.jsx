@@ -1,4 +1,6 @@
-import pythonIcon from "../assets/python-light.svg"
+import pythonLogo from "../assets/python-light.svg"
+import javaLogo from "../assets/java.svg"
+import cLogo from "../assets/c.svg"
 
 export function ExerciseCard({exercise}) {
   return (
@@ -7,7 +9,7 @@ export function ExerciseCard({exercise}) {
         {/* Este div hace que el logo salga arriba. 
         overflow-hidden hace que la parte que sale del div no se vea */}
         <div className="flex justify-end absolute -right-5 w-25 h-25 -top-5">
-          <img src={pythonIcon} className="opacity-30" alt="Logo de Python"/>
+          <img src={exercise.language === "python" ? pythonLogo: exercise.language === "java" ? javaLogo : cLogo} className="opacity-30" alt="Logo de Python"/>
         </div>
         <div className="my-2">
           <DifficultyTag difficulty={exercise.difficulty}/>
@@ -85,7 +87,7 @@ export function ExerciseTag({tag}) {
   );
 }
 
-export function ExerciseSidebar({onSearch, tags, selectedDifficulties, selectedTags, difficultyQueryParamHandler, tagQueryParamHandler}) {
+export function ExerciseSidebar({onSearch, tags, selectedDifficulties, selectedTags, difficultyQueryParamHandler, tagQueryParamHandler, languageQueryParamHandler, selectedLanguages}) {
   // TODO: filtrar por completados no debería salir en un usuario no logueado
   return (
   <aside className="fixed left-0 mt-15 top-0 h-screen w-100 border-r-2 border-[#383838]">
@@ -107,19 +109,19 @@ export function ExerciseSidebar({onSearch, tags, selectedDifficulties, selectedT
       <li className="mb-3">
         <h5 className="mb-2">Lenguaje</h5>
         <ul>
-          <li className="inline-block mr-2 border border-[#005791] bg-[#005791] rounded-2xl text-[13px] font-bold px-2">
+          <li onClick={() => languageQueryParamHandler("python")} className={`${selectedLanguages.includes("python") ? "outline-2" : ""} cursor-pointer inline-block mr-2 border border-[#005791] bg-[#005791] rounded-2xl text-[13px] font-bold px-2`}>
               <div>
                 Python
               </div>
           </li>
 
-          <li className="inline-block mr-2 border border-[#b20027d6] bg-[#b20027d6] rounded-2xl text-[13px] font-bold px-2">
+          <li onClick={() => languageQueryParamHandler("java")} className={`${selectedLanguages.includes("java") ? "outline-2" : ""} cursor-pointer inline-block mr-2 border border-[#F44336] bg-[#F44336] rounded-2xl text-[13px] font-bold px-2`}>
               <div>
                 Java
               </div>
           </li>
 
-          <li className="inline-block mr-2 border border-[#0082d8] bg-[#0082d8] rounded-2xl text-[13px] font-bold px-2">
+          <li onClick={() => languageQueryParamHandler("c")} className={`${selectedLanguages.includes("c") ? "outline-2" : ""} cursor-pointer inline-block mr-2 border border-[#0082d8] bg-[#0082d8] rounded-2xl text-[13px] font-bold px-2`}>
               <div>
                 C
               </div>
