@@ -53,18 +53,40 @@ function Exercises() {
   // Esta se encarga de los tags
   // El funcionamiento es el mismo que setDifficultyParams()
   function setTagParams(tag) {
-  setSearchParams(params => {
-    if (selectedTags.includes(tag)) {
-      const updatedTags = selectedTags.filter(t => t !== tag);
-      if (updatedTags.length > 0) {
-        params.set('tags', updatedTags.join(','))
+    setSearchParams(params => {
+      if (selectedTags.includes(tag)) {
+        const updatedTags = selectedTags.filter(t => t !== tag);
+        if (updatedTags.length > 0) {
+          params.set('languages', updatedTags.join(','))
+        } else {
+          params.delete('languages')
+        }
       } else {
-        params.delete('tags')
+        params.set('languages', [...selectedTags, tag].join(','));
       }
-    } else {
-      params.set('tags', [...selectedTags, tag].join(','));
-    }
-    return params;
+      return params;
+    });
+  }
+
+  let selectedLanguages = []
+  const queryLanguages = searchParams.get('languages');
+  if (queryLanguages) {
+    selectedLanguages = queryLanguages.split(',');
+  }
+
+  function setLanguageParams(language) {
+    setSearchParams(params => {
+      if (selectedLanguages.includes(language)) {
+        const updatedLanguages = selectedLanguages.filter(t => t !== language);
+        if (updatedLanguages.length > 0) {
+          params.set('languages', updatedLanguages.join(','))
+        } else {
+          params.delete('languages')
+        }
+      } else {
+        params.set('languages', [...selectedLanguages, language].join(','));
+      }
+      return params;
     });
   }
 
@@ -72,7 +94,8 @@ function Exercises() {
     const searchedExercises = searchInput === '' || exercise.name.toLowerCase().includes(searchInput.toLowerCase());
     const difficultyExercises = selectedDifficulties.length === 0 || selectedDifficulties.includes(exercise.difficulty);
     const tagExercises = selectedTags.length === 0 || exercise.tags.some(tag => selectedTags.includes(tag.name));
-    return searchedExercises && difficultyExercises && tagExercises;
+    const languageExercises = selectedLanguages.length === 0 || selectedLanguages.includes(exercise.language);
+    return searchedExercises && difficultyExercises && tagExercises && languageExercises;
   });
   
   useEffect(() => {
@@ -80,7 +103,7 @@ function Exercises() {
       try {
         const [exercisesData, tagsData] = await Promise.all([
           exerciseAPI.getExercises(),
-          tagAPI.getTags()
+          tagAPI.getTags(),
         ]);
         setExercises(exercisesData);
         setTags(tagsData);
@@ -116,7 +139,7 @@ function Exercises() {
   return (
     <div className='h-screen overflow-hidden'>
       <Header />
-      <ExerciseSidebar onSearch={setSearchInput} tags={tags} selectedDifficulties={selectedDifficulties} selectedTags={selectedTags} difficultyQueryParamHandler={setDifficultyParams} tagQueryParamHandler={setTagParams}/>
+      <ExerciseSidebar onSearch={setSearchInput} tags={tags} selectedDifficulties={selectedDifficulties} selectedTags={selectedTags} difficultyQueryParamHandler={setDifficultyParams} tagQueryParamHandler={setTagParams} languageQueryParamHandler={setLanguageParams} selectedLanguages={selectedLanguages}/>
       <main className="ml-100 overflow-y-auto h-[calc(100vh-60px)]">
         <h2 className="my-6 mx-15">Ejercicios</h2>
         <ul className="grid grid-cols-2 mx-10">
