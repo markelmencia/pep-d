@@ -16,6 +16,12 @@ import models
 
 router = APIRouter()
 
+difficulty_to_points = {
+    models.Difficulty.easy: 100,
+    models.Difficulty.medium: 250,
+    models.Difficulty.hard: 500,
+}
+
 SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 if not SECRET_KEY:
     raise RuntimeError("JWT_SECRET_KEY not set")
@@ -117,9 +123,12 @@ async def register_user(request: Request, user: user.UserInput, db: Session = De
     if len(user.username.strip()) < 3:
         raise HTTPException(status_code=409, detail="El nombre de usuario debe contener más de tres caracteres")
     
+    if len(user.username.strip()) > 20:
+        raise HTTPException(status_code=409, detail="El nombre de usuario no puede contener más de 20 caracteres")
+    
     sub = request.session.get("pending_user", {}).get("google_sub")
 
-    db_user = models.User(username=user.username, sub=sub)
+    db_user = models.User(username=user.username, sub=sub, join_date=datetime.now())
     try:
         db.add(db_user)
         db.commit()
@@ -155,15 +164,30 @@ async def pending_check(request: Request):
     return {"message": "ok"}
 
 # Devuelve el usuario en base a su cookie
-@router.get("/me")
-async def me(user=Depends(get_current_user), db: Session=Depends(get_db)):
-    if not user:
+@router.get("/me", response_model=user.UserDetailOutput)
+async def me(user_data=Depends(get_current_user), db: Session=Depends(get_db)):
+    if not user_data:
         raise HTTPException(status_code=404, detail="Sesión no iniciada")
 
-    db_user = db.query(models.User).filter(models.User.sub == user["sub"]).first()
+    db_user = db.query(models.User).filter(models.User.sub == user_data["sub"]).first()
     if not db_user:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
-    return db_user
+    
+    points = 0
+    for completion in db_user.completions:
+        points += difficulty_to_points[completion.exercise.difficulty]
+    
+    user_response = user.UserDetailOutput(
+        id = db_user.id,
+        username = db_user.username,
+        is_admin = db_user.is_admin,
+        completions = db_user.completions,
+        join_date = db_user.join_date,
+        total_attempts = len(db_user.attempts), 
+        points = points
+    )
+
+    return user_response
 
 # Cierra la sesión
 @router.get("/logout")
