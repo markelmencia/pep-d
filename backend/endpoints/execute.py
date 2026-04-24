@@ -110,7 +110,13 @@ async def check_exercise(piston_input: piston.PistonInput, user=Depends(get_curr
         db_user.attempts.append(db_attempt)
 
         if piston_output.completed:
-            if db_user not in db_exercise.completed_by:
+            found = False
+            for completion in db_exercise.completions:
+                if completion.user == db_user:
+                    found = True
+                    break
+            
+            if not found:
                 db_completion = models.Completion(
                     exercise_id = db_exercise.id,
                     user_id = db_user.id,
