@@ -3,11 +3,24 @@ import {Link} from "react-router-dom";
 
 export default function Header({}) {
   return (
-  <header className="h-15 border-b-2 flex items-center px-4">
-      <nav className="flex justify-between items-center w-full">
-        <ul>
+  <header className="h-15 relative border-b-2 flex items-center px-4">
+      <nav className="flex justify-between items-center w-full h-full">
+        <ul className="flex items-stretch h-full">
           <li>
-            El header
+            <Link to={"/"} className="flex items-center h-full">
+              <h3>PEP-<span className="text-[#0153ce]">D</span> <span className="mx-4 h-6 border-l-2"></span></h3>
+            </Link>
+          </li>
+          <li className="1 hover:bg-white hover:text-black transition-all duration-200 px-2 flex items-center h-full">
+            <Link to={"/exercises"} className="h-full flex items-center">
+              <h4 className="font-normal">Ejercicios</h4>
+            </Link>
+          </li>
+
+          <li className=" hover:bg-white hover:text-black transition-all duration-200 px-2 flex items-center h-full">
+            <Link to={"/ranking"} className="h-full flex items-center">
+              <h4 className="font-normal">Ranking</h4>
+            </Link>
           </li>
         </ul>
         <div className="flex border-3 rounded-full">
