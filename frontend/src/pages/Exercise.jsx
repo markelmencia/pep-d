@@ -6,7 +6,9 @@ import Editor from '@monaco-editor/react';
 import Header from "../components/Header"
 import { DifficultyTag, ExerciseTag } from '../components/ExerciseComponents';
 import ShikiHighlighter from "react-shiki";
-import pythonIcon from "../assets/python-light.svg"
+import pythonLogo from "../assets/python-light.svg"
+import javaLogo from "../assets/java.svg"
+import cLogo from "../assets/c.svg"
 
 {/*TODO: ventanas mejores de error*/}
 
@@ -81,6 +83,7 @@ function Exercise() {
     const fetchExercise = async () => {
       try {
         const data = await exerciseAPI.getExercise(id);
+          data.completions.sort((a, b) => new Date(a.date) - new Date(b.date))
           setExercise(data);
         } catch (err) {
           setError(err.message);
@@ -118,7 +121,7 @@ function Exercise() {
         <div className='flex flex-col h-full min-h-0'>
           <div className={`flex relative flex-col p-6 border-3 border-[#383838] overflow-x-hidden overflow-y-auto flex-1`}>
             <div className="flex justify-end absolute -right-10 w-50 h-50 -top-10">
-              <img src={pythonIcon} className="opacity-30" alt="Logo de Python"/>
+              <img src={exercise.language === "python" ? pythonLogo: exercise.language === "java" ? javaLogo : cLogo} className="opacity-30" alt="Logo de Python"/>
             </div>
             <div className="flex items-center gap-2">
               <DifficultyTag difficulty={exercise.difficulty}/>
@@ -155,14 +158,29 @@ function Exercise() {
               <div className='flex flex-1 flex-col min-h-0'>
                 <div className='border-b-3 border-[#383838] flex-1 min-h-0 overflow-auto'>
                   <ul>
-                    {exercise.completed_by.map((user) => (
-                    <li>{user.username}</li> // TODO: Marcar si el usuario es el logueado
+                    {exercise.completions.map((completion, i) => (
+                    // TODO: Marcar si el usuario es el logueado
+                    // TODO: hacer que clicar un usuario te lleve a su perfil
+                    // TODO: Arregla la flecha del Ranking
+                    <div key={i} className='m-2'>
+                      <li className='p-2 flex justify-between items-center'>
+                        <div>
+                          <span className={`${i == 0 ? "text-amber-400" : i == 1 ? "text-gray-400" : i == 2 ? "text-amber-700" : ""} font-bold text-xl mr-2`}>{i + 1}.</span> <span className='font-bold'>{completion.user.username}</span>
+                        </div>
+
+                        <span className='text-[14px] text-[#9a9a9a]'>
+                          {new Date(completion.date).toLocaleDateString()}
+                        </span>
+                      </li>
+                      <hr className='text-[#383838]'/>
+                    </div>
+
                     ))}
                   </ul>
                 </div>
 
                 <div className='dark:bg-[#222222] flex px-2 shrink-0 justify-end'>
-                  <p className='text-[13px]'>{`Soluciones totales: ${exercise.completed_by.length}`}</p>
+                  <p className='text-[13px]'>{`Soluciones totales: ${exercise.completions.length}`}</p>
                 </div>
               </div> 
             }
@@ -239,7 +257,7 @@ function Exercise() {
           </div>}
         </div>
       </div>
-      <div className='flex items-center justify-end gap-2 my-2'>
+      <div className='flex items-center justify-end gap-2 m-2'>
         <button onClick={checkExercise} className='my-1 p-1 px-2 bg-green-400 border border-green-400 rounded-xl font-bold'>Comprobar ejercicio</button>
         <button onClick={executeCode} className='my-1 p-1 px-2 border-2 rounded-xl font-bold'>Ejecutar código</button>
       </div>
