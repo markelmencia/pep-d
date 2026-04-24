@@ -5,7 +5,6 @@ import Register from "./pages/Register"
 import Ranking from "./pages/Ranking"
 import Profile from "./pages/Profile"
 import Index from "./pages/Index"
-import User from "./pages/User"
 import "../index.css"
 
 function App() {
@@ -15,8 +14,8 @@ function App() {
       <Route path="/exercises" element={<Exercises />} />
       <Route path="/exercises/:id" element={<Exercise />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route path="/profile/:username" element={<User />} />
+      <Route path="/profile" element={<Profile includeOptions={true}/>} />
+      <Route path="/profile/:username" element={<Profile includeOptions={false}/>} />
       <Route path="/ranking" element={<Ranking />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
