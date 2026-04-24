@@ -2,8 +2,10 @@ import { Routes, Route, Link } from "react-router-dom";
 import Exercises from "./pages/Exercises"
 import Exercise from "./pages/Exercise"
 import Register from "./pages/Register"
+import Ranking from "./pages/Ranking"
 import Profile from "./pages/Profile"
 import Index from "./pages/Index"
+import User from "./pages/User"
 import "../index.css"
 
 function App() {
@@ -14,11 +16,14 @@ function App() {
       <Route path="/exercises/:id" element={<Exercise />} />
       <Route path="/register" element={<Register />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/profile/:username" element={<User />} />
+      <Route path="/ranking" element={<Ranking />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }
 
+// TODO: Mejor Not Found
 function NotFound() {
   return (
     <div className='not-found'>
