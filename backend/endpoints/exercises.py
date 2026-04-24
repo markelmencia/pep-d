@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from schemas import exercise
 from db.database import get_db, create_nonexistent_tags, remove_unused_tags, remove_unused_tests
 from typing import List
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from endpoints.auth import get_current_user
 import models
 
@@ -46,7 +46,9 @@ def create_exercise(exercise: exercise.ExerciseInput, db: Session = Depends(get_
     return db_exercise
 
 @router.get("/", response_model=List[exercise.ExerciseOutput])
-def read_exercises(db: Session = Depends(get_db)):
+def read_exercises(language: str = None, db: Session = Depends(get_db)):
+    if language:
+        return db.query(models.Exercise).filter(models.Exercise.language == language)
 
     return db.query(models.Exercise).all()
 
