@@ -10,27 +10,83 @@ import models
 
 router = APIRouter()
 
-@router.get("/", response_model=List[user.UserOutput])
+difficulty_to_points = {
+    models.Difficulty.easy: 100,
+    models.Difficulty.medium: 250,
+    models.Difficulty.hard: 500,
+}
+
+@router.get("/", response_model=List[user.UserDetailOutput])
 def read_users(db: Session = Depends(get_db)):
+    db_users = db.query(models.User).all()
+    users = []
 
-    return db.query(models.User).all()
+    for db_user in db_users:
+        points = 0
+        for completion in db_user.completions:
+            points += difficulty_to_points[completion.exercise.difficulty]
 
-@router.get("/{user_id}", response_model=user.UserOutput)
+        users.append(user.UserDetailOutput(
+            id = db_user.id,
+            username = db_user.username,
+            is_admin = db_user.is_admin,
+            completions = db_user.completions,
+            join_date = db_user.join_date,
+            total_attempts = len(db_user.attempts), 
+            points = points
+        ))
+
+    return users
+
+@router.get("/{user_id}", response_model=user.UserDetailOutput)
 def read_user(user_id: int, db: Session = Depends(get_db)):
-    user = db.query(models.User).filter(models.User.id == user_id).first()
-    if not user:
+    db_user = db.query(models.User).filter(models.User.id == user_id).first()
+    if not db_user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    
+    points = 0
+    for completion in db_user.completions:
+        points += difficulty_to_points[completion.exercise.difficulty]
+    
+    user_response = user.UserDetailOutput(
+        id = db_user.id,
+        username = db_user.username,
+        is_admin = db_user.is_admin,
+        completions = db_user.completions,
+        join_date = db_user.join_date,
+        total_attempts = len(db_user.attempts), 
+        points = points
+    )
+
+    return user_response
+
+@router.get("/username/{username}", response_model=user.UserDetailOutput)
+def read_user(username: str, db: Session = Depends(get_db)):
+    db_user = db.query(models.User).filter(models.User.username == username).first()
+    if not db_user:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
 
-    return user
+    points = 0
+    for completion in db_user.completions:
+        points += difficulty_to_points[completion.exercise.difficulty]
+    
+    user_response = user.UserDetailOutput(
+        id = db_user.id,
+        username = db_user.username,
+        is_admin = db_user.is_admin,
+        completions = db_user.completions,
+        join_date = db_user.join_date,
+        total_attempts = len(db_user.attempts),
+        points = points
+    )
 
-@router.put("/{user_id}", response_model=user.UserOutput)
+    return user_response
+
+@router.put("/", response_model=user.UserOutput)
 def update_user(user_data: user.UserInput, db: Session = Depends(get_db), user=Depends(get_current_user)):
 
-    if len(user_data.username.strip()) == 0:
-        raise HTTPException(status_code=409, detail="El nombre de usuario no puede estar vacío")
-    
-    if len(user_data.password.strip()) <= 3:
-        raise HTTPException(status_code=409, detail="La contraseña ha de tener más de tres caracteres")
+    if len(user_data.username.strip()) < 3:
+        raise HTTPException(status_code=409, detail="El nombre de usuario no puede tener menos de tres caracteres")
     
     if not user:
         raise HTTPException(status_code=401, detail="Usuario no logueado")
