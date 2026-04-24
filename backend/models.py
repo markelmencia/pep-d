@@ -9,17 +9,19 @@ class Difficulty(enum.Enum):
     hard = 3
 
 class ExerciseTag(Base):
-    __tablename__ = "exercise_tag"
+    __tablename__ = "exercise_tags"
     id = Column(Integer, primary_key=True, index=True)
     exercise_id = Column(Integer, ForeignKey("exercises.id"))
     tag_id = Column(Integer, ForeignKey("tags.id"))
 
 class Completion(Base):
-    __tablename__ = "exercise_user"
+    __tablename__ = "completions"
     id = Column(Integer, primary_key=True, index=True)
     exercise_id = Column(Integer, ForeignKey("exercises.id"))
     user_id = Column(Integer, ForeignKey("users.id"))
     date = Column(DateTime, nullable=False)
+    exercise = relationship("Exercise", back_populates="completions")
+    user = relationship("User", back_populates="completions")
 
 class User(Base):
     __tablename__ = "users"
@@ -27,7 +29,8 @@ class User(Base):
     username = Column(String, unique=True, nullable=False)
     sub = Column(String, unique=True, index=True, nullable=False)
     is_admin = Column(Boolean, default=False)
-    completed_exercises = relationship("Exercise", secondary=Completion.__table__, back_populates="completed_by")
+    join_date = Column(DateTime, nullable=False)
+    completions = relationship("Completion", back_populates="user")
     attempts = relationship("Attempt", back_populates="user")
 
     __table_args__ = (
@@ -39,13 +42,14 @@ class Exercise(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String)
     desc = Column(String)
+    language = Column(String)
     instructions = Column(String)
     examples = Column(String)
     tags = relationship("Tag", secondary=ExerciseTag.__table__, back_populates="exercises")
     difficulty = Column(Enum(Difficulty))
     code = Column(String)
     tests = relationship("Test", back_populates="exercise")
-    completed_by = relationship("User", secondary=Completion.__table__, back_populates="completed_exercises")
+    completions = relationship("Completion", back_populates="exercise")
 
 class Test(Base):
     __tablename__ = "tests"
