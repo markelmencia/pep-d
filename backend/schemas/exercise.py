@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 from typing import List, Optional
-from schemas import tag, test, user
+from schemas import tag, test, completion
 
 class ExerciseInput(BaseModel):
     name: str
@@ -9,6 +9,7 @@ class ExerciseInput(BaseModel):
     instructions: str
     examples: str
     difficulty: str
+    language: str
     code: str
     tests: List[test.TestInput]
 
@@ -20,7 +21,8 @@ class ExerciseOutput(BaseModel):
     instructions: str
     examples: str
     difficulty: str
+    language: str
     code: str
     tests: List[test.TestOutput]
-    completed_by: List[user.UserOutput]
+    completions: List[completion.CompletionUserOutput]
     model_config = ConfigDict(from_attributes=True)
