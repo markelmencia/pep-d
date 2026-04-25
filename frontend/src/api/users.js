@@ -2,8 +2,15 @@ const API_URL = "http://localhost:8000/users/"
 
 const userAPI = {
 
-  getUsers: async () => {
-    const response = await fetch(API_URL)
+  getUsers: async (language) => {
+    var response = null
+    console.log(language)
+    if (language) {
+      response = await fetch(API_URL + `?language=${language}`)
+    } else {
+      response = await fetch(API_URL)
+    }
+
     if (!response.ok) {
       throw new Error(`Failed to fetch users. Status code: ${response.status}`)
     }
