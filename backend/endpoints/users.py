@@ -17,24 +17,41 @@ difficulty_to_points = {
 }
 
 @router.get("/", response_model=List[user.UserDetailOutput])
-def read_users(db: Session = Depends(get_db)):
+def read_users(language: str = None, db: Session = Depends(get_db)):
     db_users = db.query(models.User).all()
     users = []
 
-    for db_user in db_users:
-        points = 0
-        for completion in db_user.completions:
-            points += difficulty_to_points[completion.exercise.difficulty]
+    if language:
+        for db_user in db_users:
+            points = 0
+            for completion in db_user.completions:
+                if completion.exercise.language == language:
+                    points += difficulty_to_points[completion.exercise.difficulty]
+        
+            users.append(user.UserDetailOutput(
+                id = db_user.id,
+                username = db_user.username,
+                is_admin = db_user.is_admin,
+                completions = db_user.completions,
+                join_date = db_user.join_date,
+                total_attempts = len(db_user.attempts), 
+                points = points
+            ))
+    else:
+        for db_user in db_users:
+            points = 0
+            for completion in db_user.completions:
+                points += difficulty_to_points[completion.exercise.difficulty]
 
-        users.append(user.UserDetailOutput(
-            id = db_user.id,
-            username = db_user.username,
-            is_admin = db_user.is_admin,
-            completions = db_user.completions,
-            join_date = db_user.join_date,
-            total_attempts = len(db_user.attempts), 
-            points = points
-        ))
+            users.append(user.UserDetailOutput(
+                id = db_user.id,
+                username = db_user.username,
+                is_admin = db_user.is_admin,
+                completions = db_user.completions,
+                join_date = db_user.join_date,
+                total_attempts = len(db_user.attempts), 
+                points = points
+            ))
 
     return users
 
