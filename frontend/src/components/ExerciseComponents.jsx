@@ -2,7 +2,8 @@ import pythonLogo from "../assets/python-light.svg"
 import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 
-export function ExerciseCard({exercise}) {
+export function ExerciseCard({exercise, user}) {
+  const isCompleted = user?.completions?.some(completion => completion.exercise.id === exercise.id);
   return (
     <a href={`/exercises/${exercise.id}`}>
       <div className="inline-block relative border-3 border-[#383838] rounded-xl py-2 px-5 my-3 mx-7 overflow-hidden hover:-translate-y-1 transition-transform duration-200">
@@ -14,7 +15,7 @@ export function ExerciseCard({exercise}) {
         <div className="my-2">
           <DifficultyTag difficulty={exercise.difficulty}/>
         </div>
-        <h3>{exercise.name}</h3>
+        <h3 className={`${isCompleted ? "text-[#9a9a9a]": ""}`}>{exercise.name}</h3>
         <p className="mt-3">{exercise.desc}</p>
         <ul className="flex justify-end mb-1">
           {exercise.tags.map(tag => (
@@ -87,7 +88,7 @@ export function ExerciseTag({tag}) {
   );
 }
 
-export function ExerciseSidebar({onSearch, tags, selectedDifficulties, selectedTags, difficultyQueryParamHandler, tagQueryParamHandler, languageQueryParamHandler, selectedLanguages}) {
+export function ExerciseSidebar({isLogged, onSearch, tags, selectedDifficulties, selectedTags, difficultyQueryParamHandler, tagQueryParamHandler, languageQueryParamHandler, selectedLanguages, completedParamHandler, notCompletedParamHandler, completed, notCompleted}) {
   // TODO: filtrar por completados no debería salir en un usuario no logueado
   return (
   <aside className="fixed left-0 mt-15 top-0 h-screen w-100 border-r-2 border-[#383838]">
@@ -100,11 +101,17 @@ export function ExerciseSidebar({onSearch, tags, selectedDifficulties, selectedT
         <h4 className="mb-3">Filtrar por...</h4>
       </li>
 
-      <li className="mb-5">
-        <div className="inline-block border-2 px-3 font-bold rounded-2xl">
-          Completados
-        </div>
-      </li>
+      {isLogged &&
+        <li className="mb-5 flex gap-2">
+          <div className={` cursor-pointer inline-block ${completed ? "border-2 border-white bg-white text-black" : "border-2"}  px-3 font-bold rounded-2xl`} onClick={() => completedParamHandler()}>
+            Completados
+          </div>
+
+          <div className={`cursor-pointer inline-block ${notCompleted ? "border-2 border-white bg-white text-black" : "border-2"} px-3 font-bold rounded-2xl`} onClick={() => notCompletedParamHandler()}>
+            No completados
+          </div>
+        </li>
+      }
 
       <li className="mb-3">
         <h5 className="mb-2">Lenguaje</h5>
