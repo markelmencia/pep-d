@@ -15,7 +15,7 @@ examples: |
 
 tags: ["secuencial", "aritmética"]
 
-difficulty: 3
+difficulty: 1
 
 code: |
     def millas_a_kilometros(millas: float):

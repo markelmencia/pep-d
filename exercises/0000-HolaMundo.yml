@@ -1,0 +1,21 @@
+name: "Hola Mundo"
+
+desc: |
+    Muestra por pantalla el mensaje "Hola Mundo"
+
+instructions: "Programa la función predefinida en el código. A la hora de enviar la respuesta, no imprimas nada."
+
+examples: |
+    Hola Mundo # Tu código debería imprimir esto en pantalla
+
+tags: ["secuencial"]
+
+difficulty: 1
+
+code: |
+
+tests: {
+    "": "Hola Mundo",
+}
+
+language: "python"

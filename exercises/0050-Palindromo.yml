@@ -1,0 +1,29 @@
+name: "Palíndromo"
+
+desc: |
+    Recibe una palabra (o frase) y devuelve true si es un palíndromo (capicúa).
+    (p.e. si la palabra es "hola", la función debe devolver false. si la palabra es "reconocer", deberá devolver true)
+    (p.e. una frase que si es un palindromo seria "Yo hago yoga hoy")
+
+instructions: "Programa la función predefinida en el código. A la hora de enviar la respuesta, no imprimas nada."
+
+examples: |
+    print(palindromo("hola")) # Debería imprimir "False"
+    print(palindromo("reconocer")) # Debería imprimir "True"
+
+tags: ["strings"]
+
+difficulty: 2
+
+code: |
+    def palindromo(cadena: str):
+        
+        return False
+
+tests: {
+    "print(palindromo('hola'))": "False",
+    "print(palindromo('reconocer'))": "True",
+    "print(palindromo('Yo hago yoga hoy'))": "True"
+}
+
+language: "python"

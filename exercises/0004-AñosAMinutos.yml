@@ -1,0 +1,30 @@
+name: "Años a minutos"
+
+desc: |
+    Define una variable para indicar tu edad y calcula el número de minutos que viviste (p.e. 19 años son 9986400 minutos).
+
+instructions: "Programa la función predefinida en el código. A la hora de enviar la respuesta, no imprimas nada."
+
+examples: |
+    # La función NO tiene que imprimir el número
+    # Solo debería devolverlo para imprimirlo con print()
+
+    print(anyos_a_minutos(1)) # Debería imprimir "525600"
+    print(anyos_a_minutos(19)) # Debería imprimir "9986400"
+
+tags: ["secuencial", "aritmética"]
+
+difficulty: 1
+
+code: |
+    def anyos_a_minutos(anyos: int):
+        minutos:int = 0
+
+        return minutos
+
+tests: {
+    "print(anyos_a_minutos(1))": "525600",
+    "print(anyos_a_minutos(19))": "9986400"
+}
+
+language: "python"
