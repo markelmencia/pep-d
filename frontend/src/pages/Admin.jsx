@@ -1,0 +1,265 @@
+import authAPI from "../api/auth";
+import userAPI from "../api/users"
+import exerciseAPI from "../api/exercises";
+import { useEffect, useState } from "react";
+import Header from "../components/Header";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { DifficultyTag, ExerciseTag } from "../components/ExerciseComponents"
+import CreateExerciseForm from "../components/CreateExerciseForm";
+
+// TODO: Whitelist de administración?
+// TODO: confirmar eliminación
+// TODO: exportar ejercicio a yaml
+
+function Admin() {
+  const [error, setError] = useState()
+  const [loading, setLoading] = useState(true)
+  const [users, setUsers] = useState([])
+  const [exercises, setExercises] = useState([])
+  const [userSearchValue, setUserSearchValue] = useState("")
+  const [attemptSearchValue, setAttemptSearchValue] = useState("");
+  const [exerciseSearchValue, setExerciseSearchValue] = useState("")
+  const [showCreateExercise, setShowCreateExercise] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedExercise, setSelectedExercise] = useState(null);
+  const [attempts, setAttempts] = useState([]);
+  const navigate = useNavigate();
+
+  const filteredUsers = users.filter((user) => {
+    const searchedUsers = userSearchValue === '' || user.username.toLowerCase().includes(userSearchValue.toLowerCase());
+    return searchedUsers
+  });
+
+  const filteredExercises = exercises.filter((exercise) => {
+    const searchedExercises = exerciseSearchValue === '' || exercise.name.toLowerCase().includes(exerciseSearchValue.toLowerCase());
+    return searchedExercises
+  });
+
+  const filteredAttempts = selectedExercise?.attempts?.filter(attempt => {
+    const attemptUser = users.find(u => u.id === attempt.user_id);
+    return attemptSearchValue === '' || attemptUser?.username.toLowerCase().includes(attemptSearchValue.toLowerCase());
+  }) || [];
+
+  async function deleteUser(userId) {
+    const result = await userAPI.deleteUser(userId)
+    if (result) {
+      setUsers(users.filter(user => user.id !== userId))
+    } else {
+      setError("Error al eliminar el usuario")
+    }
+  }
+
+  async function deleteExercise(exerciseId) {
+    const result = await exerciseAPI.deleteExercise(exerciseId)
+    if (result) {
+      setExercises(exercises.filter(exercise => exercise.id !== exerciseId))
+    } else {
+      setError("Error al eliminar el ejercicio")
+    }
+  }
+
+  async function getAttemptsByUser(user) {
+    setSelectedUser(user);
+    const data = await userAPI.getUserAttempts(user.username);
+    setAttempts(data);
+  }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [userData, usersData, exercisesData] = await Promise.all([
+          authAPI.me(),
+          userAPI.getUsers(),
+          exerciseAPI.getExercises(),
+        ]);
+        if (userData.is_admin === false) {
+          setError("No eres administrador")
+          return
+        }
+        setUsers(usersData);
+        setExercises(exercisesData)
+        } catch (err) {
+          window.location.href = `http://localhost:8000/auth/google`
+        } finally {
+        setLoading(false);
+      }
+    };
+    fetchData()
+  }, []);
+
+  if (loading) {
+    return (
+      <div>
+        Cargando...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div>
+        <div>
+          <h2>Error</h2>
+          <p>{error}</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className=''>
+      <Header />
+      <h2 className="text-center my-10">Panel de administración</h2>
+      <div className="flex justify-center gap-5 items-start">
+        <div className="h-130 w-150 border-3 rounded-lg p-5 border-[#383838]">
+          <h3 className="text-center mb-3">Usuarios</h3>
+          <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setUserSearchValue(e.target.value)} placeholder="Buscar usuario..."/>
+          <ul className="overflow-auto h-90 p-2">
+            {filteredUsers.map(user => (
+              <div key={user.id}>
+                <li className="flex justify-between">
+                <div className="mb-1">
+                  <div className="flex items-center gap-2">
+                    {user.is_admin && <div className={`text-[14px] inline-block border-2 rounded-lg font-bold px-2 border-red-600 bg-red-600`}>
+                      admin
+                    </div>}
+                    <Link to={`/profile/${user.username}`}>
+                      <h4>{user.username}</h4>
+                    </Link>
+                  </div>
+                  <p className="m-0">Usuario desde {new Date(user.join_date).toLocaleDateString()}</p>
+                  <span>{user.points} puntos</span>
+                </div>
+                <div className="flex flex-col items-end gap-2 pb-2 justify-end">
+                  <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => getAttemptsByUser(user)}>Ver intentos</button>
+                  <button onClick={() => deleteUser(user.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar usuario</button>
+                </div>
+                </li>
+                <hr className="text-[#383838] mb-3"/>
+              </div>
+            ))}
+          </ul>
+        </div>
+
+        <div className="h-130 w-150 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+          <h3 className="text-center mb-3">Ejercicios</h3>
+          <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar ejercicio..."/>
+          <ul className="overflow-auto h-90 mb-5 p-2">
+            {filteredExercises.map(exercise => (
+              <div key={exercise.id}>
+                <li className="flex justify-between">
+                <div className="mb-1">
+                  <div className="flex items-center gap-2">
+                    <DifficultyTag difficulty={exercise.difficulty}/>
+                    <Link to={`/exercises/${exercise.id}`}>
+                      <h4>{exercise.name}</h4>
+                    </Link>
+                  </div>
+                  <ul className="flex mt-2">
+                    {exercise.tags.map(tag => (
+                    <li className='mr-1'  key={tag.id}>
+                      <ExerciseTag tag={tag} />
+                    </li>
+                  ))}
+                  </ul>
+                </div>
+                <div className="flex flex-col items-end gap-2 pb-2 justify-end">
+                  <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Ver intentos</button>
+                  <button onClick={() => deleteExercise(exercise.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar ejercicio</button>
+                </div>
+                </li>
+                <hr className="text-[#383838] mb-3"/>
+              </div>
+            ))}
+          </ul>
+          <button onClick={() => setShowCreateExercise(true)} className="rounded-lg p-1 block px-2 font-bold bg-green-400">Crear ejercicio</button>
+          {showCreateExercise && (
+            <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+              <div className="border-3 bg-[#111113] border-[#383838] rounded-lg p-5 w-150 max-h-250 overflow-y-auto">
+                <div className="flex justify-between items-center mb-4">
+                  <h3>Crear ejercicio</h3>
+                  <button onClick={() => setShowCreateExercise(false)}><h4>X</h4></button>
+                </div>
+                <CreateExerciseForm onClose={() => setShowCreateExercise(false)} onCreated={(exercise) => setExercises([...exercises, exercise])} />
+              </div>
+            </div>
+          )}
+
+          {selectedUser && (
+            <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+              <div className="border-3 bg-[#111113] border-[#383838] rounded-lg p-5 w-200 max-h-[80vh] flex flex-col">
+                <div className="flex justify-between items-center mb-4">
+                  <h3>Intentos de {selectedUser.username}</h3>
+                  <button onClick={() => setSelectedUser(null)}><h4>X</h4></button>
+                </div>
+                  <ul className="overflow-y-auto flex-1">
+                    {filteredAttempts.map(attempt => (
+                      <div key={attempt.id}>
+                        <li className="py-2">
+                          <div className="flex justify-between items-center">
+                            <div className="flex items-center gap-2">
+                              <DifficultyTag difficulty={attempt.exercise.difficulty} />
+                              <Link to={`/exercises/${attempt.exercise.id}`}>
+                                <h4>{attempt.exercise.name}</h4>
+                              </Link>
+                              <span className={`text-sm font-bold ${attempt.passes ? "text-green-400" : "text-red-400"}`}>
+                                {attempt.passes ? "Correcto" : "Incorrecto"}
+                              </span>
+                            </div>
+                            <p className="text-sm px-2 text-[#9a9a9a]">{new Date(attempt.date).toLocaleDateString()}</p>
+                          </div>
+                          <pre className="bg-[#222222] rounded-lg p-2 mt-2 text-sm font-mono overflow-x-auto">{attempt.code}</pre>
+                        </li>
+                        <hr className="text-[#383838] mb-2"/>
+                      </div>
+                    ))}
+                  </ul>
+              </div>
+            </div>
+          )}
+
+          {selectedExercise && (
+            <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+              <div className="border-3 bg-[#111113] border-[#383838] rounded-lg p-5 w-200 max-h-[80vh] flex flex-col">
+                <div className="flex justify-between items-center mb-4">
+                  <h3>Intentos de {selectedExercise.name}</h3>
+                  <button onClick={() => setSelectedExercise(null)}><h4>X</h4></button>
+                </div>
+                <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setAttemptSearchValue(e.target.value)} placeholder="Buscar usuario..."/>
+                  <ul className="overflow-y-auto flex-1">
+                    {selectedExercise.attempts.map(attempt => {
+                      const attemptUser = users.find(u => u.id === attempt.user_id);
+                      
+                      return (
+                      <div key={attempt.id}>
+                        <li className="py-2">
+                          <div className="flex justify-between items-center">
+                            <div className="flex items-center gap-2">
+                              <span> Intento de 
+                                <Link className="font-bold" to={`/profile/${attemptUser.username}`}>
+                                  {" " + attemptUser.username}
+                                </Link>
+                              </span>
+                              <span className={`text-sm font-bold ${attempt.passes ? "text-green-400" : "text-red-400"}`}>
+                                {attempt.passes ? "Correcto" : "Incorrecto"}
+                              </span>
+                            </div>
+                            <p className="text-sm px-2 text-[#9a9a9a]">{new Date(attempt.date).toLocaleDateString()}</p>
+                          </div>
+                          <pre className="bg-[#222222] rounded-lg p-2 mt-2 text-sm font-mono overflow-x-auto">{attempt.code}</pre>
+                        </li>
+                        <hr className="text-[#383838] mb-2"/>
+                      </div>
+                    )})}
+                  </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Admin
