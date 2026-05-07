@@ -15,7 +15,6 @@ function Register() {
     const checkSession = async () => {
       const result = await authAPI.check_pending()
       if (!result) {
-        console.log("User did not have a pending session. Redirecting to login...")
         window.location.href = `http://localhost:8000/auth/google`
       }
     };
