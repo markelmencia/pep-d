@@ -14,6 +14,8 @@ import { Link } from 'react-router-dom';
 {/*TODO: ventanas mejores de error*/}
 // TODO: logo y title
 // TODO: considerar extender la sesión
+// TODO: eliminar cuenta
+// TODO: responsive
 
 function User({includeOptions}) {
 
@@ -58,7 +60,10 @@ function User({includeOptions}) {
         setLoading(false);
       }
     };
-    checkSession();
+
+    if (includeOptions) {
+      checkSession();
+    }
 
     if (nameChange && inputRef.current) {
       inputRef.current.focus();
@@ -67,7 +72,12 @@ function User({includeOptions}) {
     const fetchData = async () => {
       try {
         const users = await userAPI.getUsers();
-        const user = await authAPI.me(username);
+        var user = null
+        if (includeOptions) {
+          user = await authAPI.me();
+        } else {
+          user = await userAPI.getUserByUsername(username);
+        }
 
         users.sort((a, b) => b.points - a.points);
 
@@ -115,7 +125,7 @@ function User({includeOptions}) {
     <div>
       <Header />
       <div className='flex p-5 flex-col mx-auto items-center justify-center mt-20 border-4 border-[#383838] max-w-200 rounded-2xl'>
-        <div className='mt-3 flex flex-col items-center justify-center'>
+        <div className='flex flex-col items-center justify-center'>
           {user.is_admin && <div className={`text-[14px] inline-block border-2 mb-1 rounded-lg font-bold px-2 border-red-600 bg-red-600`}>
             admin
           </div>}
