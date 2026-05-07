@@ -2,13 +2,13 @@ from fastapi import APIRouter, Depends, HTTPException
 from schemas import exercise
 from db.database import get_db, create_nonexistent_tags, remove_unused_tags, remove_unused_tests
 from typing import List
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session
 from endpoints.auth import get_current_user
 import models
 
 router = APIRouter()
 
-@router.post("/", response_model=exercise.ExerciseOutput)
+@router.post("/", response_model=exercise.ExerciseDetailOutput)
 def create_exercise(exercise: exercise.ExerciseInput, db: Session = Depends(get_db), user=Depends(get_current_user)):
     if not user:
         raise HTTPException(status_code=401, detail="Usuario no logueado")
@@ -29,9 +29,12 @@ def create_exercise(exercise: exercise.ExerciseInput, db: Session = Depends(get_
         name=exercise.name,
         desc=exercise.desc,
         instructions=exercise.instructions,
+        examples=exercise.examples,
+        language=exercise.language,
         difficulty=exercise.difficulty,
         code=exercise.code,
-        tags=all_tags)
+        tags=all_tags
+    )
     
     db_tests = []
     for test in exercise.tests:
@@ -45,14 +48,14 @@ def create_exercise(exercise: exercise.ExerciseInput, db: Session = Depends(get_
 
     return db_exercise
 
-@router.get("/", response_model=List[exercise.ExerciseOutput])
+@router.get("/", response_model=List[exercise.ExerciseDetailOutput])
 def read_exercises(language: str = None, db: Session = Depends(get_db)):
     if language:
         return db.query(models.Exercise).filter(models.Exercise.language == language)
 
     return db.query(models.Exercise).all()
 
-@router.get("/{exercise_id}", response_model=exercise.ExerciseOutput)
+@router.get("/{exercise_id}", response_model=exercise.ExerciseDetailOutput)
 def read_exercise(exercise_id: int, db: Session = Depends(get_db)):
     exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
     if not exercise:
@@ -60,7 +63,7 @@ def read_exercise(exercise_id: int, db: Session = Depends(get_db)):
 
     return exercise
 
-@router.put("/{exercise_id}", response_model=exercise.ExerciseOutput)
+@router.put("/{exercise_id}", response_model=exercise.ExerciseDetailOutput)
 def update_exercise(exercise_id: int, exercise: exercise.ExerciseInput, db: Session = Depends(get_db), user=Depends(get_current_user)):
 
     if not user:
@@ -113,13 +116,13 @@ def delete_exercise(exercise_id: int, db: Session = Depends(get_db), user=Depend
     if not db_user.is_admin:
         raise HTTPException(status_code=401, detail="El usuario no es administrador")
 
-    exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
-    if not exercise:
+    db_exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
+    if not db_exercise:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
-    db.delete(exercise)
+    db.delete(db_exercise)
     db.commit()
 
     remove_unused_tags(db)
     remove_unused_tests(db)
 
-    return exercise
+    return exercise.ExerciseOutput(id=db_exercise.id, name=db_exercise.name)
