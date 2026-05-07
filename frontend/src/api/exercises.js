@@ -31,7 +31,36 @@ const exerciseAPI = {
 
     const result = await response.json()
     return result
-  }
+  },
+
+  createExercise: async (exercise) => {
+    try {
+      console.log(exercise)
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: "include",
+        body: JSON.stringify(exercise)
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to create exercise: Status code: ${response.status}`);
+      }
+      return await response.json();
+    } catch (error) {
+      console.error(error.message);
+      throw error
+    }
+  },
+
+  deleteExercise: async (exerciseId) => {
+  	const url = API_URL + `${exerciseId}`
+    const response = await fetch(url, {
+      method: "DELETE",
+      credentials: "include",
+    })
+
+    return response.ok
+  },
 }
 
 export default exerciseAPI

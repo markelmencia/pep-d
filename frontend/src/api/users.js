@@ -4,7 +4,6 @@ const userAPI = {
 
   getUsers: async (language) => {
     var response = null
-    console.log(language)
     if (language) {
       response = await fetch(API_URL + `?language=${language}`)
     } else {
@@ -55,6 +54,28 @@ const userAPI = {
     const result = await response.json()
     return result
   },
+
+  deleteUser: async (userId) => {
+  	const url = API_URL + `${userId}`
+    const response = await fetch(url, {
+      method: "DELETE",
+      credentials: "include",
+    })
+
+    return response.ok
+  },
+
+  getUserAttempts: async (username) => {
+    const response = await fetch(API_URL + `username/${username}/attempts`, {
+      credentials: "include"
+    })
+    if (!response.ok) {
+      throw new Error(`Failed to fetch user attempts. Status code: ${response.status}`)
+    }
+
+    const result = await response.json()
+    return result.attempts
+  }
 }
 
 export default userAPI
