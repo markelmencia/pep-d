@@ -1,7 +1,25 @@
+import { useState, useEffect } from "react";
 import userIcon from "../assets/user-light.svg"
 import {Link} from "react-router-dom";
+import authAPI from "../api/auth";
 
 export default function Header({}) {
+  const [isAdmin, setIsAdmin] = useState(false)
+
+    useEffect(() => {
+    const getIsAdmin = async () => {
+      try {
+        const data = await authAPI.me()
+        if (data.is_admin) {
+          setIsAdmin(true)
+        }
+      } catch (error) {
+        setIsAdmin(false)
+      }
+    };
+    getIsAdmin();
+  }, []);
+
   return (
   <header className="h-15 relative border-b-2 flex items-center px-4">
       <nav className="flex justify-between items-center w-full h-full">
@@ -22,6 +40,12 @@ export default function Header({}) {
               <h4 className="font-normal">Ranking</h4>
             </Link>
           </li>
+
+          {isAdmin && <li className=" hover:bg-white hover:text-black transition-all duration-200 px-2 flex items-center h-full">
+            <Link to={"/admin"} className="h-full flex items-center">
+              <h4 className="font-normal">Administración</h4>
+            </Link>
+          </li>}
         </ul>
         <div className="flex border-3 rounded-full">
           <Link to="/profile">
