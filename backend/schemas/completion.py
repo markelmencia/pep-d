@@ -29,7 +29,6 @@ class CompletionUserOutput(BaseModel):
     date: datetime.datetime
     model_config = ConfigDict(from_attributes=True)
 
-
 class CompletionExerciseOutput(BaseModel):
     id: int
     user_id: int

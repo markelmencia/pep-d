@@ -3,6 +3,7 @@ from typing import List
 from schemas import completion
 import datetime
 
+
 class UserInput(BaseModel):
     username: str
     
