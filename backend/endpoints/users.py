@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from schemas import user
+from schemas import user, attempt
 from db.database import get_db
 from endpoints.auth import get_current_user
 from typing import List
@@ -99,6 +99,27 @@ def read_user(username: str, db: Session = Depends(get_db)):
 
     return user_response
 
+@router.get("/username/{username}/attempts", response_model=attempt.UserAttemptOutput)
+def get_user_attempts(username: str, db: Session = Depends(get_db), admin=Depends(get_current_user)):
+    db_admin = db.query(models.User).filter(models.User.sub == admin["sub"]).first()
+
+    if not db_admin:
+        raise HTTPException(status_code=401, detail="Usuario no logueado")
+    
+    if not db_admin.is_admin:
+        raise HTTPException(status_code=401, detail="Operación no permitida")
+
+    db_user = db.query(models.User).filter(models.User.username == username).first()
+    if not db_user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    
+    attempt_response = attempt.UserAttemptOutput(
+        id = db_user.id,
+        attempts = db_user.attempts
+    )
+
+    return attempt_response
+
 @router.put("/", response_model=user.UserOutput)
 def update_user(user_data: user.UserInput, db: Session = Depends(get_db), user=Depends(get_current_user)):
 
@@ -126,18 +147,20 @@ def update_user(user_data: user.UserInput, db: Session = Depends(get_db), user=D
     return db_user
 
 @router.delete("/{user_id}", response_model=user.UserOutput)
-def delete_user(user_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
-    if not user:
+def delete_user(user_id: int, db: Session = Depends(get_db), admin=Depends(get_current_user)):
+    if not admin:
         raise HTTPException(status_code=401, detail="Usuario no logueado")
 
-    db_user = db.query(models.User).filter(models.User.sub == user["sub"]).first()
-    if not db_user:
+    db_admin = db.query(models.User).filter(models.User.sub == admin["sub"]).first()
+    if not db_admin:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
 
-    if user_id != db_user.id and not db_user.is_admin:
+    if user_id != db_admin.id and not db_admin.is_admin:
         raise HTTPException(status_code=401, detail="Operación no permitida")
+    
+    db_user = db.query(models.User).filter(models.User.id == user_id).first()
     
     db.delete(db_user)
     db.commit()
 
-    return user
+    return user.UserOutput(id=db_user.id, username=db_user.username)
