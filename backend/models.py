@@ -11,17 +11,17 @@ class Difficulty(enum.Enum):
 class ExerciseTag(Base):
     __tablename__ = "exercise_tags"
     id = Column(Integer, primary_key=True, index=True)
-    exercise_id = Column(Integer, ForeignKey("exercises.id"))
-    tag_id = Column(Integer, ForeignKey("tags.id"))
+    exercise_id = Column(Integer, ForeignKey("exercises.id", ondelete="CASCADE"))
+    tag_id = Column(Integer, ForeignKey("tags.id", ondelete="CASCADE"))
 
 class Completion(Base):
     __tablename__ = "completions"
     id = Column(Integer, primary_key=True, index=True)
-    exercise_id = Column(Integer, ForeignKey("exercises.id"))
-    user_id = Column(Integer, ForeignKey("users.id"))
+    exercise_id = Column(Integer, ForeignKey("exercises.id", ondelete="CASCADE"))
+    user_id = Column(Integer, ForeignKey("users.id",  ondelete="CASCADE"))
     date = Column(DateTime, nullable=False)
     exercise = relationship("Exercise", back_populates="completions")
-    user = relationship("User", back_populates="completions")
+    user = relationship("User", back_populates="completions", passive_deletes=True)
 
 class User(Base):
     __tablename__ = "users"
@@ -30,8 +30,8 @@ class User(Base):
     sub = Column(String, unique=True, index=True, nullable=False)
     is_admin = Column(Boolean, default=False)
     join_date = Column(DateTime, nullable=False)
-    completions = relationship("Completion", back_populates="user")
-    attempts = relationship("Attempt", back_populates="user")
+    completions = relationship("Completion", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
+    attempts = relationship("Attempt", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
 
     __table_args__ = (
         CheckConstraint("LENGTH(TRIM(username)) > 0", name='check_valid_username'),
@@ -48,16 +48,17 @@ class Exercise(Base):
     tags = relationship("Tag", secondary=ExerciseTag.__table__, back_populates="exercises")
     difficulty = Column(Enum(Difficulty))
     code = Column(String)
-    tests = relationship("Test", back_populates="exercise")
-    completions = relationship("Completion", back_populates="exercise")
+    tests = relationship("Test", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
+    completions = relationship("Completion", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
+    attempts = relationship("Attempt", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
 
 class Test(Base):
     __tablename__ = "tests"
     id = Column(Integer, primary_key=True, index=True)
     code = Column(String)
     expected_output = Column(String)
-    exercise_id = Column(Integer, ForeignKey("exercises.id"))
-    exercise = relationship("Exercise", back_populates="tests")
+    exercise_id = Column(Integer, ForeignKey("exercises.id", ondelete="CASCADE"))
+    exercise = relationship("Exercise", back_populates="tests", passive_deletes=True)
 
 class Tag(Base):
     __tablename__ = "tags"
@@ -69,8 +70,9 @@ class Attempt(Base):
     __tablename__ = "attempts"
     id = Column(Integer, primary_key=True, index=True)
     exercise_id = Column(Integer, ForeignKey("exercises.id"))
-    user_id = Column(Integer, ForeignKey("users.id"))
-    user = relationship("User", back_populates="attempts")
+    exercise = relationship("Exercise", back_populates="attempts", passive_deletes=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"))
+    user = relationship("User", back_populates="attempts", passive_deletes=True)
     code = Column(String)
     passes = Column(Boolean)
     date = Column(DateTime, nullable=False)
