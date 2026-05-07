@@ -11,6 +11,7 @@ import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 
 {/*TODO: ventanas mejores de error*/}
+// TODO: botón de descargar código
 
 function Exercise() {
 
@@ -137,7 +138,7 @@ function Exercise() {
             <h3>Descripción</h3>
             <p>{exercise.desc}</p>
             <h3 className='my-2'>Ejemplos</h3>
-            <ShikiHighlighter language="python" theme="ayu-dark">
+            <ShikiHighlighter language={exercise.language} theme="ayu-dark">
               {exercise.examples}
             </ShikiHighlighter>
             <h3 className='my-2'>Instrucciones</h3>
@@ -194,7 +195,7 @@ function Exercise() {
               options={{
                 fontSize: 17,
               }}
-              defaultLanguage="python"
+              defaultLanguage={exercise.language}
               theme="vs-dark"
               defaultValue={exercise.code} 
               onMount={getReference}
@@ -234,8 +235,8 @@ function Exercise() {
               {tests.map((test, i) => (
                 <div key={i}>
                   <h4>{`Test ${i + 1}`}</h4>
-                  <ShikiHighlighter language="python" theme="ayu-dark">
-                    {`# Código ejecutado:\n${test.test_code}`}
+                  <ShikiHighlighter language={exercise.language} theme="ayu-dark">
+                    {`# Código ejecutado:\n${test.test_code === "" ? "<Tu propio código>" : test.test_code}`}
                   </ShikiHighlighter>
                   <div className='flex'>
                     <div className='inline-block'>
@@ -244,6 +245,7 @@ function Exercise() {
                     </div>
                     <div className='inline-block'>
                       <p className={`mx-3 font-bold ${test.expected_output == test.actual_output ? "text-green-300" : "text-red-500"}`}>Salida obtenida</p>
+                      {/* TODO: error cuando la salida es un string*/}
                       <p className={`mx-3 ${test.expected_output == test.actual_output ? "text-green-300" : "text-red-500"}`}>{`${test.actual_output}`}</p>
                     </div>
                   </div>
