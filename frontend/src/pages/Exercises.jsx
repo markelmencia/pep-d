@@ -196,10 +196,10 @@ function Exercises() {
       <ExerciseSidebar isLogged={isLogged} onSearch={setSearchInput} tags={tags} selectedDifficulties={selectedDifficulties} selectedTags={selectedTags} difficultyQueryParamHandler={setDifficultyParams} tagQueryParamHandler={setTagParams} languageQueryParamHandler={setLanguageParams} selectedLanguages={selectedLanguages} completedParamHandler={setCompletedParam} notCompletedParamHandler={setNotCompletedParam} completed={searchParams.has("completed")} notCompleted={searchParams.has("not_completed")} />
       <main className="ml-100 overflow-y-auto h-[calc(100vh-60px)]">
         <h2 className="my-6 mx-15">Ejercicios</h2>
-        <ul className="grid grid-cols-2 mx-10">
+        <ul className="grid grid-cols-2 items-stretch gap-5 mr-5 ml-5">
           {filteredExercises.map(exercise => (
             /* TODO: que se distingan los ejercicios completados por el usuario */
-            <li key={exercise.id} className="">
+            <li key={exercise.id} className="h-full">
               <ExerciseCard exercise={exercise} user={user} />
             </li>
           ))}

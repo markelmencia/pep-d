@@ -5,8 +5,8 @@ import cLogo from "../assets/c.svg"
 export function ExerciseCard({exercise, user}) {
   const isCompleted = user?.completions?.some(completion => completion.exercise.id === exercise.id);
   return (
-    <a href={`/exercises/${exercise.id}`}>
-      <div className="inline-block relative border-3 border-[#383838] rounded-xl py-2 px-5 my-3 mx-7 overflow-hidden hover:-translate-y-1 transition-transform duration-200">
+    <a className="block h-full" href={`/exercises/${exercise.id}`}>
+      <div className="flex flex-col h-full relative border-3 border-[#383838] rounded-xl py-2 px-5 my-3 overflow-hidden hover:-translate-y-1 transition-transform duration-200">
         {/* Este div hace que el logo salga arriba. 
         overflow-hidden hace que la parte que sale del div no se vea */}
         <div className="flex justify-end absolute -right-5 w-25 h-25 -top-5">
@@ -16,7 +16,7 @@ export function ExerciseCard({exercise, user}) {
           <DifficultyTag difficulty={exercise.difficulty}/>
         </div>
         <h3 className={`${isCompleted ? "text-[#9a9a9a]": ""}`}>{exercise.name}</h3>
-        <p className="mt-3">{exercise.desc}</p>
+        <p className="mt-3 h-full">{exercise.desc}</p>
         <ul className="flex justify-end mb-1">
           {exercise.tags.map(tag => (
             <li className="mx-1"  key={tag.id}>
