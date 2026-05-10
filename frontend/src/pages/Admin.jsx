@@ -36,11 +36,11 @@ function Admin() {
     return searchedExercises
   });
 
-  const filteredAttempts = selectedExercise?.attempts?.filter(attempt => {
+  const filteredAttempts = attempts.filter(attempt => {
     const attemptUser = users.find(u => u.id === attempt.user_id);
     return attemptSearchValue === '' || attemptUser?.username.toLowerCase().includes(attemptSearchValue.toLowerCase());
-  }) || [];
-
+  });
+  
   async function deleteUser(userId) {
     const result = await userAPI.deleteUser(userId)
     if (result) {
