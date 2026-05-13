@@ -11,15 +11,18 @@ import CreateExerciseForm from "../components/CreateExerciseForm";
 // TODO: Whitelist de administración?
 // TODO: confirmar eliminación
 // TODO: exportar ejercicio a yaml
+// TODO: que los paneles se extiendan hacia abajo
 
 function Admin() {
   const [error, setError] = useState()
   const [loading, setLoading] = useState(true)
   const [users, setUsers] = useState([])
   const [exercises, setExercises] = useState([])
-  const [userSearchValue, setUserSearchValue] = useState("")
+  const [usernameSearchValue, setUsernameSearchValue] = useState("")
+  const [emailSearchValue, setEmailSearchValue] = useState("")
   const [attemptSearchValue, setAttemptSearchValue] = useState("");
   const [exerciseSearchValue, setExerciseSearchValue] = useState("")
+  const [showOpenDeusto, setShowOpenDeusto] = useState(false);
   const [showCreateExercise, setShowCreateExercise] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [selectedExercise, setSelectedExercise] = useState(null);
@@ -27,8 +30,10 @@ function Admin() {
   const navigate = useNavigate();
 
   const filteredUsers = users.filter((user) => {
-    const searchedUsers = userSearchValue === '' || user.username.toLowerCase().includes(userSearchValue.toLowerCase());
-    return searchedUsers
+    const searchedUsernames = usernameSearchValue === '' || user.username.toLowerCase().includes(usernameSearchValue.toLowerCase());
+    const searchedEmails = emailSearchValue === '' || user.email.toLowerCase().includes(emailSearchValue.toLowerCase());
+    const opendeustoUsers = !showOpenDeusto || user.is_opendeusto;
+    return searchedUsernames && searchedEmails && opendeustoUsers;
   });
 
   const filteredExercises = exercises.filter((exercise) => {
@@ -114,7 +119,11 @@ function Admin() {
       <div className="flex justify-center gap-5 items-start">
         <div className="h-130 w-150 border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Usuarios</h3>
-          <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setUserSearchValue(e.target.value)} placeholder="Buscar usuario..."/>
+          <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setUsernameSearchValue(e.target.value)} placeholder="Buscar por nombre de usuario..."/>
+          <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setEmailSearchValue(e.target.value)} placeholder="Buscar por email..."/>
+          <div className={`cursor-pointer my-2 border-3 py-1 border-[#0153ce] ${showOpenDeusto ? "bg-[#0153ce]" : ""} inline-block px-3 font-bold rounded-2xl`} onClick={() => setShowOpenDeusto(!showOpenDeusto)}>
+            Solo opendeusto
+          </div>
           <ul className="overflow-auto h-90 p-2">
             {filteredUsers.map(user => (
               <div key={user.id}>
@@ -124,10 +133,14 @@ function Admin() {
                     {user.is_admin && <div className={`text-[14px] inline-block border-2 rounded-lg font-bold px-2 border-red-600 bg-red-600`}>
                       admin
                     </div>}
+                    {user.is_opendeusto && <div className={`text-[14px] inline-block border-2 rounded-lg font-bold px-2 border-[#0153ce] bg-[#0153ce]`}>
+                      opendeusto
+                    </div>}
                     <Link to={`/profile/${user.username}`}>
                       <h4>{user.username}</h4>
                     </Link>
                   </div>
+                  <span className="">{user.email}</span>
                   <p className="m-0">Usuario desde {new Date(user.join_date).toLocaleDateString()}</p>
                   <span>{user.points} puntos</span>
                 </div>
