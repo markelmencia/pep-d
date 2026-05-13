@@ -15,7 +15,9 @@ class UserOutput(BaseModel):
 class UserDetailOutput(BaseModel):
     id: int
     username: str
+    email: str
     is_admin: bool
+    is_opendeusto: bool
     completions: List[completion.CompletionExerciseOutput]
     points: int
     join_date: datetime.datetime

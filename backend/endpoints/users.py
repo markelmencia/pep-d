@@ -31,6 +31,8 @@ def read_users(language: str = None, db: Session = Depends(get_db)):
             users.append(user.UserDetailOutput(
                 id = db_user.id,
                 username = db_user.username,
+                email = db_user.email,
+                is_opendeusto = db_user.email.split("@")[1] == "opendeusto.es",
                 is_admin = db_user.is_admin,
                 completions = db_user.completions,
                 join_date = db_user.join_date,
@@ -46,6 +48,8 @@ def read_users(language: str = None, db: Session = Depends(get_db)):
             users.append(user.UserDetailOutput(
                 id = db_user.id,
                 username = db_user.username,
+                email = db_user.email,
+                is_opendeusto = db_user.email.split("@")[1] == "opendeusto.es",
                 is_admin = db_user.is_admin,
                 completions = db_user.completions,
                 join_date = db_user.join_date,
@@ -68,6 +72,8 @@ def read_user(user_id: int, db: Session = Depends(get_db)):
     user_response = user.UserDetailOutput(
         id = db_user.id,
         username = db_user.username,
+        email = db_user.email,
+        is_opendeusto = db_user.email.split("@")[1] == "opendeusto.es",
         is_admin = db_user.is_admin,
         completions = db_user.completions,
         join_date = db_user.join_date,
@@ -90,6 +96,8 @@ def read_user(username: str, db: Session = Depends(get_db)):
     user_response = user.UserDetailOutput(
         id = db_user.id,
         username = db_user.username,
+        email = db_user.email,
+        is_opendeusto = db_user.email.split("@")[1] == "opendeusto.es",
         is_admin = db_user.is_admin,
         completions = db_user.completions,
         join_date = db_user.join_date,

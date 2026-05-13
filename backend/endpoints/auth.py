@@ -40,7 +40,7 @@ oauth.register(
     client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
     server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
     redirect_uri=REDIRECT_URL,
-    client_kwargs={"scope": "openid profile"},
+    client_kwargs={"scope": "openid email profile"},
 )
 
 # Codifica el token de acceso con JWT
@@ -80,6 +80,8 @@ async def auth(request: Request, db: Session = Depends(get_db)):
 
     user = token.get("userinfo")
     sub = user.get("sub")
+    email = user.get("email")
+    verified = user.get("email_verified")
     iss = user.get("iss")
 
     if iss not in ["https://accounts.google.com", "accounts.google.com"]:
@@ -88,11 +90,18 @@ async def auth(request: Request, db: Session = Depends(get_db)):
     if sub is None:
         raise HTTPException(status_code=401, detail="Autenticación de Google fallida: sub no obtenido")
     
+    if email is None:
+        raise HTTPException(status_code=401, detail="Autenticación de Google fallida: email no obtenido")
+    
+    if not verified:
+        raise HTTPException(status_code=401, detail="Autenticación de Google fallida: email no verificado")
+    
     # Obtenemos el usuario con el sub recibido (sirve como identificador)
     db_user = db.query(models.User).filter(models.User.sub == sub).first()
     if not db_user: # Si no está en la base de datos, tenemos que crearlo
         request.session["pending_user"] = {
             "google_sub": sub,
+            "google_email": email, 
         }
         # Para crearlo, redirigimos al usuario a la página para introducir su usuario
         return RedirectResponse(FRONTEND_URL + "/register")
@@ -127,8 +136,9 @@ async def register_user(request: Request, user: user.UserInput, db: Session = De
         raise HTTPException(status_code=409, detail="El nombre de usuario no puede contener más de 20 caracteres")
     
     sub = request.session.get("pending_user", {}).get("google_sub")
+    email = request.session.get("pending_user", {}).get("google_email")
 
-    db_user = models.User(username=user.username, sub=sub, join_date=datetime.now())
+    db_user = models.User(username=user.username, sub=sub, email=email, join_date=datetime.now())
     try:
         db.add(db_user)
         db.commit()
@@ -180,6 +190,8 @@ async def me(user_data=Depends(get_current_user), db: Session=Depends(get_db)):
     user_response = user.UserDetailOutput(
         id = db_user.id,
         username = db_user.username,
+        email = db_user.email,
+        is_opendeusto = db_user.email.split("@")[1] == "opendeusto.es",
         is_admin = db_user.is_admin,
         completions = db_user.completions,
         join_date = db_user.join_date,
