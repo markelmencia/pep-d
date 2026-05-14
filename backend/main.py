@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from db.database import engine, load_exercise_files, get_db
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
-from endpoints import users, exercises, tags, execute, auth
+from endpoints import users, exercises, tags, execute, auth, admin
 from db.base import Base
 from dotenv import load_dotenv
 import models
@@ -69,3 +69,4 @@ app.include_router(exercises.router, prefix="/exercises", tags=["Exercises"])
 app.include_router(tags.router, prefix="/tags", tags=["Tags"])
 app.include_router(execute.router, prefix="/execute", tags=["Code execution"])
 app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
+app.include_router(admin.router, prefix="/admin", tags=["Admin"])
