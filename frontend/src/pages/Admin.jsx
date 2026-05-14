@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { DifficultyTag, ExerciseTag } from "../components/ExerciseComponents"
 import CreateExerciseForm from "../components/CreateExerciseForm";
+import adminAPI from "../api/admin";
 
 // TODO: Whitelist de administración?
 // TODO: confirmar eliminación
@@ -26,7 +27,10 @@ function Admin() {
   const [showCreateExercise, setShowCreateExercise] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [selectedExercise, setSelectedExercise] = useState(null);
+  const [addEntryWindow, setAddEntryWindow] = useState(false);
   const [attempts, setAttempts] = useState([]);
+  const [whitelist, setWhitelist] = useState([]);
+  const [entryInput, setEntryInput] = useState("");
   const navigate = useNavigate();
 
   const filteredUsers = users.filter((user) => {
@@ -70,13 +74,33 @@ function Admin() {
     setAttempts(data);
   }
 
+  async function sendEntry() {
+    try {
+      const data = await adminAPI.addEntry(entryInput);
+    } catch (error) {
+      console.log(error)
+    }
+    window.location.reload();
+    setAddEntryWindow(false);
+  }
+
+  async function deleteEntry(entry) {
+    try {
+      const data = await adminAPI.deleteEntry(entry);
+    } catch (error) {
+      console.log(error)
+    }
+    window.location.reload();
+  }
+
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [userData, usersData, exercisesData] = await Promise.all([
+        const [userData, usersData, exercisesData, whitelistData] = await Promise.all([
           authAPI.me(),
           userAPI.getUsers(),
           exerciseAPI.getExercises(),
+          adminAPI.getWhitelist(),
         ]);
         if (userData.is_admin === false) {
           setError("No eres administrador")
@@ -84,6 +108,7 @@ function Admin() {
         }
         setUsers(usersData);
         setExercises(exercisesData)
+        setWhitelist(whitelistData.entries)
         } catch (err) {
           window.location.href = `http://localhost:8000/auth/google`
         } finally {
@@ -162,25 +187,25 @@ function Admin() {
             {filteredExercises.map(exercise => (
               <div key={exercise.id}>
                 <li className="flex justify-between">
-                <div className="mb-1">
-                  <div className="flex items-center gap-2">
-                    <DifficultyTag difficulty={exercise.difficulty}/>
-                    <Link to={`/exercises/${exercise.id}`}>
-                      <h4>{exercise.name}</h4>
-                    </Link>
+                  <div className="mb-1">
+                    <div className="flex items-center gap-2">
+                      <DifficultyTag difficulty={exercise.difficulty}/>
+                      <Link to={`/exercises/${exercise.id}`}>
+                        <h4>{exercise.name}</h4>
+                      </Link>
+                    </div>
+                    <ul className="flex mt-2">
+                      {exercise.tags.map(tag => (
+                      <li className='mr-1'  key={tag.id}>
+                        <ExerciseTag tag={tag} />
+                      </li>
+                    ))}
+                    </ul>
                   </div>
-                  <ul className="flex mt-2">
-                    {exercise.tags.map(tag => (
-                    <li className='mr-1'  key={tag.id}>
-                      <ExerciseTag tag={tag} />
-                    </li>
-                  ))}
-                  </ul>
-                </div>
-                <div className="flex flex-col items-end gap-2 pb-2 justify-end">
-                  <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Ver intentos</button>
-                  <button onClick={() => deleteExercise(exercise.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar ejercicio</button>
-                </div>
+                  <div className="flex flex-col items-end gap-2 pb-2 justify-end">
+                    <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Ver intentos</button>
+                    <button onClick={() => deleteExercise(exercise.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar ejercicio</button>
+                  </div>
                 </li>
                 <hr className="text-[#383838] mb-3"/>
               </div>
@@ -266,6 +291,36 @@ function Admin() {
                       </div>
                     )})}
                   </ul>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="h-130 w-150 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+          <h3 className="text-center mb-3">Whitelist</h3>
+          <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar entrada..."/>
+          <ul className="overflow-auto h-90 p-2">
+            {whitelist.map(entry => (
+                <li key={entry} className="flex justify-between">
+                  <div className="flex items-center justify-between w-full">
+                    <p>{entry}</p>
+                    <span className="bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs" onClick={() => deleteEntry(entry)}>X</span>
+                  </div>
+                  
+                  <hr className="text-[#383838] mb-3"/>
+                </li>
+            ))}
+          </ul>
+          <button onClick={() => setAddEntryWindow(true)} className="rounded-lg p-1 block px-2 font-bold bg-green-400">Añadir entrada</button>
+          {addEntryWindow && (
+            <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+              <div className="border-3 bg-[#111113] border-[#383838] rounded-lg p-5 w-100 max-h-[80vh] flex flex-col">
+                <div className="flex items-center px-2 justify-between">
+                  <h3>Añadir entrada</h3>
+                  <h4 className="cursor-pointer" onClick={() => setAddEntryWindow(false)}>X</h4>
+                </div>
+                <input className="bg-[#222222]  my-5 rounded-lg p-2 focus:outline-none" placeholder="Introducir email" value={entryInput} onChange={(e) => setEntryInput(e.target.value)} />
+                <button onClick={() => sendEntry()} className="rounded-lg p-1 block px-2 font-bold bg-green-400">Añadir entrada</button>
               </div>
             </div>
           )}
