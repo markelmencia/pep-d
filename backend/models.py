@@ -78,3 +78,8 @@ class Attempt(Base):
     passes = Column(Boolean)
     date = Column(DateTime, nullable=False)
 
+class WhitelistEntry(Base):
+    __tablename__ = "whitelist"
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True, nullable=False)
+
