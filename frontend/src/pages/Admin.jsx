@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { DifficultyTag, ExerciseTag } from "../components/ExerciseComponents"
 import adminAPI from "../api/admin";
+import yaml from "js-yaml";
 
 // TODO: confirmar eliminación
 // TODO: exportar ejercicio a yaml
@@ -95,6 +96,44 @@ function Admin() {
       console.log(error)
     }
     window.location.reload();
+  }
+
+  // Descarga un .yml con los datos del ejercicio
+  function exportExercise(exercise) {
+    const data = {
+      name: exercise.name,
+      desc: exercise.desc,
+      instructions: exercise.instructions,
+      examples: exercise.examples,
+      difficulty: Number(exercise.difficulty),
+      language: exercise.language,
+      tags: exercise.tags.map(tag => tag.name),
+      tests: Object.fromEntries(
+        exercise.tests.map(test => [
+          test.code,
+          test.expected_output
+        ]
+      )),
+      code: exercise.code,
+    };
+
+    const yamlData = yaml.dump(data);
+
+    const blob = new Blob([yamlData], {
+      type: "text/yaml;charset=utf-8",
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${exercise.name}.yml`;
+
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   }
 
   useEffect(() => {
@@ -210,6 +249,7 @@ function Admin() {
                   <div className="flex flex-col items-end shrink-0 self-stretch gap-2 pb-2 justify-end">
                     <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Ver intentos</button>
                     <div className="flex gap-2">
+                      <button onClick={() => exportExercise(exercise)} className={`rounded-lg p-1 block px-2 font-bold bg-yellow-500`}>Exportar</button>
                       <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}}})} className={`rounded-lg p-1 block px-2 font-bold bg-green-500`}>Duplicar</button>
                       <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}, edit: {id: exercise.id}}})} className={`rounded-lg p-1 block px-2 font-bold bg-blue-600`}>Editar</button>
                     </div>
