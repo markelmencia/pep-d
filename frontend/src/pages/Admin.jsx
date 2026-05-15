@@ -6,10 +6,8 @@ import Header from "../components/Header";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { DifficultyTag, ExerciseTag } from "../components/ExerciseComponents"
-import CreateExerciseForm from "../components/CreateExerciseForm";
 import adminAPI from "../api/admin";
 
-// TODO: Whitelist de administración?
 // TODO: confirmar eliminación
 // TODO: exportar ejercicio a yaml
 // TODO: que los paneles se extiendan hacia abajo
@@ -32,6 +30,12 @@ function Admin() {
   const [whitelist, setWhitelist] = useState([]);
   const [entryInput, setEntryInput] = useState("");
   const navigate = useNavigate();
+
+  const intToDifficulty = {
+    1: "easy",
+    2: "medium",
+    3: "hard",
+  };
 
   const filteredUsers = users.filter((user) => {
     const searchedUsernames = usernameSearchValue === '' || user.username.toLowerCase().includes(usernameSearchValue.toLowerCase());
@@ -183,10 +187,10 @@ function Admin() {
         <div className="h-130 w-150 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Ejercicios</h3>
           <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar ejercicio..."/>
-          <ul className="overflow-auto h-90 mb-5 p-2">
+          <ul className="overflow-y-auto overflow-x-hidden h-90 mb-5 p-2">
             {filteredExercises.map(exercise => (
               <div key={exercise.id}>
-                <li className="flex justify-between">
+                <li className="flex items-start justify-between">
                   <div className="mb-1">
                     <div className="flex items-center gap-2">
                       <DifficultyTag difficulty={exercise.difficulty}/>
@@ -194,7 +198,7 @@ function Admin() {
                         <h4>{exercise.name}</h4>
                       </Link>
                     </div>
-                    <ul className="flex mt-2">
+                    <ul className="flex flex-wrap mt-2 gap-1">
                       {exercise.tags.map(tag => (
                       <li className='mr-1'  key={tag.id}>
                         <ExerciseTag tag={tag} />
@@ -202,16 +206,19 @@ function Admin() {
                     ))}
                     </ul>
                   </div>
-                  <div className="flex flex-col items-end gap-2 pb-2 justify-end">
+                  <div className="flex flex-col items-end shrink-0 self-stretch gap-2 pb-2 justify-end">
                     <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Ver intentos</button>
-                    <button onClick={() => deleteExercise(exercise.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar ejercicio</button>
+                    <div className="flex gap-2">
+                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}}})} className={`rounded-lg p-1 block px-2 font-bold bg-orange-600`}>Duplicar</button>
+                      <button onClick={() => deleteExercise(exercise.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar ejercicio</button>
+                    </div>
                   </div>
                 </li>
                 <hr className="text-[#383838] mb-3"/>
               </div>
             ))}
           </ul>
-          <button onClick={() => setShowCreateExercise(true)} className="rounded-lg p-1 block px-2 font-bold bg-green-400">Crear ejercicio</button>
+          <button onClick={() => navigate(`/admin/create_exercise`)} className="rounded-lg p-1 block px-2 font-bold bg-green-400">Crear ejercicio</button>
           {showCreateExercise && (
             <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
               <div className="border-3 bg-[#111113] border-[#383838] rounded-lg p-5 w-150 max-h-250 overflow-y-auto">

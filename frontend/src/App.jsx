@@ -7,6 +7,7 @@ import Profile from "./pages/Profile"
 import Index from "./pages/Index"
 import Admin from "./pages/Admin"
 import "../index.css"
+import CreateExercise from "./pages/CreateExercise";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <Route path="/profile/:username" element={<Profile includeOptions={false}/>} />
       <Route path="/ranking" element={<Ranking />} />
       <Route path="/admin" element={<Admin />} />
+      <Route path="/admin/create_exercise" element={<CreateExercise />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
