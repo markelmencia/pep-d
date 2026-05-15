@@ -26,6 +26,9 @@ function CreateExercise() {
     code: '',
   };
 
+  const defaultEdit = location.state?.edit || false;
+  const defaultExerciseId = location.state?.edit?.id || -1;
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -42,6 +45,8 @@ function CreateExercise() {
   }, []);
 
   const [exercise, setExercise] = useState(defaultValues);
+  const [edit, setEdit] = useState(defaultEdit);
+  const [exerciseId, setExerciseId] = useState(defaultExerciseId);
 
   function getReference(editor) {
     editorReference.current = editor;
@@ -76,6 +81,14 @@ function CreateExercise() {
   async function submitExercise() {
     const code = editorReference.current.getValue();
     const result = await exerciseAPI.createExercise({...exercise, code});
+    if (result) {
+      navigate(`/admin`);
+    }
+  }
+
+  async function updateExercise() {
+    const code = editorReference.current.getValue();
+    const result = await exerciseAPI.updateExercise({...exercise, code}, exerciseId);
     if (result) {
       navigate(`/admin`);
     }
@@ -191,7 +204,7 @@ function CreateExercise() {
 
       <div className='flex items-center justify-end gap-2 m-2'>
         <button onClick={() => navigate('/admin')} className='my-1 p-1 px-2 border-2 rounded-xl font-bold'>Cancelar</button>
-        <button onClick={submitExercise} className='my-1 p-1 px-2 bg-green-400 border border-green-400 rounded-xl font-bold'>Crear ejercicio</button>
+        {!edit ? <button onClick={submitExercise} className='my-1 p-1 px-2 bg-green-400 border border-green-400 rounded-xl font-bold'>Crear ejercicio</button> : <button onClick={updateExercise} className='my-1 p-1 px-2 bg-blue-400 border border-blue-400 rounded-xl font-bold'>Actualizar ejercicio</button>}
       </div>
     </div>
   );

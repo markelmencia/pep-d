@@ -197,6 +197,7 @@ function Admin() {
                       <Link to={`/exercises/${exercise.id}`}>
                         <h4>{exercise.name}</h4>
                       </Link>
+                      <span onClick={() => deleteExercise(exercise.id)} className={`bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs`}>X</span>
                     </div>
                     <ul className="flex flex-wrap mt-2 gap-1">
                       {exercise.tags.map(tag => (
@@ -209,8 +210,8 @@ function Admin() {
                   <div className="flex flex-col items-end shrink-0 self-stretch gap-2 pb-2 justify-end">
                     <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Ver intentos</button>
                     <div className="flex gap-2">
-                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}}})} className={`rounded-lg p-1 block px-2 font-bold bg-orange-600`}>Duplicar</button>
-                      <button onClick={() => deleteExercise(exercise.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar ejercicio</button>
+                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}}})} className={`rounded-lg p-1 block px-2 font-bold bg-green-500`}>Duplicar</button>
+                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}, edit: {id: exercise.id}}})} className={`rounded-lg p-1 block px-2 font-bold bg-blue-600`}>Editar</button>
                     </div>
                   </div>
                 </li>
