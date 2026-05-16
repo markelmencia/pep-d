@@ -8,6 +8,9 @@ import { Link } from "react-router-dom";
 import { DifficultyTag, ExerciseTag } from "../components/ExerciseComponents"
 import adminAPI from "../api/admin";
 import yaml from "js-yaml";
+import pythonLogo from "../assets/python-light.svg"
+import javaLogo from "../assets/java.svg"
+import cLogo from "../assets/c.svg"
 
 // TODO: confirmar eliminación
 // TODO: exportar ejercicio a yaml
@@ -276,6 +279,9 @@ function Admin() {
                         <h4>{exercise.name}</h4>
                       </Link>
                       <span onClick={() => deleteExercise(exercise.id)} className={`bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs`}>X</span>
+                      <div className="flex justify-center w-5 h-5">
+                        <img src={exercise.language === "python" ? pythonLogo: exercise.language === "java" ? javaLogo : cLogo} className="opacity-30" alt="Logo de Python"/>
+                      </div>
                     </div>
                     <ul className="flex flex-wrap mt-2 gap-1">
                       {exercise.tags.map(tag => (
