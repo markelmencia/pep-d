@@ -13,7 +13,6 @@ import { Link } from 'react-router-dom';
 
 {/*TODO: ventanas mejores de error*/}
 // TODO: logo y title
-// TODO: considerar extender la sesión
 // TODO: eliminar cuenta
 // TODO: responsive
 
