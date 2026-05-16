@@ -8,6 +8,7 @@ import pythonLogo from "../assets/python-light.svg"
 import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
+import tagAPI from '../api/tags';
 
 function CreateExercise() {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ function CreateExercise() {
   const defaultExerciseId = location.state?.edit?.id || -1;
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchSession = async () => {
       try {
         const data = await authAPI.me();
         if (data.is_admin === false) {
@@ -41,12 +42,22 @@ function CreateExercise() {
           window.location.href = `http://localhost:8000/auth/google`
         }
     };
-    fetchData()
+
+  const fetchTags = async () => {
+    try {
+      const data = await tagAPI.getTags();
+        setAllTags(data)
+      } catch (err) {
+        console.log(err)
+      }
+    };
+    fetchTags()
   }, []);
 
   const [exercise, setExercise] = useState(defaultValues);
   const [edit, setEdit] = useState(defaultEdit);
   const [exerciseId, setExerciseId] = useState(defaultExerciseId);
+  const [allTags, setAllTags] = useState([]);
 
   function getReference(editor) {
     editorReference.current = editor;
@@ -125,7 +136,27 @@ function CreateExercise() {
             </div>
 
             <div>
-              <h3 className="mb-2">Tags</h3>
+              <h3 className="mb-3">Tags</h3>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {allTags.map(tag => {
+                  const isSelected = exercise.tags.includes(tag.name);
+                  return (
+                    <div
+                      key={tag.id}
+                      onClick={() => {
+                        if (isSelected) {
+                          setExercise({...exercise, tags: exercise.tags.filter(t => t !== tag.name)});
+                        } else {
+                          setExercise({...exercise, tags: [...exercise.tags, tag.name]});
+                        }
+                      }}
+                      className={`cursor-pointer text-sm rounded-full px-2 py-1 border-2 transition-colors ${isSelected ? "bg-[#383838] border-white" : "border-[#383838] hover:border-[#9a9a9a]"}`}
+                    >
+                      {tag.name}
+                    </div>
+                  );
+                })}
+              </div>
               <div className="flex flex-wrap gap-2 mb-2">
                 {exercise.tags.map((tag, i) => (
                   <div key={i} onClick={() => removeTag(i)} className="cursor-pointer flex items-center gap-1 bg-[#222222] rounded-full px-2 py-1 text-sm">
@@ -185,7 +216,6 @@ function CreateExercise() {
           </div>
         </div>
 
-        {/* RIGHT PANEL — editor */}
         <div className="flex flex-col h-full min-h-0 gap-2">
           <div className="bg-[#1E1E1E] border-3 border-[#383838] h-full">
             <Editor
