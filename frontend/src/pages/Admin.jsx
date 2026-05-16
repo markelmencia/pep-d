@@ -136,6 +136,45 @@ function Admin() {
     URL.revokeObjectURL(url);
   }
 
+  async function importExercise(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+      const text = await file.text();
+
+      const data = yaml.load(text);
+
+      // Convert YAML structure into your form structure
+      const importedExercise = {
+        name: data.name || "",
+        desc: data.desc || "",
+        instructions: data.instructions || "",
+        examples: data.examples || "",
+        difficulty: intToDifficulty[data.difficulty] || "easy",
+        language: data.language || "python",
+        tags: data.tags || [],
+        code: data.code || "",
+        tests: Object.entries(data.tests || {}).map(
+          ([code, expected_output]) => ({
+            code,
+            expected_output,
+          })
+        ),
+      };
+
+      navigate("/admin/create_exercise", {
+        state: {
+          defaultValues: importedExercise,
+        },
+      });
+    } catch (error) {
+      console.error(error);
+      setError("Error importing YAML file");
+    }
+  }
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -259,6 +298,15 @@ function Admin() {
               </div>
             ))}
           </ul>
+          <label className="rounded-lg p-1 block px-2 mb-2 font-bold bg-blue-400 text-center cursor-pointer">
+            Importar ejercicio
+            <input
+              type="file"
+              accept=".yml,.yaml"
+              className="hidden"
+              onChange={importExercise}
+            />
+          </label>
           <button onClick={() => navigate(`/admin/create_exercise`)} className="rounded-lg p-1 block px-2 font-bold bg-green-400">Crear ejercicio</button>
           {showCreateExercise && (
             <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
