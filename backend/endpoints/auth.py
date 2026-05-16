@@ -12,7 +12,6 @@ import os
 import models
 
 # TODO: comprobar implicaciones de despliegue. Hará falta modificar algo?
-# TODO: Comprobar error handling
 
 router = APIRouter()
 

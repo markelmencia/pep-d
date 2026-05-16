@@ -245,7 +245,6 @@ function Exercise() {
                     </div>
                     <div className='inline-block'>
                       <p className={`mx-3 font-bold ${test.expected_output == test.actual_output ? "text-green-300" : "text-red-500"}`}>Salida obtenida</p>
-                      {/* TODO: error cuando la salida es un string*/}
                       <p className={`mx-3 ${test.expected_output == test.actual_output ? "text-green-300" : "text-red-500"}`}>{`${test.actual_output}`}</p>
                     </div>
                   </div>
