@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from schemas import admin
+from schemas import admin, exercise
 from schemas import attempt
 from db.database import get_db
 from endpoints.auth import get_current_user
@@ -138,3 +138,41 @@ def read_asignations(admin_id: int = None, db: Session = Depends(get_db), user=D
     for db_asignation in db_asignations:
         asignations.append(admin.AsignationOutput(id=db_asignation.id, exercise_id=db_asignation.exercise_id, admin_id=db_asignation.user_id))
     return asignations
+
+@router.get("/exercises", response_model=List[admin.ExerciseAdminOutput])
+def read_exercises(language: str = None, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    db_admin = db.query(models.User).filter(models.User.sub == user["sub"]).first()
+
+    if not db_admin:
+        raise HTTPException(status_code=401, detail="Usuario no logueado")
+    
+    if not db_admin.is_admin:
+        raise HTTPException(status_code=401, detail="Operación no permitida")
+    
+    db_exercises = []
+    if language:
+        db_exercises = db.query(models.Exercise).filter(models.Exercise.language == language).all()
+    else:
+        db_exercises = db.query(models.Exercise).all()
+
+    exercises_output = []
+    for db_exercise in db_exercises:
+        exercise_output = admin.ExerciseAdminOutput(
+            id=db_exercise.id, 
+            name=db_exercise.name,
+            desc=db_exercise.desc,
+            tags=db_exercise.tags,
+            instructions=db_exercise.instructions,
+            examples=db_exercise.examples,
+            difficulty=db_exercise.difficulty,
+            language=db_exercise.language,
+            code=db_exercise.code,
+            tests=db_exercise.tests,
+            hidden_tests=db_exercise.hidden_tests,
+            completions=db_exercise.completions,
+            attempts=db_exercise.attempts,
+        )
+
+        exercises_output.append(exercise_output)
+
+    return exercises_output

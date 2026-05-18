@@ -14,6 +14,42 @@ PISTON_API = "http://localhost:2000/api/v2/execute"
 
 router = APIRouter()
 
+async def execute_test(test, test_code, name):
+    # Inyectamos en el código recibido la llamada a la función programada
+    code_json = {
+        "language": "python",
+        "version": "3.9.1",
+        "files": [
+            {
+                "name": name,
+                "content": test_code
+            }
+        ]
+    }
+
+    async with httpx.AsyncClient() as client:
+        response = await client.post(PISTON_API, json=code_json)
+        response_json = response.json()["run"]
+
+        # Comprobamos si la salida está por stdout o stderr
+        actual_output = response_json["stdout"].strip()
+        if response_json["code"] != 0:
+            actual_output = response_json["stderr"].strip()
+
+        # Comprobamos si el test pasa o no
+        passed = False
+        if response_json["stdout"].strip() == test.expected_output:
+            passed = True
+
+        test_output = piston.PistonTestOutput(
+            passed=passed,
+            test_code=test.code,
+            expected_output=test.expected_output,
+            actual_output=actual_output
+        )
+
+        return test_output
+
 @router.post("/runcode", response_model=piston.PistonCodeOutput)
 async def run_code(piston_input: piston.PistonInput, db: Session = Depends(get_db)):
 
@@ -52,47 +88,25 @@ async def check_exercise(piston_input: piston.PistonInput, user=Depends(get_curr
     if not db_exercise:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
 
-    piston_output = piston.PistonCheckOutput(completed=True, tests=[])
+    piston_output = piston.PistonCheckOutput(completed=True, tests=[], hidden_tests_passed=0)
     for test in db_exercise.tests:
-
         # Inyectamos en el código recibido la llamada a la función programada
         test_code = piston_input.code + "\n" + test.code
-        code_json = {
-            "language": "python",
-            "version": "3.9.1",
-            "files": [
-                {
-                    "name": db_exercise.name + ".py",
-                    "content": test_code
-                }
-            ]
-        }
+        test_output = await execute_test(test, test_code, db_exercise.name + ".py")
 
-        async with httpx.AsyncClient() as client:
-            response = await client.post(PISTON_API, json=code_json)
-            response_json = response.json()["run"]
+        if not test_output.passed:
+            piston_output.completed = False
 
-            # Comprobamos si la salida está por stdout o stderr
-            actual_output = response_json["stdout"].strip()
-            if response_json["code"] != 0:
-                actual_output = response_json["stderr"].strip()
+        piston_output.tests.append(test_output)
 
-            # Comprobamos si el test pasa o no
-            passed = False
-            if response_json["stdout"].strip() == test.expected_output:
-                passed = True
+    for hidden_test in db_exercise.hidden_tests:
+        hidden_test_code = piston_input.code + "\n" + hidden_test.code
+        hidden_test_output = await execute_test(hidden_test, hidden_test_code, db_exercise.name + ".py")
 
-            test_output = piston.PistonTestOutput(
-                passed=passed,
-                test_code=test.code,
-                expected_output=test.expected_output,
-                actual_output=actual_output
-            )
-
-            if not passed:
-                piston_output.completed = False
-
-            piston_output.tests.append(test_output)
+        if not hidden_test_output.passed:
+            piston_output.completed = False
+        else:
+            piston_output.hidden_tests_passed += 1
 
     if user:
         db_user = db.query(models.User).filter(models.User.sub == user["sub"]).first()
