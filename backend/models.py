@@ -33,6 +33,7 @@ class User(Base):
     join_date = Column(DateTime, nullable=False)
     completions = relationship("Completion", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
     attempts = relationship("Attempt", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
+    asignations = relationship("ExerciseAsignation", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
 
     __table_args__ = (
         CheckConstraint("LENGTH(TRIM(username)) > 0", name='check_valid_username'),
@@ -51,6 +52,7 @@ class Exercise(Base):
     code = Column(String)
     tests = relationship("Test", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
     completions = relationship("Completion", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
+    asignations = relationship("ExerciseAsignation", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
     attempts = relationship("Attempt", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
 
 class Test(Base):
@@ -83,3 +85,10 @@ class WhitelistEntry(Base):
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String, unique=True, index=True, nullable=False)
 
+class ExerciseAsignation(Base):
+    __tablename__ = "exercise_asignations"
+    id = Column(Integer, primary_key=True, index=True)
+    exercise_id = Column(Integer, ForeignKey("exercises.id", ondelete="CASCADE"))
+    user_id = Column(Integer, ForeignKey("users.id",  ondelete="CASCADE"))
+    exercise = relationship("Exercise", back_populates="asignations")
+    user = relationship("User", back_populates="asignations", passive_deletes=True)
