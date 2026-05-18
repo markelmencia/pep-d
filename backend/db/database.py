@@ -61,6 +61,12 @@ def load_exercise_files(dir: str, db: Session):
         for test in data["tests"].keys():
             db_tests.append(models.Test(code=test, expected_output=data["tests"][test]))
 
+        db_hidden_tests = []
+        if "hidden_tests" in data:
+            hidden_tests = data["hidden_tests"]
+            for test in hidden_tests.keys():
+                db_hidden_tests.append(models.Test(code=test, expected_output=hidden_tests[test]))
+
         exercise = models.Exercise(
             name=data["name"],
             desc=data["desc"],
@@ -70,7 +76,8 @@ def load_exercise_files(dir: str, db: Session):
             language=data["language"],
             difficulty=models.Difficulty(data["difficulty"]),
             tags=create_nonexistent_tags(data["tags"], db),
-            tests=db_tests
+            tests=db_tests,
+            hidden_tests=db_hidden_tests
         )
 
         db.add(exercise)
