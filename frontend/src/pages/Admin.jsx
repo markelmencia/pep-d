@@ -11,6 +11,8 @@ import yaml from "js-yaml";
 import pythonLogo from "../assets/python-light.svg"
 import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
+import bookmark from "../assets/bookmark.svg"
+import bookmarkFill from "../assets/bookmark-fill.svg"
 
 // TODO: confirmar eliminación
 // TODO: exportar ejercicio a yaml
@@ -21,11 +23,13 @@ function Admin() {
   const [loading, setLoading] = useState(true)
   const [users, setUsers] = useState([])
   const [exercises, setExercises] = useState([])
+  const [asignations, setAsignations] = useState([])
   const [usernameSearchValue, setUsernameSearchValue] = useState("")
   const [emailSearchValue, setEmailSearchValue] = useState("")
   const [attemptSearchValue, setAttemptSearchValue] = useState("");
   const [exerciseSearchValue, setExerciseSearchValue] = useState("")
   const [showOpenDeusto, setShowOpenDeusto] = useState(false);
+  const [showSavedExercises, setShowSavedExercises] = useState(false);
   const [showCreateExercise, setShowCreateExercise] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [selectedExercise, setSelectedExercise] = useState(null);
@@ -50,7 +54,8 @@ function Admin() {
 
   const filteredExercises = exercises.filter((exercise) => {
     const searchedExercises = exerciseSearchValue === '' || exercise.name.toLowerCase().includes(exerciseSearchValue.toLowerCase());
-    return searchedExercises
+    const savedExercises = !showSavedExercises || asignations.some(a => a.exercise_id === exercise.id);
+    return searchedExercises && savedExercises;
   });
 
   const filteredAttempts = attempts.filter(attempt => {
@@ -90,6 +95,21 @@ function Admin() {
     }
     window.location.reload();
     setAddEntryWindow(false);
+  }
+
+  async function asignExercise(exerciseId) {
+    try {
+      const isAsigned = asignations.some(a => a.exercise_id === exerciseId);
+      if (isAsigned) {
+        await adminAPI.unasignExercise(exerciseId);
+        setAsignations(asignations.filter(a => a.exercise_id !== exerciseId));
+      } else {
+        const data = await adminAPI.asignExercise(exerciseId);
+        setAsignations([...asignations, data]);
+      }
+    } catch (error) {
+      console.log(error)
+    }
   }
 
   async function deleteEntry(entry) {
@@ -194,6 +214,10 @@ function Admin() {
         setUsers(usersData);
         setExercises(exercisesData)
         setWhitelist(whitelistData.entries)
+        const asignationsData = await adminAPI.getAsignations(userData.id);
+        console.log(asignationsData)
+        setAsignations(asignationsData);
+
         } catch (err) {
           window.location.href = `http://localhost:8000/auth/google`
         } finally {
@@ -201,6 +225,18 @@ function Admin() {
       }
     };
     fetchData()
+
+    const fetchExercise = async () => {
+      try {
+        const data = await adminAPI.getAsignations(adminId);
+        setAsignations(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
   }, []);
 
   if (loading) {
@@ -227,7 +263,7 @@ function Admin() {
       <Header />
       <h2 className="text-center my-10">Panel de administración</h2>
       <div className="flex justify-center gap-5 items-start">
-        <div className="h-130 w-150 border-3 rounded-lg p-5 border-[#383838]">
+        <div className="h-130 w-120 border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Usuarios</h3>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setUsernameSearchValue(e.target.value)} placeholder="Buscar por nombre de usuario..."/>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setEmailSearchValue(e.target.value)} placeholder="Buscar por email..."/>
@@ -255,7 +291,7 @@ function Admin() {
                   <span>{user.points} puntos</span>
                 </div>
                 <div className="flex flex-col items-end gap-2 pb-2 justify-end">
-                  <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => getAttemptsByUser(user)}>Ver intentos</button>
+                  <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => getAttemptsByUser(user)}>Intentos</button>
                   <button onClick={() => deleteUser(user.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar usuario</button>
                 </div>
                 </li>
@@ -265,9 +301,14 @@ function Admin() {
           </ul>
         </div>
 
-        <div className="h-130 w-150 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+        <div className="h-130 w-200 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Ejercicios</h3>
-          <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar ejercicio..."/>
+          <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar ejercicio..."/>
+          <div>
+            <div className={`cursor-pointer my-2 border-3 py-1 border-[#222222] ${showSavedExercises ? "bg-[#222222]" : ""} inline-block px-3 font-bold rounded-2xl`} onClick={() => setShowSavedExercises(!showSavedExercises)}>
+              Solo guardados
+            </div>
+          </div>
           <ul className="overflow-y-auto overflow-x-hidden h-90 mb-5 p-2">
             {filteredExercises.map(exercise => (
               <div key={exercise.id}>
@@ -280,7 +321,10 @@ function Admin() {
                       </Link>
                       <span onClick={() => deleteExercise(exercise.id)} className={`bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs`}>X</span>
                       <div className="flex justify-center w-5 h-5">
-                        <img src={exercise.language === "python" ? pythonLogo: exercise.language === "java" ? javaLogo : cLogo} className="opacity-30" alt="Logo de Python"/>
+                        <img src={exercise.language === "python" ? pythonLogo: exercise.language === "java" ? javaLogo : cLogo} className="opacity-30" alt="Logo del lenguaje de programación"/>
+                      </div>
+                      <div className="flex justify-center w-5 h-5 cursor-pointer" onClick={() => asignExercise(exercise.id)}>
+                        <img src={asignations.some(a => a.exercise_id === exercise.id) ? bookmarkFill : bookmark} alt="Asignar ejercicio"/>
                       </div>
                     </div>
                     <ul className="flex flex-wrap mt-2 gap-1">
@@ -292,9 +336,11 @@ function Admin() {
                     </ul>
                   </div>
                   <div className="flex flex-col items-end shrink-0 self-stretch gap-2 pb-2 justify-end">
-                    <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Ver intentos</button>
                     <div className="flex gap-2">
                       <button onClick={() => exportExercise(exercise)} className={`rounded-lg p-1 block px-2 font-bold bg-yellow-500`}>Exportar</button>
+                      <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Intentos</button>
+                    </div>
+                    <div className="flex gap-2">
                       <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}}})} className={`rounded-lg p-1 block px-2 font-bold bg-green-500`}>Duplicar</button>
                       <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}, edit: {id: exercise.id}}})} className={`rounded-lg p-1 block px-2 font-bold bg-blue-600`}>Editar</button>
                     </div>
@@ -398,7 +444,7 @@ function Admin() {
           )}
         </div>
 
-        <div className="h-130 w-150 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+        <div className="h-130 w-130 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Whitelist</h3>
           <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar entrada..."/>
           <ul className="overflow-auto h-90 p-2">
