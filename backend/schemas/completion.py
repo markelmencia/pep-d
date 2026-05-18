@@ -12,7 +12,6 @@ class UserOutput(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 # Lo mismo con esta
-# TODO: mejora esto
 class ExerciseOutput(BaseModel):
     id: int
     name: str

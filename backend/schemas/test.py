@@ -3,6 +3,7 @@ from pydantic import BaseModel, ConfigDict
 class TestInput(BaseModel):
     code: str
     expected_output: str
+    hidden: bool
 
 class TestOutput(BaseModel):
     id: int

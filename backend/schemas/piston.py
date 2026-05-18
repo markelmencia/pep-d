@@ -21,5 +21,6 @@ class PistonTestOutput(BaseModel):
     
 class PistonCheckOutput(BaseModel):
     completed: bool
+    hidden_tests_passed: int 
     tests: List[PistonTestOutput]
     model_config = ConfigDict(from_attributes=True)
