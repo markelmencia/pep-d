@@ -28,7 +28,7 @@ export const authAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to fetch user: Status code: ${response.status}`)
+      return null
     }
 
     const result = await response.json()
