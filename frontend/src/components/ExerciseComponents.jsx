@@ -29,8 +29,6 @@ export function ExerciseCard({exercise, user}) {
   );
 }
 
-{/* TODO: considerar la idea de tests ocultos */}
-
 const difficultyName = {
   "1": "Fácil",
   "2": "Medio",

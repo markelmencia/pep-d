@@ -204,7 +204,7 @@ function Admin() {
         const [userData, usersData, exercisesData, whitelistData] = await Promise.all([
           authAPI.me(),
           userAPI.getUsers(),
-          exerciseAPI.getExercises(),
+          adminAPI.getExercises(),
           adminAPI.getWhitelist(),
         ]);
         if (userData.is_admin === false) {
@@ -215,7 +215,6 @@ function Admin() {
         setExercises(exercisesData)
         setWhitelist(whitelistData.entries)
         const asignationsData = await adminAPI.getAsignations(userData.id);
-        console.log(asignationsData)
         setAsignations(asignationsData);
 
         } catch (err) {
@@ -341,8 +340,8 @@ function Admin() {
                       <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => setSelectedExercise(exercise)}>Intentos</button>
                     </div>
                     <div className="flex gap-2">
-                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}}})} className={`rounded-lg p-1 block px-2 font-bold bg-green-500`}>Duplicar</button>
-                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, code: exercise.code}, edit: {id: exercise.id}}})} className={`rounded-lg p-1 block px-2 font-bold bg-blue-600`}>Editar</button>
+                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, hidden_tests: exercise.hidden_tests, code: exercise.code}}})} className={`rounded-lg p-1 block px-2 font-bold bg-green-500`}>Duplicar</button>
+                      <button onClick={() => navigate("/admin/create_exercise", {state: {defaultValues: {name: exercise.name, desc: exercise.desc, instructions: exercise.instructions, examples: exercise.examples, difficulty: intToDifficulty[exercise.difficulty], language: exercise.language, tags: exercise.tags.map(tag => tag.name), tests: exercise.tests, hidden_tests: exercise.hidden_tests, code: exercise.code}, edit: {id: exercise.id}}})} className={`rounded-lg p-1 block px-2 font-bold bg-blue-600`}>Editar</button>
                     </div>
                   </div>
                 </li>

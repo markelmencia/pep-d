@@ -77,7 +77,7 @@ function Exercise() {
       }
     }
 
-    setCompletedTests(completedCount)
+    setCompletedTests(completedCount + data.hidden_tests_passed)
   }
 
   useEffect(() => {
@@ -251,9 +251,10 @@ function Exercise() {
                   <hr className='my-2 text-[#383838]'/>
                 </div>
               ))}
+              <p className='text-[17px]'>+ {exercise.hidden_test_count} tests ocultos...</p>
             </div>
             <div className='dark:bg-[#222222] flex px-2 mt-auto justify-end'>
-             <p className='text-[13px]'>{`Tests completados: ${completedTests}/${tests.length}`}</p>
+             <p className='text-[13px]'>{`Tests completados: ${completedTests}/${tests.length + exercise.hidden_test_count}`}</p>
             </div>
           </div>}
         </div>

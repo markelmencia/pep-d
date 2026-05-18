@@ -15,7 +15,7 @@ function CreateExercise() {
   const editorReference = useRef(null)
   const location = useLocation();
 
-  const defaultValues = location.state?.defaultValues || {
+  const defaultValues = {
     name: '',
     desc: '',
     instructions: '',
@@ -24,7 +24,9 @@ function CreateExercise() {
     language: 'python',
     tags: [],
     tests: [],
+    hidden_tests: [],
     code: '',
+    ...(location.state?.defaultValues || {})
   };
 
   const defaultEdit = location.state?.edit || false;
@@ -64,7 +66,7 @@ function CreateExercise() {
   }
 
   function addTest() {
-    setExercise({...exercise, tests: [...exercise.tests, {code: '', expected_output: ''}]});
+    setExercise({...exercise, tests: [...exercise.tests, {code: '', expected_output: '', hidden: false}], hidden_tests: [...exercise.hidden_tests, {code: '', expected_output: '', hidden: true}]});
   }
 
   function removeTest(index) {
@@ -104,6 +106,18 @@ function CreateExercise() {
       navigate(`/admin`);
     }
   }
+
+  const allTests = [
+  ...exercise.tests.map(test => ({
+    ...test,
+    hidden: false
+  })),
+
+  ...exercise.hidden_tests.map(test => ({
+    ...test,
+    hidden: true
+  }))
+];
 
   const languageLogo = exercise.language === "python" ? pythonLogo : exercise.language === "java" ? javaLogo : cLogo;
 
@@ -192,12 +206,16 @@ function CreateExercise() {
                 <h3>Tests</h3>
                 <button onClick={addTest} className="rounded-lg p-1 px-2 text-sm font-bold bg-blue-400">Añadir test</button>
               </div>
-              {exercise.tests.map((test, i) => (
+              {allTests.map((test, i) => (
                 <div key={i} className="border border-[#383838] rounded-lg p-3 mb-2">
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-bold text-sm">Test {i + 1}</span>
                     <button onClick={() => removeTest(i)} className="text-red-500 text-sm font-bold">Eliminar</button>
                   </div>
+                  <label className="flex items-center gap-1 mb-2 cursor-pointer">
+                  <input type="checkbox" checked={test.hidden} onChange={(e) => updateTest(i, 'hidden', e.target.checked)}/>
+                    Oculto
+                  </label>
                   <textarea
                     className="bg-[#222222] rounded-lg p-2 focus:outline-none font-mono w-full mb-2 text-sm"
                     placeholder="Código del test"

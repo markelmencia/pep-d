@@ -95,6 +95,21 @@ const adminAPI = {
     const result = await response.json()
     return result
   },
+
+  getExercises: async () => { 
+    const response = await fetch(API_URL + "exercises", {
+      method: "GET",
+      credentials: "include",
+      headers: {"Content-Type": "application/json"},
+    })
+    if (!response.ok) {
+      throw new Error(`Failed to fetch exercise: Status code: ${response.status}`)
+    }
+
+    const result = await response.json()
+    return result
+  },
+
 }
 
 export default adminAPI
