@@ -32,6 +32,54 @@ const adminAPI = {
     return result
   },
 
+  asignExercise: async (exercise_id) => {
+  	const url = API_URL 
+    const response = await fetch(url + `asignations/${exercise_id}`, {
+      method: "POST",
+      credentials: "include",
+      headers: {"Content-Type": "application/json"},
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to send asignation: Status code: ${response.status}`)
+    }
+
+    const result = await response.json()
+    return result
+  },
+
+  unasignExercise: async (exercise_id) => {
+  	const url = API_URL 
+    const response = await fetch(url + `asignations/${exercise_id}`, {
+      method: "DELETE",
+      credentials: "include",
+      headers: {"Content-Type": "application/json"},
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to send asignation: Status code: ${response.status}`)
+    }
+
+    const result = await response.json()
+    return result
+  },
+
+  getAsignations: async (admin_id) => {
+  	const url = API_URL 
+    const response = await fetch(url + `asignations/?admin_id=${admin_id}`, {
+      method: "GET",
+      credentials: "include",
+      headers: {"Content-Type": "application/json"},
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to get asignations: Status code: ${response.status}`)
+    }
+
+    const result = await response.json()
+    return result
+  },
+
   deleteEntry: async (entry) => {
   	const url = API_URL 
     const response = await fetch(url + `whitelist/${entry}`, {
