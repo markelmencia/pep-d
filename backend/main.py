@@ -16,8 +16,6 @@ FASTAPI_SECRET_KEY = os.getenv("FASTAPI_SECRET_KEY")
 if not FASTAPI_SECRET_KEY:
     raise RuntimeError("FASTAPI_SECRET_KEY not set")
 
-# TODO: Mejor logging
-
 # Envía un request de instalación de Python a Piston.
 # Si ya está instalado, devuelve un status de 500.
 # Esta función es algo redundante pero facilita la build.
@@ -32,15 +30,15 @@ def piston_install_python():
     elif response == 200:
         print("Python sucessfully installed in Piston")
 
-# TODO: Esta función se llama dos veces
-piston_install_python()
-
 # Inicializa la base de datos si es necesario
 Base.metadata.create_all(bind=engine)
 
 # Carga la base de datos con los ejercicios especificados en exercises/
 @asynccontextmanager
-async def init_db(app: FastAPI): # TODO: Mejor logging
+async def init(app: FastAPI):
+
+    piston_install_python()
+
     db = next(get_db())
 
     try:
@@ -50,8 +48,7 @@ async def init_db(app: FastAPI): # TODO: Mejor logging
         db.close()
     yield
 
-
-app = FastAPI(lifespan=init_db)
+app = FastAPI(lifespan=init)
 
 # Permite al frontend interactuar mediante JS con la API
 app.add_middleware(
