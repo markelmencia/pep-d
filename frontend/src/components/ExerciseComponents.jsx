@@ -36,7 +36,6 @@ const difficultyName = {
 }
 
 export function DifficultyTag({difficulty}) {
-  // TODO: hay un problema con los exercise tag cuando hace las ventana menos ancha
   return (
     <div className={`text-[14px] 
       inline-block 
@@ -87,7 +86,6 @@ export function ExerciseTag({tag}) {
 }
 
 export function ExerciseSidebar({isLogged, onSearch, tags, selectedDifficulties, selectedTags, difficultyQueryParamHandler, tagQueryParamHandler, languageQueryParamHandler, selectedLanguages, completedParamHandler, notCompletedParamHandler, completed, notCompleted}) {
-  // TODO: filtrar por completados no debería salir en un usuario no logueado
   return (
   <aside className="fixed left-0 mt-15 top-0 h-screen w-100 border-r-2 border-[#383838]">
     <ul className="p-7">

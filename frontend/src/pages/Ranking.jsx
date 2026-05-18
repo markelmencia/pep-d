@@ -5,6 +5,7 @@ import Header from '../components/Header';
 import pythonLogo from "../assets/python-light.svg"
 import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
+import authAPI from '../api/auth';
 
 function Ranking() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -12,19 +13,23 @@ function Ranking() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [ranking, setRanking] = useState([]);
+  const [meUsername, setMeUsername] = useState("");
 
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        var data = null
+        var usersData = null
         if (language) {
-          data = await userAPI.getUsers(language)
+          usersData = await userAPI.getUsers(language)
         } else {
-          data = await userAPI.getUsers(null)
+          usersData = await userAPI.getUsers(null)
         }
 
-          data.sort((a, b) => b.points - a.points)
-          setRanking(data)
+        const userData = await authAPI.me()
+        setMeUsername(userData.username)
+
+        usersData.sort((a, b) => b.points - a.points)
+        setRanking(usersData)
         } catch (err) {
           setError(err.message);
         } finally {
@@ -87,7 +92,7 @@ function Ranking() {
               <div className='flex items-center gap-2'>
                 <span className='font-medium'><h4 className={`m-0 ${i == 0 ? "text-amber-400" : i == 1 ? "text-gray-400" : i == 2 ? "text-amber-700" : ""}`}>{i + 1}.</h4></span>
                 <Link to={`/profile/${user.username}`}>
-                  <span className='font-bold text-[19px]'>{user.username}</span>
+                  <span className={`font-bold text-[19px] ${meUsername === user.username ? "text-blue-300" : ""}`}>{user.username}</span>
                 </Link>
               </div>
 

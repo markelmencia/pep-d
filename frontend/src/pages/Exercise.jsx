@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import exerciseAPI from "../api/exercises"
 import executionAPI from "../api/execute"
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import Editor from '@monaco-editor/react';
 import Header from "../components/Header"
 import { DifficultyTag, ExerciseTag } from '../components/ExerciseComponents';
@@ -9,6 +9,7 @@ import ShikiHighlighter from "react-shiki";
 import pythonLogo from "../assets/python-light.svg"
 import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
+import authAPI from '../api/auth';
 
 {/*TODO: ventanas mejores de error*/}
 // TODO: botón de descargar código
@@ -27,6 +28,7 @@ function Exercise() {
   const [displayCode, setDisplayCode] = useState(false);
   const [displayResult, setDisplayResult] = useState(false);
   const [displayRanking, setDisplayRanking] = useState(false);
+  const [meUsername, setMeUsername] = useState("")
   const editorReference = useRef(null)
 
   // Obtiene una referencia del editor, para poder obtener el texto escrito
@@ -81,18 +83,24 @@ function Exercise() {
   }
 
   useEffect(() => {
-    const fetchExercise = async () => {
+    const fetchData = async () => {
       try {
-        const data = await exerciseAPI.getExercise(id);
-          data.completions.sort((a, b) => new Date(a.date) - new Date(b.date))
-          setExercise(data);
+        const [exerciseData, userData] = await Promise.all([
+          exerciseAPI.getExercise(id),
+          authAPI.me()
+        ]);
+          exerciseData.completions.sort((a, b) => new Date(a.date) - new Date(b.date))
+          setExercise(exerciseData);
+          if (userData) {
+            setMeUsername(userData.username)
+          }
         } catch (err) {
           setError(err.message);
         } finally {
           setLoading(false);
         }
       };
-      fetchExercise();
+      fetchData();
     }, [id]);
 
     if (loading) {
@@ -115,7 +123,6 @@ function Exercise() {
     }
 
     return (
-    // TODO: parece haber problemas con el zoom y el overflow
     <div className='h-screen flex flex-col'>
       <Header />
       <div className="mx-2 mt-2 grid grid-cols-2 flex-1 gap-2 min-h-0">
@@ -161,13 +168,12 @@ function Exercise() {
                   <ul>
                     {exercise.completions.map((completion, i) => (
                     // TODO: Marcar si el usuario es el logueado
-                    // TODO: hacer que clicar un usuario te lleve a su perfil
                     // TODO: Arregla la flecha del Ranking
                     <div key={i} className='m-2'>
                       <li className='p-2 flex justify-between items-center'>
-                        <div>
-                          <span className={`${i == 0 ? "text-amber-400" : i == 1 ? "text-gray-400" : i == 2 ? "text-amber-700" : ""} font-bold text-xl mr-2`}>{i + 1}.</span> <span className='font-bold'>{completion.user.username}</span>
-                        </div>
+                        <Link to={`/profile/${completion.user.username}`}>
+                          <span className={`${i == 0 ? "text-amber-400" : i == 1 ? "text-gray-400" : i == 2 ? "text-amber-700" : ""} font-bold text-xl mr-2`}>{i + 1}.</span> <span className={`font-bold ${meUsername === completion.user.username ? "text-blue-300" : ""}`}>{completion.user.username}</span>
+                        </Link>
 
                         <span className='text-[14px] text-[#9a9a9a]'>
                           {new Date(completion.date).toLocaleDateString()}

@@ -54,6 +54,9 @@ function User({includeOptions}) {
     const checkSession = async () => {
       try {
         const data = await authAPI.me()
+        if (!data) {
+          window.location.href = `http://localhost:8000/auth/google`
+        }
         setUser(data)
       } catch (error) {
         console.log(error)
