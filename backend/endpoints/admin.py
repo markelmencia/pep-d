@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from schemas import whitelist, attempt
+from schemas import admin
+from schemas import attempt
 from db.database import get_db
 from endpoints.auth import get_current_user
 from typing import List
@@ -10,7 +11,7 @@ import models
 
 router = APIRouter()
 
-@router.get("/whitelist", response_model=whitelist.WhitelistOutput)
+@router.get("/whitelist", response_model=admin.WhitelistOutput)
 def read_whitelist(db: Session = Depends(get_db), admin=Depends(get_current_user)):
     db_admin = db.query(models.User).filter(models.User.sub == admin["sub"]).first()
 
@@ -29,7 +30,7 @@ def read_whitelist(db: Session = Depends(get_db), admin=Depends(get_current_user
     return whitelist
 
 @router.post("/whitelist")
-def create_entry(entry: whitelist.WhitelistEntryInput, db: Session = Depends(get_db), admin=Depends(get_current_user)):
+def create_entry(entry: admin.WhitelistEntryInput, db: Session = Depends(get_db), admin=Depends(get_current_user)):
     db_admin = db.query(models.User).filter(models.User.sub == admin["sub"]).first()
 
     if not db_admin:
@@ -73,3 +74,67 @@ def delete_entry(email: str, db: Session = Depends(get_db), admin=Depends(get_cu
 
     return {"message": "ok"}
     
+@router.post("/asignations/{exercise_id}", response_model=admin.AsignationOutput)
+def asign_exercise(exercise_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    db_admin = db.query(models.User).filter(models.User.sub == user["sub"]).first()
+
+    if not db_admin:
+        raise HTTPException(status_code=401, detail="Usuario no logueado")
+    
+    if not db_admin.is_admin:
+        raise HTTPException(status_code=401, detail="Operación no permitida")
+
+    db_exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
+    if not db_exercise:
+        raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
+    
+    db_asignation = db.query(models.ExerciseAsignation).filter(models.ExerciseAsignation.exercise_id == exercise_id and models.ExerciseAsignation.user_id == db_admin.id).first()
+    if db_asignation:
+        return admin.AsignationOutput(id=db_asignation.id, exercise_id=db_asignation.exercise_id, admin_id=db_asignation.user_id)
+    
+    db_asignation = models.ExerciseAsignation(exercise_id = exercise_id, user_id = db_admin.id)
+    db.add(db_asignation)
+    db.commit()
+
+    return admin.AsignationOutput(id=db_asignation.id, exercise_id=db_asignation.exercise_id, admin_id=db_asignation.user_id)
+
+@router.delete("/asignations/{exercise_id}", response_model=admin.AsignationOutput)
+def unasign_exercise(exercise_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    db_admin = db.query(models.User).filter(models.User.sub == user["sub"]).first()
+
+    if not db_admin:
+        raise HTTPException(status_code=401, detail="Usuario no logueado")
+    
+    if not db_admin.is_admin:
+        raise HTTPException(status_code=401, detail="Operación no permitida")
+
+    db_exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
+    if not db_exercise:
+        raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
+    
+    db_asignation = db.query(models.ExerciseAsignation).filter(models.ExerciseAsignation.exercise_id == exercise_id and models.ExerciseAsignation.user_id == db_admin.id).first()
+    db.delete(db_asignation)
+    db.commit()
+
+    return admin.AsignationOutput(id=db_asignation.id, exercise_id=db_asignation.exercise_id, admin_id=db_asignation.user_id)
+
+@router.get("/asignations/", response_model=List[admin.AsignationOutput])
+def read_asignations(admin_id: int = None, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    db_admin = db.query(models.User).filter(models.User.sub == user["sub"]).first()
+
+    if not db_admin:
+        raise HTTPException(status_code=401, detail="Usuario no logueado")
+    
+    if not db_admin.is_admin:
+        raise HTTPException(status_code=401, detail="Operación no permitida")
+    
+    db_asignations = []
+    if admin_id:
+        db_asignations = db.query(models.ExerciseAsignation).filter(models.ExerciseAsignation.user_id == admin_id).all()
+    else:
+        db_asignations = db.query(models.ExerciseAsignation).all()
+
+    asignations = []
+    for db_asignation in db_asignations:
+        asignations.append(admin.AsignationOutput(id=db_asignation.id, exercise_id=db_asignation.exercise_id, admin_id=db_asignation.user_id))
+    return asignations
