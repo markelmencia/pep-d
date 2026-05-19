@@ -11,7 +11,6 @@ import cLogo from "../assets/c.svg"
 import { DifficultyTag } from "../components/ExerciseComponents"
 import { Link } from 'react-router-dom';
 
-{/*TODO: ventanas mejores de error*/}
 // TODO: logo y title
 // TODO: eliminar cuenta
 // TODO: responsive

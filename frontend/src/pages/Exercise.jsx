@@ -12,7 +12,6 @@ import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
 
 {/*TODO: ventanas mejores de error*/}
-// TODO: botón de descargar código
 
 function Exercise() {
 
@@ -80,6 +79,20 @@ function Exercise() {
     }
 
     setCompletedTests(completedCount + data.hidden_tests_passed)
+  }
+
+  function downloadCode(text) {
+    const code = editorReference.current.getValue();
+    var element = document.createElement('a');
+    element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(code));
+    element.setAttribute('download', `${exercise.name}.${exercise.language === "python" ? "py" : exercise.language === "java" ? "java" : "c"}`);
+
+    element.style.display = 'none';
+    document.body.appendChild(element);
+
+    element.click();
+
+    document.body.removeChild(element);
   }
 
   useEffect(() => {
@@ -167,7 +180,6 @@ function Exercise() {
                 <div className='border-b-3 border-[#383838] flex-1 min-h-0 overflow-auto'>
                   <ul>
                     {exercise.completions.map((completion, i) => (
-                    // TODO: Marcar si el usuario es el logueado
                     // TODO: Arregla la flecha del Ranking
                     <div key={i} className='m-2'>
                       <li className='p-2 flex justify-between items-center'>
@@ -266,8 +278,9 @@ function Exercise() {
         </div>
       </div>
       <div className='flex items-center justify-end gap-2 m-2'>
-        <button onClick={checkExercise} className='my-1 p-1 px-2 bg-green-400 border border-green-400 rounded-xl font-bold'>Comprobar ejercicio</button>
+        <button onClick={downloadCode} className='my-1 p-1 px-2 border-2  border-gray-300 text-gray-300 rounded-xl font-bold'>Descargar código</button>
         <button onClick={executeCode} className='my-1 p-1 px-2 border-2 rounded-xl font-bold'>Ejecutar código</button>
+        <button onClick={checkExercise} className='my-1 p-1 px-2 bg-green-400 border border-green-400 rounded-xl font-bold'>Comprobar ejercicio</button>
       </div>
     </div>
     );

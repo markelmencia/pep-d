@@ -198,7 +198,6 @@ function Exercises() {
         <h2 className="my-6 mx-15">Ejercicios</h2>
         <ul className="grid grid-cols-2 items-stretch gap-5 mr-5 ml-5">
           {filteredExercises.map(exercise => (
-            /* TODO: que se distingan los ejercicios completados por el usuario */
             <li key={exercise.id} className="h-full">
               <ExerciseCard exercise={exercise} user={user} />
             </li>
