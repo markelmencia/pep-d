@@ -10,6 +10,7 @@ import pythonLogo from "../assets/python-light.svg"
 import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
+import upArrow from "../assets/up-arrow.svg"
 
 {/*TODO: ventanas mejores de error*/}
 
@@ -166,12 +167,12 @@ function Exercise() {
           </div>
 
           <div className={`border-b-3 border-x-3 border-[#383838] ${displayRanking ? "h-[calc(50%-6px)]" : ""} flex flex-col min-h-0 ${displayRanking ? "h-[50%]" : ""}`}>
-            <div onClick={switchRankingWindow} className={`cursor-pointer border-[#383838] ${displayRanking ? "border-b-3" : ""} dark:bg-[#222222] flex items-center`}>
+            <div onClick={switchRankingWindow} className={`cursor-pointer justify-between px-2 border-[#383838] ${displayRanking ? "border-b-3" : ""} dark:bg-[#222222] flex items-center`}>
               <h4 className='m-2 ml-3'>
                 Ranking
               </h4>
               <h3>
-                ^
+                <img className={`w-10 h-10 ${displayRanking ? "rotate-180" : ""}`} src={upArrow} alt="Expandir"/>
               </h3>
             </div>
 
@@ -180,7 +181,6 @@ function Exercise() {
                 <div className='border-b-3 border-[#383838] flex-1 min-h-0 overflow-auto'>
                   <ul>
                     {exercise.completions.map((completion, i) => (
-                    // TODO: Arregla la flecha del Ranking
                     <div key={i} className='m-2'>
                       <li className='p-2 flex justify-between items-center'>
                         <Link to={`/profile/${completion.user.username}`}>
