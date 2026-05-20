@@ -11,7 +11,7 @@ import cLogo from "../assets/c.svg"
 import { DifficultyTag } from "../components/ExerciseComponents"
 import { Link } from 'react-router-dom';
 
-// TODO: logo y title
+// TODO: logo
 // TODO: eliminar cuenta
 // TODO: responsive
 
@@ -46,6 +46,15 @@ function User({includeOptions}) {
       window.location.href = `http://localhost:5173/profile`
     } catch (error) {
       setError("Usuario no válido")
+    }
+  }
+
+  async function deleteUser() {
+    try {
+      await userAPI.deleteUser(user.id)
+      window.location.href = `http://localhost:5173/`
+    } catch (error) {
+      setError("Error al eliminar de usuario")
     }
   }
 
@@ -150,6 +159,7 @@ function User({includeOptions}) {
         {includeOptions && <div className='flex gap-3'>
           <button onClick={() => {setNameChange(!nameChange)}} className={`rounded-lg p-1 mt-3 px-2 font-bold ${nameChange ? "bg-red-600" : "bg-blue-400"}`}>{nameChange ? "Cancelar" : "Cambiar nombre"}</button>
           {nameChange ? <button onClick={confirmUsernameChange} className='rounded-lg p-1 mt-3 px-2 font-bold bg-green-600'>Confirmar nombre</button> : <button onClick={logout} className='rounded-lg p-1 mt-3 px-2 font-bold bg-red-600'>Cerrar sesión</button>}
+          <button onClick={deleteUser} className='rounded-lg p-1 mt-3 px-2 bg-red-600 font-bold'>Eliminar cuenta</button>
         </div>}
       </div>
 
