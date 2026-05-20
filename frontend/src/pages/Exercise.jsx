@@ -138,6 +138,7 @@ function Exercise() {
 
     return (
     <div className='h-screen flex flex-col'>
+      <title>{`PEP-D - ${exercise.name}`}</title>
       <Header />
       <div className="mx-2 mt-2 grid grid-cols-2 flex-1 gap-2 min-h-0">
         <div className='flex flex-col h-full min-h-0'>

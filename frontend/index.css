@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* TODO: Generalizar colores en todo el proyecto */
-
 @layer base {
   @layer base {
   body {

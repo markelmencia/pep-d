@@ -127,6 +127,7 @@ function User({includeOptions}) {
 
   return (
     <div>
+      <title>{`PEP-D - ${user.username}`}</title>
       <Header />
       <div className='flex p-5 flex-col mx-auto items-center justify-center mt-20 border-4 border-[#383838] max-w-200 rounded-2xl'>
         <div className='flex flex-col items-center justify-center'>

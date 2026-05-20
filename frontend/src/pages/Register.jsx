@@ -23,6 +23,7 @@ function Register() {
 
   return (
     <div>
+      <title>PEP-D - Registro</title>
       <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Nombre de usuario"/>
 
       <button onClick={register}>

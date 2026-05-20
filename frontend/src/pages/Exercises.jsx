@@ -192,6 +192,7 @@ function Exercises() {
 
   return (
     <div className='h-screen overflow-hidden'>
+      <title>PEP-D - Ejercicios</title>
       <Header />
       <ExerciseSidebar isLogged={isLogged} onSearch={setSearchInput} tags={tags} selectedDifficulties={selectedDifficulties} selectedTags={selectedTags} difficultyQueryParamHandler={setDifficultyParams} tagQueryParamHandler={setTagParams} languageQueryParamHandler={setLanguageParams} selectedLanguages={selectedLanguages} completedParamHandler={setCompletedParam} notCompletedParamHandler={setNotCompletedParam} completed={searchParams.has("completed")} notCompleted={searchParams.has("not_completed")} />
       <main className="ml-100 overflow-y-auto h-[calc(100vh-60px)]">

@@ -15,7 +15,6 @@ import bookmark from "../assets/bookmark.svg"
 import bookmarkFill from "../assets/bookmark-fill.svg"
 
 // TODO: confirmar eliminación
-// TODO: exportar ejercicio a yaml
 // TODO: que los paneles se extiendan hacia abajo
 
 function Admin() {
@@ -259,6 +258,7 @@ function Admin() {
 
   return (
     <div className=''>
+      <title>PEP-D - Administración</title>
       <Header />
       <h2 className="text-center my-10">Panel de administración</h2>
       <div className="flex justify-center gap-5 items-start">
