@@ -137,7 +137,12 @@ async def register_user(request: Request, user: user.UserInput, db: Session = De
     sub = request.session.get("pending_user", {}).get("google_sub")
     email = request.session.get("pending_user", {}).get("google_email")
 
-    db_user = models.User(username=user.username, sub=sub, email=email, join_date=datetime.now())
+    is_admin = False
+    db_whitelist_entry = db.query(models.WhitelistEntry).filter(models.WhitelistEntry.email == email).first()
+    if db_whitelist_entry:
+        is_admin = True
+
+    db_user = models.User(username=user.username, sub=sub, email=email, join_date=datetime.now(), is_admin=is_admin)
     try:
         db.add(db_user)
         db.commit()
