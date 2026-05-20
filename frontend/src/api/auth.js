@@ -14,8 +14,7 @@ export const authAPI = {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error(data.detail)
-      throw new Error(`Failed to fetch register: Status code: ${response.status}`)
+      throw new Error(`Error en el registro. Asegúrate de que tu nombre tiene entre 3 y 20 caracteres. Código de estado: ${response.status}`)
     }
       
     return true
@@ -54,7 +53,8 @@ export const authAPI = {
       credentials: "include"
     })
     if (!response.ok) {
-      throw new Error(`Failed to logout: Status code: ${response.status}`)
+      throw new Error(`Error al cerrar sesión. Código de estado: ${response.status}`)
+      return false
     }
     return true
   }

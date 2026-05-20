@@ -8,7 +8,7 @@ const adminAPI = {
     })
     
     if (!response.ok) {
-      throw new Error(`Failed to fetch whitelist. Status code: ${response.status}`)
+      throw new Error(`Error al obtener whitelist. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -25,7 +25,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to send entry: Status code: ${response.status}`)
+      throw new Error(`Error al enviar entrada de whitelist. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -41,7 +41,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to send asignation: Status code: ${response.status}`)
+      throw new Error(`Error al enviar asignación de ejercicio. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -57,7 +57,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to send asignation: Status code: ${response.status}`)
+      throw new Error(`Error al enviar desasignación de ejercicio. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -73,7 +73,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to get asignations: Status code: ${response.status}`)
+      throw new Error(`Error al obtener asignaciones de ejercicio. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -89,7 +89,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to send entry: Status code: ${response.status}`)
+      throw new Error(`Error al eliminar entrada de whitelist. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -103,7 +103,7 @@ const adminAPI = {
       headers: {"Content-Type": "application/json"},
     })
     if (!response.ok) {
-      throw new Error(`Failed to fetch exercise: Status code: ${response.status}`)
+      throw new Error(`Error al obtener ejercicios. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()

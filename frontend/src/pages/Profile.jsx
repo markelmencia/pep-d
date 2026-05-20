@@ -32,9 +32,13 @@ function User({includeOptions}) {
   const inputUsernamePlaceholder = "Nombre de usuario"
 
   async function logout() {
-    const loggedOff = await authAPI.logout()
-    if (loggedOff) {
-      window.location.href = `http://localhost:5173/`
+    try {
+      const loggedOff = await authAPI.logout()
+      if (loggedOff) {
+        window.location.href = `http://localhost:5173/`
+      }
+    } catch (error) {
+      setError(error) 
     }
   }
 
@@ -57,41 +61,30 @@ function User({includeOptions}) {
   }
 
   useEffect(() => {
-    const checkSession = async () => {
-      try {
-        const data = await authAPI.me()
-        if (!data) {
-          window.location.href = `http://localhost:8000/auth/google`
-        }
-        setUser(data)
-      } catch (error) {
-        console.log(error)
-        window.location.href = `http://localhost:8000/auth/google`
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (includeOptions) {
-      checkSession();
-    }
-
     if (nameChange && inputRef.current) {
       inputRef.current.focus();
     }
 
     const fetchData = async () => {
       try {
-        const users = await userAPI.getUsers();
         var user = null
         if (includeOptions) {
           user = await authAPI.me();
+          if (!user) {
+            window.location.href = `http://localhost:8000/auth/google`
+          }
         } else {
           user = await userAPI.getUserByUsername(username);
         }
 
-        users.sort((a, b) => b.points - a.points);
+        const [users, pythonExercises, javaExercises, cExercises] = await Promise.all([
+          userAPI.getUsers(),
+          exerciseAPI.getLanguageExercises("python"),
+          exerciseAPI.getLanguageExercises("java"),
+          exerciseAPI.getLanguageExercises("c"),
+        ]);
 
+        users.sort((a, b) => b.points - a.points);
         const userRank = users.findIndex(u => u.id === user.id) + 1;
 
         setUser(user);
@@ -100,11 +93,11 @@ function User({includeOptions}) {
         setPythonCompletions(user.completions.filter(completion => completion.exercise.language === "python").length);
         setJavaCompletions(user.completions.filter(completion => completion.exercise.language === "java").length);
         setCCompletions(user.completions.filter(completion => completion.exercise.language === "c").length);
-        setTotalPythonExercises((await exerciseAPI.getLanguageExercises("python")).length);
-        setTotalJavaExercises((await exerciseAPI.getLanguageExercises("java")).length);
-        setTotalCExercises((await exerciseAPI.getLanguageExercises("c")).length);
+        setTotalPythonExercises(pythonExercises.length);
+        setTotalJavaExercises(javaExercises.length);
+        setTotalCExercises(cExercises.length);
       } catch (err) {
-        setError(err.message);
+        setError(err);
       } finally {
         setLoading(false);
       }
@@ -122,14 +115,7 @@ function User({includeOptions}) {
   }
 
   if (error) {
-    return (
-      <div>
-        <div>
-          <h2>Error</h2>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
+    return <ErrorComponent error={error}/>
   }
 
   return (

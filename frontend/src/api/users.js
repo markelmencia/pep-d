@@ -11,7 +11,7 @@ const userAPI = {
     }
 
     if (!response.ok) {
-      throw new Error(`Failed to fetch users. Status code: ${response.status}`)
+      throw new Error(`Error al obtener los usuarios. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -21,7 +21,7 @@ const userAPI = {
   getUser: async (id) => {
     const response = await fetch(API_URL + `${id}`)
     if (!response.ok) {
-      throw new Error(`Failed to fetch user. Status code: ${response.status}`)
+      throw new Error(`Error al obtener el usuario. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -31,7 +31,7 @@ const userAPI = {
   getUserByUsername: async (username) => {
     const response = await fetch(API_URL + `username/${username}`)
     if (!response.ok) {
-      throw new Error(`Failed to fetch user. Status code: ${response.status}`)
+      throw new Error(`Error al obtener el usuario. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -48,7 +48,7 @@ const userAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to update username: Status code: ${response.status}`)
+      throw new Error(`Error al modificar el nombre. Asegúrate de que el nombre tiene entre 3 y 20 caracteres. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()
@@ -70,7 +70,7 @@ const userAPI = {
       credentials: "include"
     })
     if (!response.ok) {
-      throw new Error(`Failed to fetch user attempts. Status code: ${response.status}`)
+      throw new Error(`Error al obtener los intentos del usuario. Código de estado: ${response.status}`)
     }
 
     const result = await response.json()

@@ -11,6 +11,8 @@ import authAPI from '../api/auth';
 import tagAPI from '../api/tags';
 
 function CreateExercise() {
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const editorReference = useRef(null)
   const location = useLocation();
@@ -40,20 +42,32 @@ function CreateExercise() {
           window.location.href = `/`
           return
         }
+      } catch (err) {
+        window.location.href = `http://localhost:8000/auth/google`
+      }
+    };
+
+    const fetchTags = async () => {
+      try {
+        const data = await tagAPI.getTags();
+          setAllTags(data)
         } catch (err) {
-          window.location.href = `http://localhost:8000/auth/google`
+          throw err
         }
     };
 
-  const fetchTags = async () => {
-    try {
-      const data = await tagAPI.getTags();
-        setAllTags(data)
+    const fetchData = async () => {
+      try {
+        await fetchSession();
+        await fetchTags();
       } catch (err) {
-        console.log(err)
+        setError(err)
+      } finally {
+        setLoading(false)
       }
     };
-    fetchTags()
+
+    fetchData();
   }, []);
 
   const [exercise, setExercise] = useState(defaultValues);
@@ -93,17 +107,25 @@ function CreateExercise() {
 
   async function submitExercise() {
     const code = editorReference.current.getValue();
-    const result = await exerciseAPI.createExercise({...exercise, code});
-    if (result) {
-      navigate(`/admin`);
+    try {
+      const result = await exerciseAPI.createExercise({...exercise, code});
+      if (result) {
+        navigate(`/admin`);
+      } 
+    } catch (error) {
+      setError(error)
     }
   }
 
   async function updateExercise() {
     const code = editorReference.current.getValue();
-    const result = await exerciseAPI.updateExercise({...exercise, code}, exerciseId);
-    if (result) {
-      navigate(`/admin`);
+    try {
+      const result = await exerciseAPI.updateExercise({...exercise, code}, exerciseId);
+      if (result) {
+        navigate(`/admin`);
+      }
+    } catch (error) {
+      setError(error)
     }
   }
 
@@ -120,6 +142,18 @@ function CreateExercise() {
 ];
 
   const languageLogo = exercise.language === "python" ? pythonLogo : exercise.language === "java" ? javaLogo : cLogo;
+
+  if (loading) {
+    return (
+      <div>
+        Cargando...
+      </div>
+    );
+  }
+  
+  if (error) {
+    return <ErrorComponent error={error}/>
+  }
 
   return (
     <div className='h-screen flex flex-col'>

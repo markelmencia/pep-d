@@ -1,13 +1,20 @@
 import authAPI from "../api/auth";
 import {useState, useEffect} from 'react';
+import ErrorComponent from "../components/ErrorComponent";
 
 function Register() {
   const [text, setText] = useState("");
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const register = async () => {
-    const registered = await authAPI.register(text)
-    if (registered) {
-      window.location.href = `http://localhost:5173/`
+    try {
+      const registered = await authAPI.register(text)
+      if (registered) {
+        window.location.href = `http://localhost:5173/`
+      }
+    } catch (error) {
+      setError(error)
     }
   };
 
@@ -17,9 +24,22 @@ function Register() {
       if (!result) {
         window.location.href = `http://localhost:8000/auth/google`
       }
+      setLoading(false)
     };
     checkSession();
   }, []);
+
+  if (loading) {
+    return (
+      <div>
+        Cargando...
+      </div>
+    );
+  }
+  
+  if (error) {
+    return <ErrorComponent error={error}/>
+  }
 
   return (
     <div>
@@ -34,4 +54,3 @@ function Register() {
 }
 
 export default Register
-

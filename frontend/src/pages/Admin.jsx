@@ -13,6 +13,7 @@ import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 import bookmark from "../assets/bookmark.svg"
 import bookmarkFill from "../assets/bookmark-fill.svg"
+import ErrorComponent from "../components/ErrorComponent";
 
 // TODO: confirmar eliminación
 // TODO: que los paneles se extiendan hacia abajo
@@ -82,7 +83,11 @@ function Admin() {
 
   async function getAttemptsByUser(user) {
     setSelectedUser(user);
-    const data = await userAPI.getUserAttempts(user.username);
+    try {
+      const data = await userAPI.getUserAttempts(user.username);
+    } catch (error) {
+      setError(error)
+    }
     setAttempts(data);
   }
 
@@ -90,7 +95,7 @@ function Admin() {
     try {
       const data = await adminAPI.addEntry(entryInput);
     } catch (error) {
-      console.log(error)
+      setError(error)
     }
     window.location.reload();
     setAddEntryWindow(false);
@@ -107,7 +112,7 @@ function Admin() {
         setAsignations([...asignations, data]);
       }
     } catch (error) {
-      console.log(error)
+      setError(error)
     }
   }
 
@@ -115,7 +120,7 @@ function Admin() {
     try {
       const data = await adminAPI.deleteEntry(entry);
     } catch (error) {
-      console.log(error)
+      setError(error)
     }
     window.location.reload();
   }
@@ -192,8 +197,7 @@ function Admin() {
         },
       });
     } catch (error) {
-      console.error(error);
-      setError("Error importing YAML file");
+      setError(`Error al importar fichero YAML: ${error.message}`);
     }
   }
 
@@ -246,14 +250,7 @@ function Admin() {
   }
 
   if (error) {
-    return (
-      <div>
-        <div>
-          <h2>Error</h2>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
+    return <ErrorComponent error={error}/> 
   }
 
   return (

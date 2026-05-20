@@ -14,12 +14,8 @@ function Landing() {
 
   useEffect(() => {
     const checkSession = async () => {
-      try {
-        var data = await authAPI.me()
-        setUser(data)
-      } catch (error) {
-        setUser(null)
-      }
+      var data = await authAPI.me()
+      setUser(data)
     };
     checkSession();
   }, []);

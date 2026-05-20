@@ -6,6 +6,7 @@ import pythonLogo from "../assets/python-light.svg"
 import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
+import ErrorComponent from '../components/ErrorComponent';
 
 function Ranking() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -26,12 +27,15 @@ function Ranking() {
         }
 
         const userData = await authAPI.me()
-        setMeUsername(userData.username)
+
+        if (userData) {
+          setMeUsername(userData.username)
+        }
 
         usersData.sort((a, b) => b.points - a.points)
         setRanking(usersData)
         } catch (err) {
-          setError(err.message);
+          setError(err);
         } finally {
           setLoading(false);
         }
@@ -48,14 +52,7 @@ function Ranking() {
   }
 
   if (error) {
-    return (
-      <div>
-        <div>
-          <h2>Error</h2>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
+    return <ErrorComponent error={error}/>
   }
 
   return (

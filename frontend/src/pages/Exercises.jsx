@@ -5,6 +5,7 @@ import { ExerciseCard, ExerciseSidebar } from "../components/ExerciseComponents"
 import Header from "../components/Header"
 import { useSearchParams } from "react-router-dom"
 import authAPI from '../api/auth';
+import ErrorComponent from '../components/ErrorComponent';
 
 function Exercises() {
 
@@ -99,7 +100,6 @@ function Exercises() {
   }
 
   function setCompletedParam() {
-    console.log("e")
     setSearchParams(params => {
       if (params.has("not_completed")) {
         params.delete("not_completed")
@@ -160,7 +160,7 @@ function Exercises() {
       setExercises(exercisesData);
       setTags(tagsData);
     } catch (err) {
-      setError(err.message);
+      setError(error);
     } finally {
       setDataLoading(false);
     }
@@ -180,14 +180,7 @@ function Exercises() {
   }
 
   if (error) {
-    return (
-      <div>
-        <div>
-          <h2>Error</h2>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
+    return <ErrorComponent error={error}/>
   }
 
   return (
