@@ -10,6 +10,7 @@ import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 import { DifficultyTag } from "../components/ExerciseComponents"
 import { Link } from 'react-router-dom';
+import LoadingComponent from '../components/LoadingComponent';
 
 // TODO: responsive
 
@@ -107,11 +108,7 @@ function User({includeOptions}) {
   }, [username, nameChange]);
 
   if (loading) {
-    return (
-      <div>
-        Cargando...
-      </div>
-    );
+    return <LoadingComponent />
   }
 
   if (error) {

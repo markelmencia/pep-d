@@ -12,6 +12,7 @@ import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
 import upArrow from "../assets/up-arrow.svg"
 import ErrorComponent from '../components/ErrorComponent';
+import LoadingComponent from '../components/LoadingComponent';
 
 function Exercise() {
 
@@ -124,11 +125,7 @@ function Exercise() {
   }, [id]);
 
   if (loading) {
-    return (
-      <div>
-        Cargando...
-      </div>
-    );
+    return <LoadingComponent />
   }
 
   if (error) {

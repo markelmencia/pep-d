@@ -14,6 +14,7 @@ import cLogo from "../assets/c.svg"
 import bookmark from "../assets/bookmark.svg"
 import bookmarkFill from "../assets/bookmark-fill.svg"
 import ErrorComponent from "../components/ErrorComponent";
+import LoadingComponent from "../components/LoadingComponent";
 
 // TODO: confirmar eliminación
 // TODO: que los paneles se extiendan hacia abajo
@@ -242,11 +243,7 @@ function Admin() {
   }, []);
 
   if (loading) {
-    return (
-      <div>
-        Cargando...
-      </div>
-    );
+    return <LoadingComponent />
   }
 
   if (error) {

@@ -7,6 +7,7 @@ import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
 import ErrorComponent from '../components/ErrorComponent';
+import LoadingComponent from '../components/LoadingComponent';
 
 function Ranking() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -18,37 +19,33 @@ function Ranking() {
 
   useEffect(() => {
     const fetchUsers = async () => {
-      try {
-        var usersData = null
-        if (language) {
-          usersData = await userAPI.getUsers(language)
-        } else {
-          usersData = await userAPI.getUsers(null)
-        }
+    try {
+      var usersData = null
+      if (language) {
+        usersData = await userAPI.getUsers(language)
+      } else {
+        usersData = await userAPI.getUsers(null)
+      }
 
-        const userData = await authAPI.me()
+      const userData = await authAPI.me()
 
-        if (userData) {
-          setMeUsername(userData.username)
-        }
+      if (userData) {
+        setMeUsername(userData.username)
+      }
 
-        usersData.sort((a, b) => b.points - a.points)
-        setRanking(usersData)
-        } catch (err) {
-          setError(err);
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchUsers();
-    }, [language]);
+      usersData.sort((a, b) => b.points - a.points)
+      setRanking(usersData)
+      } catch (err) {
+        setError(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchUsers();
+  }, [language]);
 
   if (loading) {
-    return (
-      <div>
-        Cargando...
-      </div>
-    );
+    return <LoadingComponent />
   }
 
   if (error) {

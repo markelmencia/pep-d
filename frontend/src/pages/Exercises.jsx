@@ -6,6 +6,7 @@ import Header from "../components/Header"
 import { useSearchParams } from "react-router-dom"
 import authAPI from '../api/auth';
 import ErrorComponent from '../components/ErrorComponent';
+import LoadingComponent from '../components/LoadingComponent';
 
 function Exercises() {
 
@@ -172,11 +173,7 @@ function Exercises() {
   const loading = authLoading || dataLoading;
 
   if (loading) {
-    return (
-      <div>
-        Cargando...
-      </div>
-    );
+    return <LoadingComponent />
   }
 
   if (error) {

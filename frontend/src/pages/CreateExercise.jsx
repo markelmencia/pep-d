@@ -9,6 +9,7 @@ import javaLogo from "../assets/java.svg"
 import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
 import tagAPI from '../api/tags';
+import LoadingComponent from '../components/LoadingComponent';
 
 function CreateExercise() {
   const [error, setError] = useState(null);
@@ -144,11 +145,7 @@ function CreateExercise() {
   const languageLogo = exercise.language === "python" ? pythonLogo : exercise.language === "java" ? javaLogo : cLogo;
 
   if (loading) {
-    return (
-      <div>
-        Cargando...
-      </div>
-    );
+    return <LoadingComponent />
   }
   
   if (error) {
