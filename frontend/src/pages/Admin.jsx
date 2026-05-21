@@ -37,6 +37,7 @@ function Admin() {
   const [attempts, setAttempts] = useState([]);
   const [whitelist, setWhitelist] = useState([]);
   const [entryInput, setEntryInput] = useState("");
+  const [confirmation, setConfirmation] = useState(null);
   const navigate = useNavigate();
 
   const intToDifficulty = {
@@ -250,11 +251,11 @@ function Admin() {
   }
 
   return (
-    <div className='min-h-screen flex flex-col p-5'>
+    <div className='min-h-screen flex flex-col'>
       <title>PEP-D - Administración</title>
       <Header />
       <h2 className="text-center my-10">Panel de administración</h2>
-      <div className="flex justify-center gap-5 items-stretch flex-1">
+      <div className="flex justify-center gap-5 items-stretch flex-1 p-5">
         <div className="flex-1 w-120 border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Usuarios</h3>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setUsernameSearchValue(e.target.value)} placeholder="Buscar por nombre de usuario..."/>
@@ -284,7 +285,7 @@ function Admin() {
                 </div>
                 <div className="flex flex-col items-end gap-2 pb-2 justify-end">
                   <button className={`rounded-lg p-1 block px-2 font-bold bg-blue-400`} onClick={() => getAttemptsByUser(user)}>Intentos</button>
-                  <button onClick={() => deleteUser(user.id)} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar usuario</button>
+                  <button onClick={() => setConfirmation({type: "user", message: `Eliminar a ${user.username}? Esto borrará todo su progreso en la página.`, onConfirm: () => deleteUser(user.id)})} className={`rounded-lg p-1 block px-2 font-bold bg-red-600`}>Eliminar usuario</button>
                 </div>
                 </li>
                 <hr className="text-[#383838] mb-3"/>
@@ -311,7 +312,7 @@ function Admin() {
                       <Link to={`/exercises/${exercise.id}`}>
                         <h4>{exercise.name}</h4>
                       </Link>
-                      <span onClick={() => deleteExercise(exercise.id)} className={`bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs`}>X</span>
+                      <span onClick={() => setConfirmation({type: "exercise", message: `Eliminar ejercico "${exercise.name}"?`, onConfirm: () => deleteExercise(exercise.id)})} className={`bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs`}>X</span>
                       <div className="flex justify-center w-5 h-5">
                         <img src={exercise.language === "python" ? pythonLogo: exercise.language === "java" ? javaLogo : cLogo} className="opacity-30" alt="Logo del lenguaje de programación"/>
                       </div>
@@ -444,7 +445,7 @@ function Admin() {
                 <li key={entry} className="flex justify-between">
                   <div className="flex items-center justify-between w-full">
                     <p>{entry}</p>
-                    <span className="bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs" onClick={() => deleteEntry(entry)}>X</span>
+                    <span className="bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs" onClick={() => setConfirmation({type: "user", message: `Eliminar a ${entry} como administrador/a?`, onConfirm: () => deleteEntry(entry)})}>X</span>
                   </div>
                   
                   <hr className="text-[#383838] mb-3"/>
@@ -466,6 +467,18 @@ function Admin() {
           )}
         </div>
       </div>
+      {confirmation && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+          <div className="border-3 bg-[#111113] border-[#383838] rounded-lg p-6 w-140 flex flex-col gap-4">
+            <h3 className="m-0">{confirmation.type === "user" ? "Eliminar usuario" : confirmation.type === "exercise" ? "Eliminar ejercicio" : "Eliminar entrada de whitelist"}</h3>
+            <p className="text-white">{confirmation.message}</p>
+            <div className="flex gap-3 justify-end">
+              <button onClick={() => setConfirmation(null)} className="rounded-lg p-1 px-3 font-bold bg-red-500">Cancelar</button>
+              <button onClick={() => { confirmation.onConfirm(); setConfirmation(null); }} className="rounded-lg p-1 px-3 font-bold bg-green-400">Confirmar</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
