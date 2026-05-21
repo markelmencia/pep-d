@@ -67,7 +67,7 @@ def get_current_user(access_token: str = Cookie(None)):
 async def login(request: Request):
     request.session.clear()
     request.session["login_redirect"] = FRONTEND_URL
-    return await oauth.pep_d_google_auth.authorize_redirect(request, REDIRECT_URL, prompt="consent")
+    return await oauth.pep_d_google_auth.authorize_redirect(request, REDIRECT_URL, prompt="select_account")
 
 # Este endpoint recibe los datos de la sesión recibida desde Google
 @router.get("/google/callback")
