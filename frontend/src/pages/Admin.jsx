@@ -17,7 +17,6 @@ import ErrorComponent from "../components/ErrorComponent";
 import LoadingComponent from "../components/LoadingComponent";
 
 // TODO: confirmar eliminación
-// TODO: que los paneles se extiendan hacia abajo
 
 function Admin() {
   const [error, setError] = useState()
@@ -251,19 +250,19 @@ function Admin() {
   }
 
   return (
-    <div className=''>
+    <div className='min-h-screen flex flex-col p-5'>
       <title>PEP-D - Administración</title>
       <Header />
       <h2 className="text-center my-10">Panel de administración</h2>
-      <div className="flex justify-center gap-5 items-start">
-        <div className="h-130 w-120 border-3 rounded-lg p-5 border-[#383838]">
+      <div className="flex justify-center gap-5 items-stretch flex-1">
+        <div className="flex-1 w-120 border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Usuarios</h3>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setUsernameSearchValue(e.target.value)} placeholder="Buscar por nombre de usuario..."/>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setEmailSearchValue(e.target.value)} placeholder="Buscar por email..."/>
           <div className={`cursor-pointer my-2 border-3 py-1 border-[#0153ce] ${showOpenDeusto ? "bg-[#0153ce]" : ""} inline-block px-3 font-bold rounded-2xl`} onClick={() => setShowOpenDeusto(!showOpenDeusto)}>
             Solo opendeusto
           </div>
-          <ul className="overflow-auto h-90 p-2">
+          <ul className="overflow-auto flex-1 p-2">
             {filteredUsers.map(user => (
               <div key={user.id}>
                 <li className="flex justify-between">
@@ -294,7 +293,7 @@ function Admin() {
           </ul>
         </div>
 
-        <div className="h-130 w-200 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+        <div className="flex-1 w-200 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Ejercicios</h3>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar ejercicio..."/>
           <div>
@@ -302,7 +301,7 @@ function Admin() {
               Solo guardados
             </div>
           </div>
-          <ul className="overflow-y-auto overflow-x-hidden h-90 mb-5 p-2">
+          <ul className="overflow-y-auto overflow-x-hidden flex-1 mb-5 p-2">
             {filteredExercises.map(exercise => (
               <div key={exercise.id}>
                 <li className="flex items-start justify-between">
@@ -437,10 +436,10 @@ function Admin() {
           )}
         </div>
 
-        <div className="h-130 w-130 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+        <div className="flex-1 w-120 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Whitelist</h3>
           <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar entrada..."/>
-          <ul className="overflow-auto h-90 p-2">
+          <ul className="overflow-auto flex-1 p-2">
             {whitelist.map(entry => (
                 <li key={entry} className="flex justify-between">
                   <div className="flex items-center justify-between w-full">
