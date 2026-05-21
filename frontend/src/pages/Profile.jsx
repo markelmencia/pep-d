@@ -29,6 +29,7 @@ function User({includeOptions}) {
   const [totalCExercises, setTotalCExercises] = useState(0);
   const [nameChange, setNameChange] = useState(false);
   const [inputUsername, setInputUsername] = useState("");
+  const [confirmation, setConfirmation] = useState(null);
   const inputRef = useRef(null);
   const inputUsernamePlaceholder = "Nombre de usuario"
 
@@ -140,7 +141,7 @@ function User({includeOptions}) {
         {includeOptions && <div className='flex gap-3'>
           <button onClick={() => {setNameChange(!nameChange)}} className={`rounded-lg p-1 mt-3 px-2 font-bold ${nameChange ? "bg-red-600" : "bg-blue-400"}`}>{nameChange ? "Cancelar" : "Cambiar nombre"}</button>
           {nameChange ? <button onClick={confirmUsernameChange} className='rounded-lg p-1 mt-3 px-2 font-bold bg-green-600'>Confirmar nombre</button> : <button onClick={logout} className='rounded-lg p-1 mt-3 px-2 font-bold bg-red-600'>Cerrar sesión</button>}
-          <button onClick={deleteUser} className='rounded-lg p-1 mt-3 px-2 bg-red-600 font-bold'>Eliminar cuenta</button>
+          {!nameChange && <button onClick={() => setConfirmation({onConfirm: () => deleteUser(user.id)})} className='rounded-lg p-1 mt-3 px-2 bg-red-600 font-bold'>Eliminar cuenta</button>}
         </div>}
       </div>
 
@@ -198,8 +199,18 @@ function User({includeOptions}) {
           ))}
         </ul> 
       </div>        
-
-      
+      {confirmation && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+          <div className="border-3 bg-[#111113] border-[#383838] rounded-lg p-6 w-140 flex flex-col gap-4">
+            <h3 className="m-0">Eliminar cuenta</h3>
+            <p className="text-white">Seguro que quieres eliminar tu cuenta? Perderás todo tu progreso.</p>
+            <div className="flex gap-3 justify-end">
+              <button onClick={() => setConfirmation(null)} className="rounded-lg p-1 px-3 font-bold bg-red-500">Cancelar</button>
+              <button onClick={() => { confirmation.onConfirm(); setConfirmation(null); }} className="rounded-lg p-1 px-3 font-bold bg-green-400">Confirmar</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

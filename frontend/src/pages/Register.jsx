@@ -4,8 +4,6 @@ import ErrorComponent from "../components/ErrorComponent";
 import Header from "../components/Header";
 import LoadingComponent from "../components/LoadingComponent";
 
-// TODO: mejores errores en esta página
-
 function Register() {
   const [text, setText] = useState("");
   const [error, setError] = useState(null);
