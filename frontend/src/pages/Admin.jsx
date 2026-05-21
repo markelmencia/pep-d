@@ -16,8 +16,6 @@ import bookmarkFill from "../assets/bookmark-fill.svg"
 import ErrorComponent from "../components/ErrorComponent";
 import LoadingComponent from "../components/LoadingComponent";
 
-// TODO: confirmar eliminación
-
 function Admin() {
   const [error, setError] = useState()
   const [loading, setLoading] = useState(true)

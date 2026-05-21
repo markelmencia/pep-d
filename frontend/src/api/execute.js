@@ -11,7 +11,7 @@ const executionAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Error al obtener la salida de ejecución. Código de estado: ${response.status}`)
+      throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
     const result = await response.json()
@@ -28,7 +28,7 @@ const executionAPI = {
     })
 
     if (!response.ok) {
-      throw new Error(`Error al obtener resultados del ejercicio. Código de estado: ${response.status}`)
+      throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
     const result = await response.json()

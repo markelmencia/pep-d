@@ -14,7 +14,7 @@ export const authAPI = {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(`Error en el registro. Asegúrate de que tu nombre tiene entre 3 y 20 caracteres. Código de estado: ${response.status}`)
+      throw new Error("Se ha producido un error: " + data.detail + ".")
     }
       
     return true
@@ -53,7 +53,7 @@ export const authAPI = {
       credentials: "include"
     })
     if (!response.ok) {
-      throw new Error(`Error al cerrar sesión. Código de estado: ${response.status}`)
+      throw new Error("Se ha producido un error: " + data.detail + ".")
       return false
     }
     return true
