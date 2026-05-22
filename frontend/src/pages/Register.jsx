@@ -42,12 +42,12 @@ function Register() {
   return (
     <div>
       <Header/>
-      <div className="h-[85vh] flex flex-col  justify-center">
-        <div className="flex flex-col w-200 mx-auto py-10 p-5 text-center items-center border-3 rounded-xl">
+      <div className="h-[85vh] flex flex-col justify-center">
+        <div className="flex flex-col w-[80vw] lg:w-[50vw] mx-auto py-10 p-5 text-center items-center border-3 rounded-xl">
           <title>PEP-D - Registro</title>
           <h3>Solo un paso más...</h3>
           <p>Introduce un nombre para el usuario de tu plataforma</p>
-          <input className="bg-[#383838] text-[20px] focus:outline-none mb-4 text-center w-100 rounded-md p-1" type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Nombre de usuario"/>
+          <input className="bg-[#383838] text-[20px] focus:outline-none mb-4 text-center w-50 sm:w-100 rounded-md p-1" type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Nombre de usuario"/>
 
           <div className="flex gap-2">
             <button className="font-bold bg-blue-400 text-xl px-3 py-1 rounded-md " onClick={register}>

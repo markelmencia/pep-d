@@ -10,6 +10,7 @@ import cLogo from "../assets/c.svg"
 import authAPI from '../api/auth';
 import tagAPI from '../api/tags';
 import LoadingComponent from '../components/LoadingComponent';
+import ErrorComponent from '../components/ErrorComponent';
 
 function CreateExercise() {
   const [error, setError] = useState(null);
@@ -27,7 +28,6 @@ function CreateExercise() {
     language: 'python',
     tags: [],
     tests: [],
-    hidden_tests: [],
     code: '',
     ...(location.state?.defaultValues || {})
   };
@@ -81,7 +81,7 @@ function CreateExercise() {
   }
 
   function addTest() {
-    setExercise({...exercise, tests: [...exercise.tests, {code: '', expected_output: '', hidden: false}], hidden_tests: [...exercise.hidden_tests, {code: '', expected_output: '', hidden: true}]});
+    setExercise({...exercise, tests: [...exercise.tests, {code: '', expected_output: '', hidden: false}]});
   }
 
   function removeTest(index) {
@@ -130,18 +130,6 @@ function CreateExercise() {
     }
   }
 
-  const allTests = [
-  ...exercise.tests.map(test => ({
-    ...test,
-    hidden: false
-  })),
-
-  ...exercise.hidden_tests.map(test => ({
-    ...test,
-    hidden: true
-  }))
-];
-
   const languageLogo = exercise.language === "python" ? pythonLogo : exercise.language === "java" ? javaLogo : cLogo;
 
   if (loading) {
@@ -156,7 +144,7 @@ function CreateExercise() {
     <div className='h-screen flex flex-col'>
       <title>PEP-D - Crear ejercicio</title>
       <Header />
-      <div className="mx-2 mt-2 grid grid-cols-2 flex-1 gap-2 min-h-0">
+      <div className="mx-2 mt-2 grid grid-cols-1 lg:grid-cols-2 flex-1 gap-2 min-h-0">
         <div className='flex flex-col h-full min-h-0'>
           <div className="flex relative flex-col p-6 border-3 border-[#383838] overflow-x-hidden overflow-y-auto flex-1 gap-4">
             <div className="flex justify-end absolute -right-10 w-50 h-50 -top-10">
@@ -238,14 +226,14 @@ function CreateExercise() {
                 <h3>Tests</h3>
                 <button onClick={addTest} className="rounded-lg p-1 px-2 text-sm font-bold bg-blue-400">Añadir test</button>
               </div>
-              {allTests.map((test, i) => (
+              {exercise.tests.map((test, i) => (
                 <div key={i} className="border border-[#383838] rounded-lg p-3 mb-2">
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-bold text-sm">Test {i + 1}</span>
                     <button onClick={() => removeTest(i)} className="text-red-500 text-sm font-bold">Eliminar</button>
                   </div>
                   <label className="flex items-center gap-1 mb-2 cursor-pointer">
-                  <input type="checkbox" checked={test.hidden} onChange={(e) => updateTest(i, 'hidden', e.target.checked)}/>
+                    <input type="checkbox" checked={test.hidden} onChange={(e) => updateTest(i, 'hidden', e.target.checked)} />
                     Oculto
                   </label>
                   <textarea

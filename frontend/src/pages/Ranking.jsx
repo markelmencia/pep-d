@@ -56,7 +56,7 @@ function Ranking() {
     <div className='h-screen overflow-hidden'>
       <title>PEP-D - Ranking</title>
       <Header />
-      <div className='flex flex-col justify-center items-center mx-auto max-w-150'>
+      <div className='flex flex-col justify-center items-center mx-auto px-5 max-w-150'>
         <h2 className='text-center mt-10'>{`Ranking ${language === "python" ? "de Python" : language === "java" ? "de Java" : language === "c" ? "de C" : "global"}`}</h2>
         <div className='flex p-5 flex-col mx-auto items-center justify-center max-w-200 rounded-2xl'>
           <div className='flex gap-10'>

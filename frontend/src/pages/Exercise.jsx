@@ -136,15 +136,15 @@ function Exercise() {
   <div className='h-screen flex flex-col'>
     <title>{`PEP-D - ${exercise.name}`}</title>
     <Header />
-    <div className="mx-2 mt-2 grid grid-cols-2 flex-1 gap-2 min-h-0">
+    <div className="mx-2 mt-2 grid grid-cols-1 lg:grid-cols-2 flex-1 gap-2 min-h-0">
       <div className='flex flex-col h-full min-h-0'>
-        <div className={`flex relative flex-col p-6 border-3 border-[#383838] overflow-x-hidden overflow-y-auto flex-1`}>
+        <div className={`flex relative flex-col ${displayRanking ? "p-0 lg:p-6" : "p-6"} border-3 border-[#383838] overflow-x-hidden overflow-y-auto flex-1`}>
           <div className="flex justify-end absolute -right-10 w-50 h-50 -top-10">
             <img src={exercise.language === "python" ? pythonLogo: exercise.language === "java" ? javaLogo : cLogo} className="opacity-30" alt="Logo de Python"/>
           </div>
           <div className="flex items-center gap-2">
             <DifficultyTag difficulty={exercise.difficulty}/>
-            <h2>{exercise.name}</h2>
+            <h2 className='text-3xl lg:text-6xl'>{exercise.name}</h2>
           </div>
           <ul className="flex my-3">
             {exercise.tags.map(tag => (
@@ -162,7 +162,7 @@ function Exercise() {
           <h3 className='my-2'>Instrucciones</h3>
           <p>{exercise.instructions}</p>
         </div>
-         <div className={`border-b-3 border-x-3 border-[#383838] ${displayRanking ? "h-[calc(50%-6px)]" : ""} flex flex-col min-h-0 ${displayRanking ? "h-[50%]" : ""}`}>
+        <div className={`border-b-3 border-x-3 border-[#383838] ${displayRanking ? "h-full  lg:h-[calc(50%-6px)]" : ""} flex flex-col min-h-0 ${displayRanking ? "h-[50%]" : ""}`}>
           <div onClick={switchRankingWindow} className={`cursor-pointer justify-between px-2 border-[#383838] ${displayRanking ? "border-b-3" : ""} dark:bg-[#222222] flex items-center`}>
             <h4 className='m-2 ml-3'>
               Ranking
@@ -198,7 +198,7 @@ function Exercise() {
         </div>
       </div>
        <div className="flex flex-col h-full min-h-0 gap-2">
-        <div className={`bg-[#1E1E1E] border-3 border-[#383838] ${displayCode || displayResult ? "h-[50%]" : "h-full"}`}>
+        <div className={`bg-[#1E1E1E] border-3 border-[#383838] ${displayCode || displayResult ? "h-0 lg:h-[50%] invisible lg:visible" : "h-full"}`}>
           <Editor className='py-5' height="100%"
             loading={<p>Cargando editor...</p>}
             options={{

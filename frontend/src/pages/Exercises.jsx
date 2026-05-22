@@ -7,6 +7,7 @@ import { useSearchParams } from "react-router-dom"
 import authAPI from '../api/auth';
 import ErrorComponent from '../components/ErrorComponent';
 import LoadingComponent from '../components/LoadingComponent';
+import menuIcon from "../assets/menu.svg"
 
 function Exercises() {
 
@@ -18,6 +19,7 @@ function Exercises() {
   const [tags, setTags] = useState([]);
   const [searchInput, setSearchInput] = useState("");
   const [user, setUser] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   var isLogged = false
 
   if (user) {
@@ -180,21 +182,32 @@ function Exercises() {
     return <ErrorComponent error={error}/>
   }
 
-  return (
+return (
     <div className='h-screen overflow-hidden'>
       <title>PEP-D - Ejercicios</title>
       <Header />
-      <ExerciseSidebar isLogged={isLogged} onSearch={setSearchInput} tags={tags} selectedDifficulties={selectedDifficulties} selectedTags={selectedTags} difficultyQueryParamHandler={setDifficultyParams} tagQueryParamHandler={setTagParams} languageQueryParamHandler={setLanguageParams} selectedLanguages={selectedLanguages} completedParamHandler={setCompletedParam} notCompletedParamHandler={setNotCompletedParam} completed={searchParams.has("completed")} notCompleted={searchParams.has("not_completed")} />
-      <main className="ml-100 overflow-y-auto h-[calc(100vh-60px)]">
-        <h2 className="my-6 mx-15">Ejercicios</h2>
-        <ul className="grid grid-cols-2 items-stretch gap-5 mr-5 ml-5">
-          {filteredExercises.map(exercise => (
-            <li key={exercise.id} className="h-full">
-              <ExerciseCard exercise={exercise} user={user} />
-            </li>
-          ))}
-        </ul>
-      </main>
+      
+      <div className="lg:hidden px-4 py-2 border-b border-[#383838]">
+        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="px-2 py-1 border-2 border-[#383838] rounded-lg text-sm font-bold">
+          <img src={menuIcon} alt="Menu" className='w-6 h-6'/>
+        </button>
+      </div>
+
+      <div className="flex h-[calc(100vh-60px)]">
+        <div className={`${sidebarOpen ? "block" : "hidden"} lg:block`}>
+          <ExerciseSidebar isLogged={isLogged} onSearch={setSearchInput} tags={tags} selectedDifficulties={selectedDifficulties} selectedTags={selectedTags} difficultyQueryParamHandler={setDifficultyParams} tagQueryParamHandler={setTagParams} languageQueryParamHandler={setLanguageParams} selectedLanguages={selectedLanguages} completedParamHandler={setCompletedParam} notCompletedParamHandler={setNotCompletedParam} completed={searchParams.has("completed")} notCompleted={searchParams.has("not_completed")} />
+        </div>
+        <main className="flex-1 overflow-y-auto">
+          <h2 className="my-6 mx-4 lg:mx-15">Ejercicios</h2>
+          <ul className="grid grid-cols-1 lg:grid-cols-2 items-stretch gap-5 mx-4 lg:mx-5">
+            {filteredExercises.map(exercise => (
+              <li key={exercise.id} className="h-full">
+                <ExerciseCard exercise={exercise} user={user} />
+              </li>
+            ))}
+          </ul>
+        </main>
+      </div>
     </div>
   );
 }

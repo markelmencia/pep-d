@@ -11,8 +11,7 @@ import cLogo from "../assets/c.svg"
 import { DifficultyTag } from "../components/ExerciseComponents"
 import { Link } from 'react-router-dom';
 import LoadingComponent from '../components/LoadingComponent';
-
-// TODO: responsive
+import ErrorComponent from '../components/ErrorComponent';
 
 function User({includeOptions}) {
 
@@ -147,7 +146,7 @@ function User({includeOptions}) {
 
       <div className='flex p-5 flex-col mx-auto items-center justify-center max-w-200 rounded-2xl'>
         <h3 className='mb-3'>Progreso</h3>
-        <div className='flex gap-10'>
+        <div className='flex flex-col sm:flex-row gap-1 sm:gap-10'>
           <div className='flex flex-col items-center'>
             <Link to={"/exercises/?languages=python"}>
               <img src={pythonLogo} alt="Logo de Python" className='m-3 w-30 h-30'/>

@@ -87,7 +87,7 @@ export function ExerciseTag({tag}) {
 
 export function ExerciseSidebar({isLogged, onSearch, tags, selectedDifficulties, selectedTags, difficultyQueryParamHandler, tagQueryParamHandler, languageQueryParamHandler, selectedLanguages, completedParamHandler, notCompletedParamHandler, completed, notCompleted}) {
   return (
-  <aside className="fixed left-0 mt-15 top-0 h-screen w-100 border-r-2 border-[#383838]">
+  <aside className="top-0 h-screen w-screen lg:w-100 border-r-2 border-[#383838]">
     <ul className="p-7">
       <li className="flex justify-center">
         <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => onSearch(e.target.value)} placeholder="Buscar ejercicio..."/>
