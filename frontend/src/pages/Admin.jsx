@@ -253,8 +253,8 @@ function Admin() {
       <title>PEP-D - Administración</title>
       <Header />
       <h2 className="text-center my-10">Panel de administración</h2>
-      <div className="flex justify-center gap-5 items-stretch flex-1 p-5">
-        <div className="flex-1 w-120 border-3 rounded-lg p-5 border-[#383838]">
+      <div className="flex flex-col lg:flex-row justify-center gap-5 items-stretch flex-1 p-5">
+        <div className="flex-1 lg:w-120 border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Usuarios</h3>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setUsernameSearchValue(e.target.value)} placeholder="Buscar por nombre de usuario..."/>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setEmailSearchValue(e.target.value)} placeholder="Buscar por email..."/>
@@ -292,7 +292,7 @@ function Admin() {
           </ul>
         </div>
 
-        <div className="flex-1 w-200 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+        <div className="flex-1 lg:w-200 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Ejercicios</h3>
           <input className="border-2 focus:outline-none mb-2 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar ejercicio..."/>
           <div>
@@ -308,7 +308,7 @@ function Admin() {
                     <div className="flex items-center gap-2">
                       <DifficultyTag difficulty={exercise.difficulty}/>
                       <Link to={`/exercises/${exercise.id}`}>
-                        <h4>{exercise.name}</h4>
+                        <h4 className="text-[15px] lg:text-2xl">{exercise.name}</h4>
                       </Link>
                       <span onClick={() => setConfirmation({type: "exercise", message: `Eliminar ejercico "${exercise.name}"?`, onConfirm: () => deleteExercise(exercise.id)})} className={`bg-red-600 rounded-lg cursor-pointer py-1 px-2 font-extrabold text-xs`}>X</span>
                       <div className="flex justify-center w-5 h-5">
@@ -435,7 +435,7 @@ function Admin() {
           )}
         </div>
 
-        <div className="flex-1 w-120 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
+        <div className="flex-1 lg:w-120 flex flex-col border-3 rounded-lg p-5 border-[#383838]">
           <h3 className="text-center mb-3">Whitelist</h3>
           <input className="border-2 focus:outline-none mb-5 border-[#222222] bg-[#222222] rounded-2xl px-2 p-1 w-full text-[18px]" type="text" onChange={(e) => setExerciseSearchValue(e.target.value)} placeholder="Buscar entrada..."/>
           <ul className="overflow-auto flex-1 p-2">
