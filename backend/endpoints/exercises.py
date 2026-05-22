@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
-from schemas import exercise
+from schemas import exercise, admin
 from db.database import get_db, create_nonexistent_tags, remove_unused_tags, remove_unused_tests
 from typing import List
 from sqlalchemy.orm import Session
@@ -8,7 +8,7 @@ import models
 
 router = APIRouter()
 
-@router.post("/", response_model=exercise.ExerciseDetailOutput)
+@router.post("/", response_model=admin.ExerciseAdminOutput)
 def create_exercise(exercise_input: exercise.ExerciseInput, db: Session = Depends(get_db), user=Depends(get_current_user)):
     if not user:
         raise HTTPException(status_code=401, detail="Usuario no logueado")
@@ -37,21 +37,16 @@ def create_exercise(exercise_input: exercise.ExerciseInput, db: Session = Depend
     )
     
     db_tests = []
-    db_hidden_tests = []
     for test in exercise_input.tests:
-        if test.hidden:
-            db_tests.append(models.Test(code=test.code, expected_output=test.expected_output))
-        else:
-            db_hidden_tests.append(models.Test(code=test.code, expected_output=test.expected_output))
+        db_tests.append(models.Test(code=test.code, expected_output=test.expected_output, hidden=test.hidden))
 
     db_exercise.tests = db_tests
-    db_exercise.hidden_tests = db_hidden_tests
 
     db.add(db_exercise)
     db.commit()
     db.refresh(db_exercise)
 
-    exercise_output = exercise.ExerciseDetailOutput(
+    exercise_output = admin.ExerciseAdminOutput(
         id=db_exercise.id, 
         name=db_exercise.name,
         desc=db_exercise.desc,
@@ -62,7 +57,6 @@ def create_exercise(exercise_input: exercise.ExerciseInput, db: Session = Depend
         language=db_exercise.language,
         code=db_exercise.code,
         tests=db_tests,
-        hidden_test_count=len(db_hidden_tests),
         completions=db_exercise.completions,
         attempts=db_exercise.attempts, 
     )
@@ -79,6 +73,8 @@ def read_exercises(language: str = None, db: Session = Depends(get_db)):
 
     exercises_output = []
     for db_exercise in db_exercises:
+        hidden_test_count = db.query(models.Test).filter(models.Test.hidden == True and models.Test.exercise_id == db_exercise.id).count()
+        db_visible_tests = db.query(models.Test).filter(models.Test.hidden == False and models.Test.exercise_id == db_exercise.id).all()
         exercise_output = exercise.ExerciseDetailOutput(
             id=db_exercise.id, 
             name=db_exercise.name,
@@ -89,8 +85,8 @@ def read_exercises(language: str = None, db: Session = Depends(get_db)):
             difficulty=db_exercise.difficulty,
             language=db_exercise.language,
             code=db_exercise.code,
-            tests=db_exercise.tests,
-            hidden_test_count=len(db_exercise.hidden_tests),
+            tests=db_visible_tests,
+            hidden_test_count=hidden_test_count,
             completions=db_exercise.completions,
             attempts=db_exercise.attempts,
         )
@@ -105,6 +101,8 @@ def read_exercise(exercise_id: int, db: Session = Depends(get_db)):
     if not db_exercise:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
     
+    hidden_test_count = db.query(models.Test).filter(models.Test.hidden == True and models.Test.exercise_id == exercise_id).count()
+    db_visible_tests = db.query(models.Test).filter(models.Test.hidden == False and models.Test.exercise_id == exercise_id).all()
     exercise_output = exercise.ExerciseDetailOutput(
         id=db_exercise.id, 
         name=db_exercise.name,
@@ -115,16 +113,16 @@ def read_exercise(exercise_id: int, db: Session = Depends(get_db)):
         difficulty=db_exercise.difficulty,
         language=db_exercise.language,
         code=db_exercise.code,
-        tests=db_exercise.tests,
-        hidden_test_count=len(db_exercise.hidden_tests),
+        tests=db_visible_tests,
+        hidden_test_count=hidden_test_count,
         completions=db_exercise.completions,
         attempts=db_exercise.attempts,
     )
 
     return exercise_output
 
-@router.put("/{exercise_id}", response_model=exercise.ExerciseDetailOutput)
-def update_exercise(exercise_id: int, exercise: exercise.ExerciseInput, db: Session = Depends(get_db), user=Depends(get_current_user)):
+@router.put("/{exercise_id}", response_model=admin.ExerciseAdminOutput)
+def update_exercise(exercise_id: int, exercise_input: exercise.ExerciseInput, db: Session = Depends(get_db), user=Depends(get_current_user)):
 
     if not user:
         raise HTTPException(status_code=401, detail="Usuario no logueado")
@@ -137,27 +135,22 @@ def update_exercise(exercise_id: int, exercise: exercise.ExerciseInput, db: Sess
         raise HTTPException(status_code=401, detail="El usuario no es administrador")
 
     # Al igual que en create_exercise, tenemos que añadir aquellas tags inexistentes en la BD
-    all_tags = create_nonexistent_tags(exercise.tags, db)
+    all_tags = create_nonexistent_tags(exercise_input.tags, db)
     db_exercise = db.query(models.Exercise).filter(models.Exercise.id == exercise_id).first()
 
     if not db_exercise:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
 
     db_tests = []
-    db_hidden_tests = []
-    for test in exercise.tests:
-        if test.hidden:
-            db_tests.append(models.Test(code=test.code, expected_output=test.expected_output))
-        else:
-            db_hidden_tests.append(models.Test(code=test.code, expected_output=test.expected_output))
+    for test in exercise_input.tests:
+        db_tests.append(models.Test(code=test.code, expected_output=test.expected_output, hidden=test.hidden))
 
     db_exercise.tests = db_tests
-    db_exercise.hidden_tests = db_hidden_tests
-    db_exercise.name = exercise.name
-    db_exercise.desc = exercise.desc
-    db_exercise.instructions = exercise.instructions
-    db_exercise.code = exercise.code
-    db_exercise.difficulty = exercise.difficulty
+    db_exercise.name = exercise_input.name
+    db_exercise.desc = exercise_input.desc
+    db_exercise.instructions = exercise_input.instructions
+    db_exercise.code = exercise_input.code
+    db_exercise.difficulty = exercise_input.difficulty
     db_exercise.tags = all_tags
         
     db.commit()
@@ -166,7 +159,7 @@ def update_exercise(exercise_id: int, exercise: exercise.ExerciseInput, db: Sess
     remove_unused_tags(db)
     remove_unused_tests(db)
 
-    exercise_output = exercise.ExerciseDetailOutput(
+    exercise_output = admin.ExerciseAdminOutput(
         id=db_exercise.id, 
         name=db_exercise.name,
         desc=db_exercise.desc,
@@ -177,7 +170,6 @@ def update_exercise(exercise_id: int, exercise: exercise.ExerciseInput, db: Sess
         language=db_exercise.language,
         code=db_exercise.code,
         tests=db_exercise.tests,
-        hidden_test_count=len(db_exercise.hidden_tests),
         completions=db_exercise.completions,
         attempts=db_exercise.attempts,
     )

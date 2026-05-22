@@ -50,8 +50,7 @@ class Exercise(Base):
     tags = relationship("Tag", secondary=ExerciseTag.__table__, back_populates="exercises")
     difficulty = Column(Enum(Difficulty))
     code = Column(String)
-    tests = relationship("Test", back_populates="exercise", cascade="all, delete-orphan", foreign_keys="Test.exercise_id", passive_deletes=True)
-    hidden_tests = relationship("Test", back_populates="hidden_exercise", cascade="all, delete-orphan", foreign_keys="Test.hidden_exercise_id", passive_deletes=True)
+    tests = relationship("Test", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
     completions = relationship("Completion", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
     asignations = relationship("ExerciseAsignation", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
     attempts = relationship("Attempt", back_populates="exercise", cascade="all, delete-orphan", passive_deletes=True)
@@ -62,9 +61,8 @@ class Test(Base):
     code = Column(String)
     expected_output = Column(String)
     exercise_id = Column(Integer, ForeignKey("exercises.id", ondelete="CASCADE"))
-    exercise = relationship("Exercise", foreign_keys=[exercise_id], back_populates="tests", passive_deletes=True)
-    hidden_exercise_id = Column(Integer, ForeignKey("exercises.id", ondelete="CASCADE"))
-    hidden_exercise = relationship("Exercise", foreign_keys=[hidden_exercise_id], back_populates="hidden_tests", passive_deletes=True)
+    exercise = relationship("Exercise", back_populates="tests", passive_deletes=True)
+    hidden = Column(Boolean)
     
 
 class Tag(Base):

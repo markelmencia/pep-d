@@ -27,7 +27,6 @@ class ExerciseAdminOutput(BaseModel):
     language: str
     code: str
     tests: List[test.TestOutput]
-    hidden_tests: List[test.TestOutput]
     completions: List[completion.CompletionUserOutput]
     attempts: List[exercise.SimplifiedAttemptOutput]
     model_config = ConfigDict(from_attributes=True)

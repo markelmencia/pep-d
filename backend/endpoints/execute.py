@@ -97,16 +97,10 @@ async def check_exercise(piston_input: piston.PistonInput, user=Depends(get_curr
         if not test_output.passed:
             piston_output.completed = False
 
-        piston_output.tests.append(test_output)
-
-    for hidden_test in db_exercise.hidden_tests:
-        hidden_test_code = piston_input.code + "\n" + hidden_test.code
-        hidden_test_output = await execute_test(hidden_test, hidden_test_code, db_exercise.name + ".py")
-
-        if not hidden_test_output.passed:
-            piston_output.completed = False
-        else:
+        if test.hidden:
             piston_output.hidden_tests_passed += 1
+        else:
+            piston_output.tests.append(test_output)
 
     if user:
         db_user = db.query(models.User).filter(models.User.sub == user["sub"]).first()

@@ -168,7 +168,6 @@ def read_exercises(language: str = None, db: Session = Depends(get_db), user=Dep
             language=db_exercise.language,
             code=db_exercise.code,
             tests=db_exercise.tests,
-            hidden_tests=db_exercise.hidden_tests,
             completions=db_exercise.completions,
             attempts=db_exercise.attempts,
         )
