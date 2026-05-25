@@ -10,7 +10,7 @@ import models
 import requests
 import os
 
-load_dotenv(override=True)
+PISTON_URL = os.getenv("PISTON_URL")
 
 FASTAPI_SECRET_KEY = os.getenv("FASTAPI_SECRET_KEY")
 if not FASTAPI_SECRET_KEY:
@@ -20,7 +20,7 @@ if not FASTAPI_SECRET_KEY:
 # Si ya está instalado, devuelve un status de 500.
 # Esta función es algo redundante pero facilita la build.
 def piston_install_python():
-    url = "http://127.0.0.1:2000/api/v2/packages"
+    url = PISTON_URL + "/api/v2/packages"
     body = {"language": "python", "version": "3.9.1"}
 
     print("Sending Python installation request to piston...")
@@ -30,12 +30,13 @@ def piston_install_python():
     elif response == 200:
         print("Python sucessfully installed in Piston")
 
-# Inicializa la base de datos si es necesario
-Base.metadata.create_all(bind=engine)
+
 
 # Carga la base de datos con los ejercicios especificados en exercises/
 @asynccontextmanager
 async def init(app: FastAPI):
+
+    Base.metadata.create_all(bind=engine)
 
     piston_install_python()
 
@@ -53,7 +54,7 @@ app = FastAPI(lifespan=init)
 # Permite al frontend interactuar mediante JS con la API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[os.getenv("FRONTEND_URL")],
+    allow_origins=[os.getenv("FRONTEND_URL"), "http://localhost:80", "http://localhost"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

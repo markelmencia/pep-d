@@ -3,12 +3,16 @@ from schemas import piston
 from sqlalchemy.orm import Session
 from db.database import get_db
 from endpoints.auth import get_current_user
+from dotenv import load_dotenv
+import os
 import datetime
 import httpx
 import models
 
 
-PISTON_API = "http://localhost:2000/api/v2/execute"
+load_dotenv(override=True)
+PISTON_URL = os.getenv("PISTON_URL")
+PISTON_API = PISTON_URL + "/api/v2/execute"
 
 # TODO: pruebas de seguridad desde el cliente
 

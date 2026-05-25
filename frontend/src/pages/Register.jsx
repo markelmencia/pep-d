@@ -13,7 +13,7 @@ function Register() {
     try {
       const registered = await authAPI.register(text)
       if (registered) {
-        window.location.href = `http://localhost:5173/`
+        window.location.href = `http://localhost/`
       }
     } catch (error) {
       setError(error)

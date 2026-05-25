@@ -36,7 +36,8 @@ function User({includeOptions}) {
     try {
       const loggedOff = await authAPI.logout()
       if (loggedOff) {
-        window.location.href = `http://localhost:5173/`
+        // TODO: tiene que haber alguna forma mejor de hacer esto
+        window.location.href = `http://localhost/`
       }
     } catch (error) {
       setError(error) 
@@ -46,7 +47,7 @@ function User({includeOptions}) {
   async function confirmUsernameChange() {
     try {
       await userAPI.changeUsername(inputUsername)
-      window.location.href = `http://localhost:5173/profile`
+      window.location.href = `http://localhost/profile`
     } catch (error) {
       setError("Usuario no válido")
     }
@@ -55,7 +56,7 @@ function User({includeOptions}) {
   async function deleteUser() {
     try {
       await userAPI.deleteUser(user.id)
-      window.location.href = `http://localhost:5173/`
+      window.location.href = `http://localhost/`
     } catch (error) {
       setError("Error al eliminar de usuario")
     }
