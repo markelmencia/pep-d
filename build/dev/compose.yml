@@ -1,0 +1,45 @@
+# DOCKER-COMPOSE DE DESARROLLO
+
+# Para mayor comodidad, utiliza este docker-compose si estás desarrollando código.
+# Inicia solo los servicios de base de datos y Piston, dejando fuera FastAPI y el frontend.
+# Así, modificar código en el frontend y backend es más sencillo y rápido, y no requiere
+# volver a montar el contenedor
+
+# BUILD:
+
+# En una terminal:
+# $ cd build/dev
+# $ docker compose up
+
+# En otra terminal:
+# $ source .venv/bin/activate
+# cd backend
+
+# En otra terminal:
+# cd frontend
+# npm install (la primera vez)
+# npm run dev
+
+services:
+    db:
+        image: postgres
+        container_name: postgresql
+        ports: 
+            - "5432:5432"
+        volumes: 
+            - postgres_data:/var/lib/postgresql
+        env_file: ../.env
+
+    piston:
+        image: ghcr.io/engineer-man/piston
+        container_name: piston_api
+        privileged: true
+        ports:
+            - 2000:2000
+        volumes:
+            - ./data/piston/packages:/piston/packages
+        tmpfs:
+            - /tmp:exec
+
+volumes:
+    postgres_data:
