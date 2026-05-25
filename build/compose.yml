@@ -1,0 +1,50 @@
+services:
+    db:
+        image: postgres
+        container_name: postgresql
+        ports: 
+            - "5432:5432"
+        volumes: 
+            - postgres_data:/var/lib/postgresql
+        env_file: ../.env
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+            interval: 5s
+            timeout: 5s
+            retries: 5
+    
+    backend:
+        build:
+            context: ..
+            dockerfile: build/backend/Dockerfile
+        container_name: pep-d_backend
+        depends_on:
+            db:
+                condition: service_healthy
+        env_file: ../.env
+        ports:
+            - 8000:8000
+
+    frontend:
+        build:
+            context: ..
+            dockerfile: build/frontend/Dockerfile
+        container_name: pep-d_frontend
+        depends_on:
+            - backend
+        ports:
+            - "80:80"
+    
+    piston:
+        image: ghcr.io/engineer-man/piston
+        container_name: piston_api
+        privileged: true
+        ports:
+            - 2000:2000
+        volumes:
+            - ./data/piston/packages:/piston/packages
+        tmpfs:
+            - /tmp:exec
+
+volumes:
+    postgres_data:
