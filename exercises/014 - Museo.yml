@@ -1,0 +1,33 @@
+name: 014 - Museo
+desc: "Pide la edad para calcular el precio de la entrada al museo:\n\t- Los menores de 5 años entran gratis.\n\t- Los menores de 18 años tienen tarifa joven: 5 €.\n\t- Los adultos entre 19 y 64 años tienen tarifa normal: 10 €.\n\t- Los adultos mayores de 65 años tienen tarifa senior: 7 €.\n\t- Los miércoles la entrada es gratuita para todo el mundo.\n\nEl día de la semana es una letra en mayúsculas, donde \"X\" es miércoles."
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(precio_entrada(25, 'L')) # Debería imprimir "10"
+  print(precio_entrada(65, 'M')) # Debería imprimir "7"
+  print(precio_entrada(15, 'X')) # Debería imprimir "0"
+difficulty: 2
+language: python
+tags:
+  - alternativa
+tests:
+  - code: print(precio_entrada(25, 'L'))
+    expected_output: '10'
+    hidden: false
+  - code: print(precio_entrada(65, 'M'))
+    expected_output: '7'
+    hidden: false
+  - code: print(precio_entrada(15, 'X'))
+    expected_output: '0'
+    hidden: true
+  - code: print(precio_entrada(15, 'V'))
+    expected_output: '5'
+    hidden: true
+  - code: print(precio_entrada(4, 'V'))
+    expected_output: '0'
+    hidden: false
+code: |-
+  def precio_entrada(edad: int, dia: str):
+      precio: int = 0
+      return precio

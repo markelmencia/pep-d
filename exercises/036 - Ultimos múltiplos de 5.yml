@@ -1,0 +1,28 @@
+name: 036 - Ultimos múltiplos de 5
+desc: >-
+  Recibe dos números, inicio y fin y muestra los 3 últimos múltiplos de 5 entre
+  esos números.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(ultimos_multiplos_5(10, 20)) # Debería imprimir "[20, 15, 10]"
+  print(ultimos_multiplos_5(1, 100)) # Debería imprimir "[100, 95, 90]"
+difficulty: 2
+language: python
+tags:
+  - números
+tests:
+  - code: print(ultimos_multiplos_5(10, 20))
+    expected_output: '[20, 15, 10]'
+    hidden: false
+  - code: print(ultimos_multiplos_5(1, 100))
+    expected_output: '[100, 95, 90]'
+    hidden: false
+  - code: print(ultimos_multiplos_5(2, 250))
+    expected_output: '[250, 245, 240]'
+    hidden: true
+code: |-
+  def ultimos_multiplos_5(inicio: int, fin: int):
+      multiplos: list = []
+      return multiplos

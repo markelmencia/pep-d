@@ -1,0 +1,33 @@
+name: 070 - Insertar
+desc: >-
+  Define una lista ordenada de números y un número. Calcula la posición en la
+  que debería insertarse para que la lista siga ordenada e insértalo en la lista
+  en esa posición.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(insertar([1, 2, 4], 3,)) # Debería imprimir "[1, 2, 3, 4]"
+  print(insertar([1, 2], 0)) # Debería imprimir "[0, 1, 2]"
+difficulty: 3
+language: python
+tags:
+  - listas
+  - números
+tests:
+  - code: print(insertar([1, 2, 4], 3))
+    expected_output: '[1, 2, 3, 4]'
+    hidden: false
+  - code: print(insertar([1, 2], 0))
+    expected_output: '[0, 1, 2]'
+    hidden: false
+  - code: print(insertar([1], 5))
+    expected_output: '[1, 5]'
+    hidden: true
+  - code: print(insertar([1], 0))
+    expected_output: '[0, 1]'
+    hidden: false
+code: |-
+  def insertar(lista: list, valor: int):
+      resultado: list = []
+      return resultado

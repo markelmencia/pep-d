@@ -1,0 +1,34 @@
+name: 037 - Factoriales
+desc: >-
+  Recibe dos números, inicio y fin y muestra los factoriales de los números
+  comprendidos entre inicio y fin.
+
+  (p.e. para inicio 5 y fin 8, los factoriales serian: 120, 720, 5040, 40320)
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir. Recuerda que puedes programar las funciones auxiliares que
+  quieras.
+examples: |-
+  print(factoriales(5, 8)) # Debería imprimir "[120, 720, 5040, 40320]"
+  print(factoriales(1, 3)) # Debería imprimir "[1, 2, 6]"
+difficulty: 1
+language: python
+tags:
+  - bucle
+  - números
+  - aritmética
+  - rangos
+tests:
+  - code: print(factoriales(1, 3))
+    expected_output: '[1, 2, 6]'
+    hidden: false
+  - code: print(factoriales(5, 8))
+    expected_output: '[120, 720, 5040, 40320]'
+    hidden: false
+  - code: print(factoriales(1, 4))
+    expected_output: '[1, 2, 6, 24]'
+    hidden: true
+code: |-
+  def factoriales(inicio: int, fin: int):
+      result: list = []
+      return result

@@ -1,0 +1,32 @@
+name: 012 - Ecuacion
+desc: 'Define a, b y c en una ecuación de segundo grado y calcula sus raíces:'
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(resolver(1, 2, 3)) # Debería imprimir "-1 o -3"
+  print(resolver(1, -5, 6)) # Debería imprimir "2 o 3"
+difficulty: 2
+language: python
+tags:
+  - secuencia
+tests:
+  - code: |-
+      resultado = resolver(1, 2, 3)
+      print(resultado)
+    expected_output: '-1 o -3'
+    hidden: false
+  - code: |-
+      resultado = resolver(1, -5, 6)
+      print(resultado)
+    expected_output: 2 o 3
+    hidden: false
+  - code: |-
+      resultado = resolver(2, -10, 12)
+      print(resultado)
+    expected_output: 2 o 3
+    hidden: true
+code: |-
+  def resolver(a: int, b: int, c: int):
+      resultado = None
+      return resultado

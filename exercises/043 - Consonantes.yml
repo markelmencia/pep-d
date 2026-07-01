@@ -1,0 +1,29 @@
+name: 043 - Consonantes
+desc: Recibe una frase y muestra el número de consonantes.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(contar_consonantes("bach")) # Debería imprimir "3"
+  print(contar_consonantes("chopin")) # Debería imprimir "4"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(contar_consonantes("bach"))
+    expected_output: '3'
+    hidden: true
+  - code: print(contar_consonantes("chopin"))
+    expected_output: '4'
+    hidden: true
+  - code: print(contar_consonantes("hola"))
+    expected_output: '2'
+    hidden: true
+  - code: print(contar_consonantes("bcdfg"))
+    expected_output: '5'
+    hidden: true
+code: |-
+  def contar_consonantes(texto: str):
+      count: int = 0
+      return count

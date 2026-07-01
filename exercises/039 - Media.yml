@@ -1,0 +1,30 @@
+name: 039 - Media
+desc: Calcula la media de los números de una lista.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(media([1, 2, 3, 4, 5])) # Debería imprimir "3"
+  print(media([10, 20, 30])) # Debería imprimir "20"
+difficulty: 1
+language: python
+tags:
+  - números
+  - aritmética
+tests:
+  - code: print(media([1, 2, 3, 4, 5]))
+    expected_output: '3'
+    hidden: false
+  - code: print(media([10, 20, 30]))
+    expected_output: '20'
+    hidden: false
+  - code: print(media([2]))
+    expected_output: '2'
+    hidden: true
+  - code: print(media([4, 5, 6]))
+    expected_output: '5'
+    hidden: true
+code: |-
+  def media(numeros: list):
+      promedio: float = 0
+      return promedio

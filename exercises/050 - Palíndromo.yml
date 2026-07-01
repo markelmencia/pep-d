@@ -1,0 +1,29 @@
+name: 050 - Palíndromo
+desc: Recibe una palabra (o frase) y di si es un palíndromo (capicúa).
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(es_palindromo("ama")) # Debería imprimir "True"
+  print(es_palindromo("hola")) # Debería imprimir "False"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(es_palindromo("ama"))
+    expected_output: 'True'
+    hidden: false
+  - code: print(es_palindromo("hola"))
+    expected_output: 'False'
+    hidden: false
+  - code: print(es_palindromo("racecar"))
+    expected_output: 'True'
+    hidden: true
+  - code: print(es_palindromo("python"))
+    expected_output: 'False'
+    hidden: true
+code: |-
+  def es_palindromo(texto: str):
+      resultado: bool = False
+      return resultado

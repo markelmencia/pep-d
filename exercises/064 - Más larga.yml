@@ -1,0 +1,28 @@
+name: 064 - Más larga
+desc: Recibe un texto y muestra por pantalla la palabra más larga de ese texto.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: >-
+  print(palabra_mas_larga("Me gustan las aceitunas")) # Debería imprimir
+  "aceitunas"
+
+  print(palabra_mas_larga("Hola Lola")) # Debería imprimir "Lola"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(palabra_mas_larga("Me gustan las aceitunas"))
+    expected_output: aceitunas
+    hidden: false
+  - code: print(palabra_mas_larga("Quiero comer pan"))
+    expected_output: Quiero
+    hidden: false
+  - code: print(palabra_mas_larga("Carpe diem"))
+    expected_output: Carpe
+    hidden: true
+code: |-
+  def palabra_mas_larga(frase: list):
+      palabra: str = ""
+      return palabra

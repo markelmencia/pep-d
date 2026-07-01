@@ -1,0 +1,32 @@
+name: 011 - Herón
+desc: >-
+  Define la longitud de los lados a, b y c de un triángulo y calcula su área
+  usando la fórmula de Heron: s = (a + b + c) / 2 --> area = raiz_cuadrada(s *
+  (s - a) * (s - b) * (s - c))
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(heron(3, 4, 5)) # Debería imprimir "6"
+  print(heron(6, 8, 10)) # Debería imprimir "24"
+difficulty: 1
+language: python
+tags:
+  - aritmética
+tests:
+  - code: print(heron(3, 4, 5))
+    expected_output: '6'
+    hidden: false
+  - code: print(heron(6, 8, 10))
+    expected_output: '24'
+    hidden: false
+  - code: print(heron(5, 5, 5))
+    expected_output: '10.83'
+    hidden: true
+  - code: print(heron(1, 1, 1))
+    expected_output: '0.43'
+    hidden: true
+code: |-
+  def heron(a: float, b: float, c: float):
+      area: float = 0
+      return area

@@ -1,0 +1,27 @@
+name: 051 - Diccionario
+desc: Recibe dos palabras y devuelve aquella que esté antes en un diccionario.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(diccionario("aceituna", "zumo")) # Debería imprimir "aceituna"
+  print(diccionario("bollo", "bacon")) # Debería imprimir "bacon"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+  - condicionales
+tests:
+  - code: print(diccionario("aceituna", "zumo"))
+    expected_output: aceituna
+    hidden: false
+  - code: print(diccionario("bollo", "bacon"))
+    expected_output: bacon
+    hidden: false
+  - code: print(diccionario("tortilla", "toblerone"))
+    expected_output: toblerone
+    hidden: true
+code: |-
+  def diccionario(palabra1: str, palabra2: str):
+      palabra_antes: str = ""
+      return palabra_antes

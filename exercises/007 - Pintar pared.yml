@@ -1,0 +1,35 @@
+name: 007 - Pintar pared
+desc: >-
+  Define la altura y anchura de una pared, así como el número de ventanas (1 m2)
+  y puertas (1.6 m2) y calcula la cantidad de litros de pintura necesarios (1
+  litro → 10 m2).
+
+  (p.e. Una pared de 3 m de alto y 10 m de ancho con 2 ventanas y 1 puerta
+  necesita 2.64 litros de pintura)
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |
+  print(area_pared(3, 10, 2, 1)) # Debería imprimir "2.64"
+difficulty: 2
+language: python
+tags:
+  - números
+tests:
+  - code: print(area_pared(3, 10, 2, 1))
+    expected_output: '2.64'
+    hidden: false
+  - code: print(area_pared(5, 2, 1, 1))
+    expected_output: '0.74'
+    hidden: false
+  - code: print(area_pared(5, 2, 1, 0))
+    expected_output: '0.84'
+    hidden: true
+  - code: print(area_pared(10, 10, 0, 0))
+    expected_output: '10'
+    hidden: true
+code: >-
+  def pintar_pared(ancho: float, alto: float, num_ventanas: int, num_puertas:
+  int):
+      pintura_necesaria: float = 0
+      return pintura_necesaria

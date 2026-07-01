@@ -1,0 +1,22 @@
+name: 034 - Última
+desc: 'Recibe una frase por teclado y muestra solo la última palabra:'
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: 'print(ultima(["aceituna", "bollo", "carne"])) # Debería imprimir "carne"'
+difficulty: 1
+language: python
+tags:
+  - listas
+  - cadenas
+tests:
+  - code: print(ultima(["aceituna", "bollo", "carne"]))
+    expected_output: carne
+    hidden: false
+  - code: print(ultima(["aa", "bb", "cc"]))
+    expected_output: cc
+    hidden: true
+code: |-
+  def ultima(lista: list):
+      ultimo: str = None
+      return ultimo

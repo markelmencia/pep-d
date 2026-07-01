@@ -1,0 +1,29 @@
+name: 047 - Rango Lista
+desc: >-
+  Calcula el rango de amplitud que tienen los números de una lista
+  (mayor-menor).
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(rango_lista([1, 2, 5, 3])) # Debería imprimir "4" (5 - 1)
+  print(rango_lista([4, 2, 1])) # Debería imprimir "2" (4 - 2)
+difficulty: 2
+language: python
+tags:
+  - números
+  - listas
+tests:
+  - code: print(rango_lista([1, 2, 5, 3]))
+    expected_output: '4'
+    hidden: false
+  - code: print(rango_lista([4, 2, 1]))
+    expected_output: '2'
+    hidden: false
+  - code: print(rango_lista([4, 2, 10]))
+    expected_output: '6'
+    hidden: true
+code: |-
+  def rango_lista(numeros: list):
+      rango: int = 0
+      return rango

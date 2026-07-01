@@ -1,0 +1,24 @@
+name: 002 - ¡Hola <nombre>!
+desc: |
+  Define una variable con un nombre y saluda a ese nombre, por ejemplo:
+  ¡Hola, Ana!
+instructions: >-
+  Programa la función predefinida en el código. A la hora de enviar la
+  respuesta, no imprimas nada.
+examples: |
+  hola_nombre("Ana") # Debería imprimir "¡Hola, Ana!"
+  hola_nombre("Alice") # Debería imprimir "¡Hola, Alice!"
+difficulty: 1
+language: python
+tags:
+  - secuencial
+tests:
+  - code: hola_nombre('Ana')
+    expected_output: ¡Hola, Ana!
+    hidden: false
+  - code: hola_nombre('Alice')
+    expected_output: ¡Hola, Alice!
+    hidden: false
+code: |
+  def hola_nombre(nombre: str):
+      # Escribe tu código

@@ -1,0 +1,38 @@
+name: 058 - Reverse
+desc: >-
+  Juego en el que se empieza con un conjunto de números del 1 al 9 desordenados
+  y se solicita una posición hasta la que revertir el orden del conjunto de
+  números. El objetivo es lograr ordenar todos los números.
+
+  (p.e. si el conjunto inicial de numeros es [8, 5, 1, 7, 9, 4, 3, 6, 2] y
+  elegimos como posicion la 2, el conjunto quedaria de la siguiente manera [5,
+  8, 1, 7, 9, 4, 3, 6, 2]. Si despues elegimos la posicion 3, el conjunto
+  quedaria de la siguiente manera [1, 8, 5, 7, 9, 4, 3, 6, 2]).
+instructions: >-
+  La función recibe una lista y el índice hasta el cual revertir. Tu función
+  debe devolver una lista que cumpla con el objetivo del ejercicio. Recuerda que
+  puedes programar funciones auxiliares.
+examples: >-
+  print(reverse([8, 5, 1, 7, 9, 4, 3, 6, 2], 2)) # Debería imprimir "[5, 8, 1,
+  7, 9, 4, 3, 6, 2]"
+
+  print(reverse([4, 8, 1, 9], 3)) # Debería imprimir "[1, 8, 4, 9]"
+difficulty: 3
+language: python
+tags:
+  - listas
+  - números
+tests:
+  - code: print(reverse([8, 5, 1, 7, 9, 4, 3, 6, 2], 2))
+    expected_output: '[5, 8, 1, 7, 9, 4, 3, 6, 2]'
+    hidden: false
+  - code: print(reverse([4, 8, 1, 9], 3))
+    expected_output: '[1, 8, 4, 9]'
+    hidden: false
+  - code: print(reverse([4, 8, 1, 9, 9], 4))
+    expected_output: '[9, 1, 8, 4, 9]'
+    hidden: true
+code: |-
+  def reverse(texto: str):
+      invertido: str = ""
+      return invertido

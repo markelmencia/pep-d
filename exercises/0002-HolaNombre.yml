@@ -18,9 +18,13 @@ code: |
     def hola_nombre(nombre: str):
         # Escribe tu código
 
-tests: {
-    "hola_nombre('Ana')": "¡Hola, Ana!",
-    "hola_nombre('Alice')": "¡Hola, Alice!"
-}
+tests:
+  - code: "hola_nombre('Ana')"
+    expected_output: "¡Hola, Ana!"
+    hidden: false
+
+  - code: "hola_nombre('Alice')"
+    expected_output: "¡Hola, Alice!"
+    hidden: false
 
 language: "python"

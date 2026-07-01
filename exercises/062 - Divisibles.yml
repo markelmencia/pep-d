@@ -1,0 +1,32 @@
+name: 062 - Divisibles
+desc: >-
+  Recibe una lista y devuelve otra con los números que sean divisibles entre 2,
+  3, 5 o 7.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(divisibles([1, 2, 3, 4, 5, 6])) # Debería imprimir "[2, 3, 5, 6]"
+  print(divisibles([1, 2])) # Debería imprimir "[2]"
+difficulty: 1
+language: python
+tags:
+  - listas
+  - condicionales
+tests:
+  - code: print(divisibles([1, 2, 3, 4, 5, 6]))
+    expected_output: '[2, 3, 5, 6]'
+    hidden: false
+  - code: print(divisibles([1, 2, 49]))
+    expected_output: '[2, 49]'
+    hidden: false
+  - code: print(divisibles([3]))
+    expected_output: '[3]'
+    hidden: true
+  - code: print(divisibles([6, 7, 9, 12]))
+    expected_output: '[6, 7, 9, 12]'
+    hidden: true
+code: |-
+  def divisibles(lista: list):
+      resultado: list = []
+      return resultado

@@ -1,0 +1,32 @@
+name: 074 - Sin usar
+desc: >-
+  Prepara una lista con varias palabras y saca por pantalla otra lista que
+  contenga solamente las letras del alfabeto que no hayan sido utilizadas en
+  esas palabras.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: >-
+  print(sin_usar(["platano", "piña", "manzana", "luz"])) # Debería imprimir
+  ['b', 'c', 'd', 'e', 'f', 'g', 'h', 'j', 'k', 'q', 'r', 's', 'v', 'w', 'x',
+  'y']
+difficulty: 3
+language: python
+tags:
+  - listas
+  - cadenas
+tests:
+  - code: print(sin_usar(["platano", "piña", "manzana", "luz"]))
+    expected_output: >-
+      ['b', 'c', 'd', 'e', 'f', 'g', 'h', 'j', 'k', 'q', 'r', 's', 'v', 'w',
+      'x', 'y']
+    hidden: false
+  - code: print(sin_usar(["botella"]))
+    expected_output: >-
+      ['c', 'd', 'f', 'g', 'h', 'i', 'j', 'k', 'm', 'n', 'p', 'q', 'r', 's',
+      'u', 'v', 'w', 'x', 'y', 'z']
+    hidden: true
+code: |-
+  def sin_usar(palabras: list):
+      resultado: list = []
+      return resultado

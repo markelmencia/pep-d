@@ -1,0 +1,31 @@
+name: 042 - SMS
+desc: >-
+  Recibe una frase y muestra las pulsaciones de teclado numérico que hacen falta
+  para escribirla.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(contar_caracteres("Hola")) # Debería imprimir "44 666 555 2"
+  print(contar_caracteres("Adios")) # Debería imprimir "2 3 444 666 7777"
+difficulty: 3
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(contar_caracteres("Hola"))
+    expected_output: 44 666 555 2
+    hidden: false
+  - code: print(contar_caracteres("Adios"))
+    expected_output: 2 3 444 666 7777
+    hidden: false
+  - code: print(contar_caracteres("Pan"))
+    expected_output: 7 2 66
+    hidden: true
+  - code: print(contar_caracteres("Hada"))
+    expected_output: 44 2 3 2
+    hidden: true
+code: |-
+  def sms(texto: str):
+      resultado: str = ""
+      return resultado

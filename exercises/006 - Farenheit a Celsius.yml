@@ -1,0 +1,31 @@
+name: 006 - Farenheit a Celsius
+desc: >-
+  Define una temperatura en grados Farenheit y devuelve su equivalente en
+  Celsius: F = (C * 1.8) + 32.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(fahrenheit_a_celsius(32)) # Debería imprimir "0.0"
+  print(fahrenheit_a_celsius(212)) # Debería imprimir "100.0"
+difficulty: 1
+language: python
+tags:
+  - números
+tests:
+  - code: print(fahrenheit_a_celsius(32))
+    expected_output: '0.0'
+    hidden: false
+  - code: print(fahrenheit_a_celsius(212))
+    expected_output: '100.0'
+    hidden: true
+  - code: print(fahrenheit_a_celsius(68))
+    expected_output: '20.0'
+    hidden: false
+  - code: print(round(fahrenheit_a_celsius(0), 2))
+    expected_output: '-17.78'
+    hidden: true
+code: |-
+  def fahrenheit_a_celsius(fahrenheit: float):
+      celsius: float = 0
+      return celsius

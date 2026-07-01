@@ -1,0 +1,36 @@
+name: 017 - Calificaciones
+desc: |-
+  Recibe un valor numérico de 0 a 10 y muestra su calificación de la A a la F.
+  9.0 - 10.0 = A
+  8.0 - 8.9 = B
+  7.0 - 7.9 = C
+  6.0 - 6.9 = D
+  Menos de 6.0 = F
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(calificar(9.5)) # Debería imprimir "A"
+  print(calificar(7.0)) # Debería imprimir "C"
+  print(calificar(0.2)) # Debería imprimir "F"
+difficulty: 1
+language: python
+tags:
+  - alternativa
+tests:
+  - code: print(calificar(9.5))
+    expected_output: A
+    hidden: false
+  - code: print(calificar(7.0))
+    expected_output: C
+    hidden: false
+  - code: print(calificar(6.0))
+    expected_output: D
+    hidden: true
+  - code: print(calificar(2.0))
+    expected_output: F
+    hidden: true
+code: |-
+  def calificar(nota: float):
+      calificacion: str = ""
+      return calificacion

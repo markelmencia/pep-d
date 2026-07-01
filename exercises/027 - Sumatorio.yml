@@ -1,0 +1,30 @@
+name: 027 - Sumatorio
+desc: Recibe un número y calcula el sumatorio desde 1 hasta ese número.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(sumatorio(5)) # Debería imprimir "15"
+  print(sumatorio(10)) # Debería imprimir "55"
+difficulty: 1
+language: python
+tags:
+  - bucles
+  - números
+tests:
+  - code: print(sumatorio(5))
+    expected_output: '15'
+    hidden: false
+  - code: print(sumatorio(10))
+    expected_output: '55'
+    hidden: false
+  - code: print(sumatorio(1))
+    expected_output: '1'
+    hidden: true
+  - code: print(sumatorio(3))
+    expected_output: '6'
+    hidden: true
+code: |-
+  def sumatorio(n: int):
+      suma: int = 0
+      return suma

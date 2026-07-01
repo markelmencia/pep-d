@@ -1,0 +1,36 @@
+name: 024 - Piedra Papel Tijera
+desc: >-
+  Crea una función que juegue al Piedra Papel Tijera. Recibe dos argumentos: el
+  primero es tu movimiento, y el segundo el del ordenador. Los movimientos
+  pueden ser las cadenas "piedra", "papel" o "tijera". Si tu movimiento gana,
+  devuelve "Ganas". Si pierde, devuelve "Pierdes". Si hay un empate, devuelve
+  "Empate".
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(piedra_papel_tijera("piedra", "tijera")) # Debería imprimir "Ganas"
+  print(piedra_papel_tijera("papel", "tijer")) # Debería imprimir "Pierdes"
+  print(piedra_papel_tijera("papel", "papel")) # Debería imprimir "Empate"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+  - condicionales
+tests:
+  - code: print(piedra_papel_tijera("piedra", "tijera"))
+    expected_output: Ganas
+    hidden: false
+  - code: print(piedra_papel_tijera("papel", "piedra"))
+    expected_output: Ganas
+    hidden: false
+  - code: print(piedra_papel_tijera("papel", "tijera"))
+    expected_output: Pierdes
+    hidden: true
+  - code: print(piedra_papel_tijera("piedra", "piedra"))
+    expected_output: Empate
+    hidden: true
+code: |-
+  def piedra_papel_tijera(tu_movimiento: str, ordenador: str):
+      resultado: str = ""
+      return resultado

@@ -14,8 +14,9 @@ difficulty: 1
 
 code: |
 
-tests: {
-    "": "Hola Mundo",
-}
+tests:
+  - code: ""
+    expected_output: "Hola Mundo"
+    hidden: false
 
 language: "python"

@@ -1,0 +1,31 @@
+name: 061 - Menos de 5
+desc: >-
+  Prepara una lista con varias palabras y saca por pantalla otra lista que
+  contenga solamente las palabras de menos de 5 letras.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: >-
+  print(menos_de_5(["aceituna", "bollo", "carne", "seta", "donut"])) # Debería
+  imprimir "['seta']"
+
+  print(menos_de_5(["ensalada", "fabada"])) # Debería imprimir "[]"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+  - listas
+tests:
+  - code: print(menos_de_5(["aceituna", "bollo", "carne", "seta", "donut"]))
+    expected_output: '[''seta'']'
+    hidden: false
+  - code: print(menos_de_5(["ensalada", "fabada"]))
+    expected_output: '[]'
+    hidden: false
+  - code: print(menos_de_5(["ppppp", "ppp"]))
+    expected_output: '[''ppp'']'
+    hidden: true
+code: |-
+  def menos_de_5(lista: list):
+      resultado: list = []
+      return resultado

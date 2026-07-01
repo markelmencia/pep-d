@@ -1,0 +1,31 @@
+name: 026 - Vocales
+desc: Recibe una cadena y devuelve el número de vocales de ésta.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(contar_vocales("hola")) # Debería imprimir "2"
+  print(contar_vocales("programacion")) # Debería imprimir "5"
+difficulty: 1
+language: python
+tags:
+  - alternativa
+  - comparaciones
+  - cadenas
+tests:
+  - code: print(contar_vocales("hola"))
+    expected_output: '2'
+    hidden: false
+  - code: print(contar_vocales("programacion"))
+    expected_output: '5'
+    hidden: false
+  - code: print(contar_vocales("aeiou"))
+    expected_output: '5'
+    hidden: true
+  - code: print(contar_vocales("xyz"))
+    expected_output: '0'
+    hidden: true
+code: |-
+  def contar_vocales(texto: str):
+      count: int = 0
+      return count

@@ -23,14 +23,13 @@ code: |
 
         return kilometros
 
-tests: {
-    "print(millas_a_kilometros(1))": "1.609",
-    "print(millas_a_kilometros(20))": "32.18"
-}
+tests:
+  - code: "print(millas_a_kilometros(1))"
+    expected_output: "1.609"
+    hidden: false
 
-hidden_tests: {
-    "print(millas_a_kilometros(1))": "1.609",
-    "print(millas_a_kilometros(20))": "32.18"
-}
+  - code: "print(millas_a_kilometros(20))"
+    expected_output: "32.18"
+    hidden: true
 
 language: "python"

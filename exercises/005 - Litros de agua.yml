@@ -1,0 +1,29 @@
+name: 005 - Litros de agua
+desc: >-
+  Define el ancho, largo y profundidad de una piscina y calcula la cantidad de
+  litros de agua que contiene (1 m3 = 1000 litros)
+
+  (p.e. Una piscina de 20 m de largo, 10 m de ancho y 2 m de profundidad
+  contiene 400000 litros de agua).
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: 'print(litros_de_agua(20, 10, 2)) # Debería imprimir "400000"'
+difficulty: 1
+language: python
+tags:
+  - números
+tests:
+  - code: print(litros_de_agua(20, 10, 2))
+    expected_output: '400000'
+    hidden: false
+  - code: print(litros_de_agua(40, 40, 2)
+    expected_output: '3200000'
+    hidden: false
+  - code: print(litros_de_agua(10, 10, 2)
+    expected_output: '200000'
+    hidden: true
+code: |-
+  def litros_de_agua(ancho: int, largo: int, profundidad: int):
+      litros: int = 0
+      return litros

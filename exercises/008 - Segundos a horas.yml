@@ -1,0 +1,34 @@
+name: 008 - Segundos a horas
+desc: >-
+  Define un número de segundos y devuelve su equivalencia en horas, minutos y
+  segundos (p.e. 8000 segundos son 2 horas, 13 minutos y 20 segundos)
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: >-
+  print(segundos_a_horas(8000)) # Debería imprimir "2 horas, 13 minutos y 20
+  segundos"
+
+  print(segundos_a_horas(7200)) # Debería imprimir "2 horas, 0 minutos y 0
+  segundos"
+difficulty: 2
+language: python
+tags:
+  - números
+tests:
+  - code: print(segundos_a_horas(3600))
+    expected_output: 2 horas, 13 minutos y 20 segundos
+    hidden: false
+  - code: print(segundos_a_horas(7200))
+    expected_output: 2 horas, 0 minutos y 0 segundos
+    hidden: true
+  - code: print(segundos_a_horas(1800))
+    expected_output: 0 horas, 30 minutos y 0 segundos
+    hidden: false
+  - code: print(segundos_a_horas(3601))
+    expected_output: 1 horas, 0 minutos y 1 segundos
+    hidden: false
+code: |-
+  def segundos_a_horas(segundos: int):
+      resultado: str = ""
+      return resultado

@@ -1,0 +1,31 @@
+name: 055 - Cesar
+desc: >-
+  Recibe una frase y un desplazamiento y cifra la frase con el algoritmo del
+  Cesar (desplazar n posiciones cada letra):
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(cesar("abc", 3)) # Debería imprimir "def"
+  print(cesar("xyz", 1)) # Debería imprimir "yza"
+difficulty: 2
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(cesar("abc", 3))
+    expected_output: def
+    hidden: false
+  - code: print(cesar("xyz", 1))
+    expected_output: yza
+    hidden: false
+  - code: print(cesar("hello", 5))
+    expected_output: mjqqt
+    hidden: true
+  - code: print(cesar("a", 1))
+    expected_output: b
+    hidden: true
+code: |-
+  def cesar(texto: str, desplazamiento: int):
+      cifrado: str = ""
+      return cifrado

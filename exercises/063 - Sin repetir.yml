@@ -1,0 +1,32 @@
+name: 063 - Sin repetir
+desc: >-
+  Programa una función que reciba una lista de enteros y devuelva una lista con
+  sus mismos números pero sin repeticiones.
+instructions: >-
+  Implementa la solución del ejercicio. Debes devolver la lista resultado, no
+  imprimirla.
+examples: |-
+  print(sin_repetir([1, 1, 2, 2, 3])) # Debería imprimir "[1, 2, 3]"
+  print(sin_repetir([1, 1, 1])) # Debería imprimir "[1]"
+difficulty: 1
+language: python
+tags:
+  - listas
+  - números
+tests:
+  - code: print(sin_repetir([1, 1, 2, 2, 3]))
+    expected_output: '[1, 2, 3]'
+    hidden: false
+  - code: print(sin_repetir([1, 1, 1]))
+    expected_output: '[1]'
+    hidden: false
+  - code: print(sin_repetir([]))
+    expected_output: '[]'
+    hidden: true
+  - code: print(sin_repetir([5]))
+    expected_output: '[5]'
+    hidden: true
+code: |-
+  def sin_repetir(lista: list):
+      resultado: list = []
+      return resultado

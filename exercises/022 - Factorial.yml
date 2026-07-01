@@ -1,0 +1,34 @@
+name: 022 - Factorial
+desc: >-
+  Calcula el factorial del número recibido. Recuerda que el factorial de un
+  número es el producto del mismo y todos sus números anteriores. Por ejemplo,
+  el factorial de 5 es 5 * 4 * 3 * 2 * 1 = 120.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(factorial(5)) # Debería imprimir "120"
+  print(factorial(0)) # Debería imprimir "1"
+difficulty: 1
+language: python
+tags:
+  - operaciones
+  - números
+  - aritmética
+tests:
+  - code: print(factorial(5))
+    expected_output: '120'
+    hidden: false
+  - code: print(factorial(0))
+    expected_output: '1'
+    hidden: false
+  - code: print(factorial(3))
+    expected_output: '6'
+    hidden: true
+  - code: print(factorial(1))
+    expected_output: '1'
+    hidden: true
+code: |-
+  def factorial(n: int):
+      result: int = 1
+      return result

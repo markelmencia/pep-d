@@ -1,0 +1,35 @@
+name: 018 - Zoltar
+desc: >-
+  Pide el nombre de una persona y en función de la primera letra, muestra un
+  mensaje con su futuro ("¡Te auguro buena suerte!" para las iniciales A-H, "Te
+  auguro mala suerte..." para I-Q y "¡No sé qué suerte tendrás!" para R-Z). 
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(zoltar("Alice")) # Debería imprimir "¡Te auguro buena suerte!"
+  print(zoltar("Jorge")) # Debería imprimir "Te auguro mala suerte..."
+  print(zoltar("Unai")) # Debería imprimir "¡No sé qué suerte tendrás!"
+difficulty: 1
+language: python
+tags:
+  - comparaciones
+  - cadenas
+  - condicionales
+tests:
+  - code: print(zoltar("Alice"))
+    expected_output: ¡Te auguro buena suerte!
+    hidden: false
+  - code: print(zoltar("Jorge"))
+    expected_output: Te auguro mala suerte...
+    hidden: false
+  - code: print(leer_suerte("Unai"))
+    expected_output: ¡No sé qué suerte tendrás!
+    hidden: true
+  - code: print(leer_suerte("Bach"))
+    expected_output: ¡Te auguro buena suerte!
+    hidden: true
+code: |-
+  def zoltar(nombre: str):
+      suerte: str = ""
+      return suerte

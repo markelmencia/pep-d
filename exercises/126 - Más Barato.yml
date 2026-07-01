@@ -1,0 +1,31 @@
+name: 126 - Más Barato
+desc: >-
+  Prepara una lista con los precios de 10 productos y recorre la lista para
+  obtener el más barato (sin usar la función min()).
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(mas_barato([3, 10, 5])) # Debería imprimir "3"
+  print(mas_barato([100])) # Debería imprimir "100"
+difficulty: 1
+language: python
+tags:
+  - bucles
+tests:
+  - code: 'print(producto_mas_barato([{"precio": 10}, {"precio": 5}]))'
+    expected_output: '5'
+    hidden: false
+  - code: 'print(producto_mas_barato([{"precio": 100}]))'
+    expected_output: '100'
+    hidden: false
+  - code: 'print(producto_mas_barato([{"precio": 25}, {"precio": 30}]))'
+    expected_output: '25'
+    hidden: true
+  - code: 'print(producto_mas_barato([{"precio": 1}, {"precio": 2}, {"precio": 3}]))'
+    expected_output: '1'
+    hidden: true
+code: |-
+  def producto_mas_barato(productos: list):
+      precio: float = 0
+      return precio

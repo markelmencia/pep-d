@@ -1,0 +1,41 @@
+name: 068 - Morse
+desc: >-
+  Recibe una frase como argumento y muéstrala en código Morse. Cada palabra
+  tiene que estar separada por " / "
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: >-
+  print(traducir_morse("Hola mundo")) # Debería imprimir ".... --- .-.. .- / --
+  ..- -. -.. ---"
+
+  print(traducir_morse("Adios")) # Debería imprimir ".- -.. .. --- ..."
+difficulty: 2
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(traducir_morse("Hola mundo"))
+    expected_output: .... --- .-.. .- / -- ..- -. -.. ---
+    hidden: false
+  - code: print(traducir_morse("Adios"))
+    expected_output: .- -.. .. --- ...
+    hidden: false
+  - code: print(traducir_morse("C"))
+    expected_output: '-.-.'
+    hidden: true
+  - code: print(traducir_morse("1"))
+    expected_output: .----
+    hidden: true
+code: >-
+  alfabeto:list = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L",
+  "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+
+  morse:list = ["·-", "-···", "-·-·", "-··", "·", "··-·", "--·", "····", "··",
+  "·---", "-·-", "·-··", "--", "-·", "---", "·--·", "--·-", "·-·", "···", "-",
+  "··-", "···-", "·--", "-··-", "-·--", "--··"]
+
+
+  def traducir_morse(caracter: str):
+      morse: str = ""
+      return morse

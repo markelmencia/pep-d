@@ -27,4 +27,12 @@ tests: {
     "print(anyos_a_minutos(19))": "9986400"
 }
 
+tests:
+  - code: "print(anyos_a_minutos(1))"
+    expected_output: "525600"
+    hidden: false
+  - code: "print(anyos_a_minutos(19))"
+    expected_output: "9986400"
+    hidden: true
+
 language: "python"

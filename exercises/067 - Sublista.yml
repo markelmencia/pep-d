@@ -1,0 +1,32 @@
+name: 067 - Sublista
+desc: >-
+  Prepara dos listas de números de diferente tamaño y muestra si una lista está
+  dentro de otra lista.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(es_sublista([2, 3], [1, 2, 3, 4])) # Debería imprimir "True"
+  print(es_sublista([2, 4], [1, 2, 3])) # Debería imprimir "False"
+difficulty: 1
+language: python
+tags:
+  - bucles
+  - listas
+tests:
+  - code: print(es_sublista([2, 3], [1, 2, 3, 4]))
+    expected_output: 'True'
+    hidden: false
+  - code: print(es_sublista([2, 4], [1, 2, 3]))
+    expected_output: 'False'
+    hidden: false
+  - code: print(es_sublista([], [1, 2]))
+    expected_output: 'True'
+    hidden: true
+  - code: print(es_sublista([1], [1]))
+    expected_output: 'True'
+    hidden: true
+code: |-
+  def es_sublista(sublista: list, lista: list):
+      resultado: bool = False
+      return resultado

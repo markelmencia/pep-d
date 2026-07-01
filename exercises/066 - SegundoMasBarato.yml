@@ -1,0 +1,32 @@
+name: 066 - SegundoMasBarato
+desc: >-
+  Prepara una lista con los precios de 10 productos y recorre la lista para
+  encontrar el 2o más barato
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(segundo_mas_barato([1, 2, 3, 4, 5])) # Debería imprimir "2"
+  print(segundo_mas_barato([5, 2])) # Debería imprimir "5"
+difficulty: 1
+language: python
+tags:
+  - listas
+  - números
+tests:
+  - code: print(segundo_mas_barato([1, 2, 3, 4, 5]))
+    expected_output: '2'
+    hidden: false
+  - code: print(segundo_mas_barato([5, 2]))
+    expected_output: '5'
+    hidden: false
+  - code: print(segundo_mas_barato([1, 1, 1]))
+    expected_output: '1'
+    hidden: true
+  - code: print(segundo_mas_barato([10, 5]))
+    expected_output: '10'
+    hidden: true
+code: |-
+  def segundo_mas_barato(lista: list):
+      precio: float = 0
+      return precio

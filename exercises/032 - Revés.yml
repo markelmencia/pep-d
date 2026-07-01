@@ -1,0 +1,29 @@
+name: 032 - Revés
+desc: Recibe una cadena y devuélvela al revés.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(reves("hola")) # Debería imprimir "aloh"
+  print(reves("abc")) # Debería imprimir "cba"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(reves("hola"))
+    expected_output: aloh
+    hidden: false
+  - code: print(reves("abc"))
+    expected_output: cba
+    hidden: false
+  - code: print(reves("hello"))
+    expected_output: olleh
+    hidden: true
+  - code: print(reves("a"))
+    expected_output: a
+    hidden: true
+code: |-
+  def reves(cadena: str):
+      invertido: str = ""
+      return invertido

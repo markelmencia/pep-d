@@ -1,0 +1,32 @@
+name: 046 - Menor
+desc: >-
+  Programa una función que reciba una lista. Imprime el índice del número más
+  bajo de la lista recibida.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(encontrar_menor([5, 2, 8, 1])) # Debería imprimir "3"
+  print(encontrar_menor([10, 5, 20])) # Debería imprimir "1"
+difficulty: 1
+language: python
+tags:
+  - números
+  - listas
+tests:
+  - code: print(encontrar_menor([5, 2, 8, 1]))
+    expected_output: '3'
+    hidden: false
+  - code: print(encontrar_menor([10, 20, 5]))
+    expected_output: '2'
+    hidden: false
+  - code: print(encontrar_menor([1]))
+    expected_output: '0'
+    hidden: true
+  - code: print(encontrar_menor([-5, -10]))
+    expected_output: '2'
+    hidden: true
+code: |-
+  def encontrar_menor(lista: list):
+      posicion_minimo = -1
+      return posicion_minimo

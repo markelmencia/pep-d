@@ -1,0 +1,29 @@
+name: 035 - Primeros pares
+desc: >-
+  Recibe dos números, inicio y fin y muestra los 5 primeros pares entre esos
+  números.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(primeros_pares(1, 20)) # Debería imprimir "[2, 4, 6, 8, 10]"
+  print(primeros_pares(4, 18)) # Debería imprimir "[4, 6, 8, 10, 12]"
+difficulty: 2
+language: python
+tags:
+  - listas
+  - números
+tests:
+  - code: print(primeros_pares(1, 20))
+    expected_output: '[2, 4, 6, 8, 10]'
+    hidden: false
+  - code: print(primeros_pares(4, 18))
+    expected_output: '[4, 6, 8, 10, 12]'
+    hidden: false
+  - code: print(primeros_pares(8, 18))
+    expected_output: '[8, 10, 12, 14, 16]'
+    hidden: true
+code: |-
+  def primeros_pares(inicio: int, fin: int):
+      pares: list = []
+      return pares

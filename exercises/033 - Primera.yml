@@ -1,0 +1,26 @@
+name: 033 - Primera
+desc: 'Recibe una frase y muestra solo la primera palabra:'
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |
+  print(primera("Hola mundo")) # Debería imprimir "Hola"
+  print(primera("Collige virgo rosas")) # Debería imprimir "Collige"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(primera("Hola mundo"))
+    expected_output: Hola
+    hidden: false
+  - code: print(primera("Collige virgo rosas"))
+    expected_output: Collige
+    hidden: false
+  - code: print(primera("Adios mundo"))
+    expected_output: Adios
+    hidden: true
+code: |-
+  def primera(lista: list):
+      palabra: str = ""
+      return palabra

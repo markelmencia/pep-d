@@ -1,0 +1,29 @@
+name: 025 - Frase
+desc: 'Pide una frase por teclado y calcula el numero de espacios que contiene:'
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(procesar_frase("Hola mundo")) # Debería imprimir "1"
+  print(procesar_frase("Python")) # Debería imprimir "0"
+difficulty: 1
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(procesar_frase("Hola mundo"))
+    expected_output: '1'
+    hidden: false
+  - code: print(procesar_frase("Python"))
+    expected_output: '0'
+    hidden: true
+  - code: print(procesar_frase("Collige virgo rosas")
+    expected_output: '2'
+    hidden: false
+  - code: print(procesar_frase("Test"))
+    expected_output: '0'
+    hidden: true
+code: |-
+  def procesar_frase(frase: str):
+      espacios: int = 0
+      return espacios

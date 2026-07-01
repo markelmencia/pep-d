@@ -1,0 +1,29 @@
+name: 015 - IMC
+desc: >-
+  Pide el peso en kg y la altura en metros para calcular el IMC de una persona
+  (peso / altura^2).
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(round(calcular_imc(70, 1.75), 2)) # Debería imprimir "22.86"
+  print(round(calcular_imc(60, 1.60), 2)) # Debería imprimir "23.44"
+difficulty: 1
+language: python
+tags:
+  - division
+  - números
+tests:
+  - code: print(round(calcular_imc(70, 1.75), 2))
+    expected_output: '22.86'
+    hidden: false
+  - code: print(round(calcular_imc(60, 1.60), 2))
+    expected_output: '23.44'
+    hidden: false
+  - code: print(round(calcular_imc(80, 1.80), 2))
+    expected_output: '24.69'
+    hidden: true
+code: |-
+  def calcular_imc(peso: float, altura: float):
+      imc: float = 0
+      return imc

@@ -1,0 +1,27 @@
+name: 044 - Siglas
+desc: Solicita una frase y muestra el acrónimo (siglas) correspondiente.
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(get_siglas("Hola Mundo")) # Debería imprimir "HM"
+  print(get_siglas("Python Program")) # Debería imprimir "PP"
+difficulty: 2
+language: python
+tags:
+  - entrada
+  - cadenas
+tests:
+  - code: print(get_siglas("Hola Mundo"))
+    expected_output: HM
+    hidden: false
+  - code: print(get_siglas("Python Program"))
+    expected_output: PP
+    hidden: false
+  - code: print(get_siglas("Buenas Noches"))
+    expected_output: BN
+    hidden: true
+code: |-
+  def get_siglas(texto: str):
+      siglas: str = ""
+      return siglas

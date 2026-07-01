@@ -1,0 +1,32 @@
+name: 056 - Vigerene
+desc: >-
+  Recibe una frase y una clave numérica y cifra la frase con el algoritmo de
+  Vigenere (si la clave es abc, desplazar a posiciones la 1a letra, b posiciones
+  la 2a , c posiciones la 3a, a posiciones la 4a y así sucesivamente):
+instructions: >-
+  Implementa la solución del ejercicio. Tu función debe devolver el resultado
+  sin imprimir.
+examples: |-
+  print(vigenere("hello", "key")) # Debería imprimir "rijvs"
+  print(vigenere("abc", "xyz")) # Debería imprimir "xyz"
+difficulty: 3
+language: python
+tags:
+  - cadenas
+tests:
+  - code: print(vigenere("hello", "key"))
+    expected_output: rijvs
+    hidden: false
+  - code: print(vigenere("abc", "xyz"))
+    expected_output: xyz
+    hidden: false
+  - code: print(vigenere("a", "a"))
+    expected_output: a
+    hidden: true
+  - code: print(vigenere("test", "test"))
+    expected_output: mnvd
+    hidden: true
+code: |-
+  def vigenere(texto: str, clave: str):
+      cifrado: str = ""
+      return cifrado
