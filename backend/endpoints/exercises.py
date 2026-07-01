@@ -101,8 +101,8 @@ def read_exercise(exercise_id: int, db: Session = Depends(get_db)):
     if not db_exercise:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
     
-    hidden_test_count = db.query(models.Test).filter(models.Test.hidden == True and models.Test.exercise_id == exercise_id).count()
-    db_visible_tests = db.query(models.Test).filter(models.Test.hidden == False and models.Test.exercise_id == exercise_id).all()
+    hidden_test_count = db.query(models.Test).filter(models.Test.hidden == True, models.Test.exercise_id == exercise_id).count()
+    db_visible_tests = db.query(models.Test).filter(models.Test.hidden == False, models.Test.exercise_id == exercise_id).all()
     exercise_output = exercise.ExerciseDetailOutput(
         id=db_exercise.id, 
         name=db_exercise.name,
@@ -152,6 +152,8 @@ def update_exercise(exercise_id: int, exercise_input: exercise.ExerciseInput, db
     db_exercise.code = exercise_input.code
     db_exercise.difficulty = exercise_input.difficulty
     db_exercise.tags = all_tags
+    db_exercise.examples = exercise_input.examples
+    db_exercise.language = exercise_input.language
         
     db.commit()
     db.refresh(db_exercise)

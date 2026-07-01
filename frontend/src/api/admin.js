@@ -8,6 +8,7 @@ const adminAPI = {
     })
     
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -25,6 +26,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -41,6 +43,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -57,6 +60,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -73,6 +77,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -89,6 +94,7 @@ const adminAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -103,6 +109,7 @@ const adminAPI = {
       headers: {"Content-Type": "application/json"},
     })
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 

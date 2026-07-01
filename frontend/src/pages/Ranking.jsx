@@ -9,6 +9,8 @@ import authAPI from '../api/auth';
 import ErrorComponent from '../components/ErrorComponent';
 import LoadingComponent from '../components/LoadingComponent';
 
+// TODO: Soluciones de ejercicios
+
 function Ranking() {
   const [searchParams, setSearchParams] = useSearchParams();
   const language = searchParams.get("language")

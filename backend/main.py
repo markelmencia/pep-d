@@ -10,6 +10,8 @@ import models
 import requests
 import os
 
+load_dotenv()
+
 PISTON_URL = os.getenv("PISTON_URL")
 
 FASTAPI_SECRET_KEY = os.getenv("FASTAPI_SECRET_KEY")

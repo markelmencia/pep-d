@@ -11,6 +11,7 @@ const userAPI = {
     }
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -21,6 +22,7 @@ const userAPI = {
   getUser: async (id) => {
     const response = await fetch(API_URL + `${id}`)
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -31,6 +33,7 @@ const userAPI = {
   getUserByUsername: async (username) => {
     const response = await fetch(API_URL + `username/${username}`)
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -48,6 +51,7 @@ const userAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -70,6 +74,7 @@ const userAPI = {
       credentials: "include"
     })
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 

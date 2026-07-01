@@ -134,12 +134,11 @@ function Admin() {
       difficulty: Number(exercise.difficulty),
       language: exercise.language,
       tags: exercise.tags.map(tag => tag.name),
-      tests: Object.fromEntries(
-        exercise.tests.map(test => [
-          test.code,
-          test.expected_output
-        ]
-      )),
+      tests: exercise.tests.map(test => ({
+        code: test.code,
+        expected_output: test.expected_output,
+        hidden: test.hidden,
+      })),
       code: exercise.code,
     };
 
@@ -182,12 +181,11 @@ function Admin() {
         language: data.language || "python",
         tags: data.tags || [],
         code: data.code || "",
-        tests: Object.entries(data.tests || {}).map(
-          ([code, expected_output]) => ({
-            code,
-            expected_output,
-          })
-        ),
+        tests: (data.tests || []).map(test => ({
+          code: test.code,
+          expected_output: test.expected_output,
+          hidden: test.hidden ?? false,
+        })),
       };
 
       navigate("/admin/create_exercise", {

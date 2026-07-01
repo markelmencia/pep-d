@@ -11,6 +11,7 @@ const executionAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
@@ -28,6 +29,8 @@ const executionAPI = {
     })
 
     if (!response.ok) {
+      const data = await response.json();
+      console.log(data)
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 

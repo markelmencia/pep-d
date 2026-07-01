@@ -7,8 +7,8 @@ import models
 import glob
 import yaml
 
+load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
-print(f"DATABASE_URL is: {DATABASE_URL}")
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
@@ -52,18 +52,23 @@ def remove_unused_tests(db: Session):
 # Lee el directorio exercises/ y añade cada ejercicio a la base de datos
 def load_exercise_files(dir: str, db: Session):
     files = glob.glob(dir + "/*.yml")
+
     for file in files:
+        print(f"Loading: {file}")
         with open(file) as f:
             data = yaml.safe_load(f)
-        
-        db_tests = []
-        for test in data["tests"].keys():
-            db_tests.append(models.Test(code=test, expected_output=data["tests"][test], hidden=False))
+            print(data["tests"])
+            print(type(data["tests"]))
 
-        if "hidden_tests" in data:
-            hidden_tests = data["hidden_tests"]
-            for test in hidden_tests.keys():
-                db_tests.append(models.Test(code=test, expected_output=hidden_tests[test], hidden=True))
+        db_tests = []
+        for test in data.get("tests", []):
+            db_tests.append(
+                models.Test(
+                    code=test["code"],
+                    expected_output=test["expected_output"],
+                    hidden=test.get("hidden", False),
+                )
+            )
 
         exercise = models.Exercise(
             name=data["name"],

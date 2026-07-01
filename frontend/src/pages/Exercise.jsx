@@ -110,7 +110,9 @@ function Exercise() {
           exerciseAPI.getExercise(id),
           authAPI.me()
         ]);
-          exerciseData.completions.sort((a, b) => new Date(a.date) - new Date(b.date))
+          (exerciseData.completions || []).sort(
+            (a, b) => new Date(a.date) - new Date(b.date)
+          )
           setExercise(exerciseData);
           if (userData) {
             setMeUsername(userData.username)
@@ -178,7 +180,7 @@ function Exercise() {
                   {exercise.completions.map((completion, i) => (
                   <div key={i} className='m-2'>
                     <li className='p-2 flex justify-between items-center'>
-                      <Link to={`/profile/${completion.user.username}`}>
+                      <Link to={completion.user?.username ?`/profile/${completion.user.username}`: "#"}>
                         <span className={`${i == 0 ? "text-amber-400" : i == 1 ? "text-gray-400" : i == 2 ? "text-amber-700" : ""} font-bold text-xl mr-2`}>{i + 1}.</span> <span className={`font-bold ${meUsername === completion.user.username ? "text-blue-300" : ""}`}>{completion.user.username}</span>
                       </Link>
                        <span className='text-[14px] text-[#9a9a9a]'>

@@ -5,6 +5,7 @@ const tagAPI = {
   getTags: async () => { 
     const response = await fetch(API_URL)
     if (!response.ok) {
+      const data = await response.json();
       throw new Error("Se ha producido un error: " + data.detail + ".")
     }
 
