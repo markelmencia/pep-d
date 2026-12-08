@@ -1,5 +1,5 @@
 # PEP-D
-Plataforma online de ejercicios de programación de Deusto
+Plataforma online de ejercicios de programación de Deusto.
 
 ## Objetivo
 Esta aplicación web sirve como material de apoyo para las asignaturas de Programación del grado de Ingeniería Informática (y variaciones) de la Universidad de Deusto.
